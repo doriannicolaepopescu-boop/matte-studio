@@ -16,6 +16,10 @@ The "Message us" button uses `CONTACT_URL`, at the start of the script in `index
 
 For a product sold only on Etsy, use `group: "etsy-3d"` (3D printed), `"etsy-business"` (small businesses and makers) or `"etsy"` (printables), put the listing number in `etsy` instead of `link`, give the price in EUR and leave `code: ""`. Use a 1200x900 cover. The text above that group and the footer say that only the 3D printed items are shipped, so change both if you add another kind of physical product.
 
+## Mărțișoare for companies
+
+`martisoare-firme/index.html` is a separate Romanian page (images in `assets/martisoare/`). Prices appear in the hero, the table, the meta description, the `og:description` and the JSON-LD block, and on the card in the main `index.html`, so change them together. The last order day, 13 February 2027, is in the text and in the JSON-LD. After that date, remove the card or update the page. `sitemap.xml` lists both pages.
+
 ## Hosting
 
 GitHub Pages serves the `main` branch of this repository for free. Push a change to `main` and the page updates in a minute or two.

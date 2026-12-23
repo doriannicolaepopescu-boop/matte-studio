@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://doriannicolaepopescu-boop.github.io/matte-studio/sitemap.xml

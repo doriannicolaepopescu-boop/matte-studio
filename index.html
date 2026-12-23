@@ -59,7 +59,12 @@ h3{font-size:1.625rem}
 .shop:hover{background:var(--clay);color:#fff}
 .note{max-width:34rem;color:var(--soft);margin:-.75rem 0 1.5rem}
 .label{font:500 1rem/1.5 Inter,system-ui,sans-serif;color:var(--clay);border-top:1px solid var(--line);padding-top:.75rem;margin-bottom:1rem}
-.list+.label{margin-top:3rem}
+.list+.label,.firms+.label{margin-top:3rem}
+.firms{display:grid;gap:1.25rem;margin-top:3rem;background:var(--sand);padding:1.25rem}
+.firms img{display:block;width:100%;height:auto}
+.firms figcaption{margin-top:.5rem;font-size:.875rem;color:var(--soft)}
+.firms h3{font-size:2rem}
+.firms .cta{display:inline-block;margin-top:1.1rem}
 .ends{margin-top:.5rem;font-size:.875rem;color:var(--soft)}
 .service{background:var(--clay-dark);color:#FBF3EA;margin-top:3rem;padding:1.75rem 1.5rem}
 .service h3{font-size:2rem}
@@ -67,6 +72,7 @@ h3{font-size:1.625rem}
 .service .cta{display:inline-block;margin-top:1.1rem;background:#FBF3EA;color:var(--clay-dark)}
 .service .cta:hover{background:#fff}
 .service :focus-visible{outline-color:#fff}
+.more{display:inline-block;margin-top:1rem;font-weight:500;padding-block:.65rem;text-underline-offset:.3em;text-decoration-color:var(--clay)}
 footer{padding-block:2rem 2.5rem;color:var(--soft);font-size:.9375rem}
 footer p+p{margin-top:.35rem}
 footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
@@ -80,6 +86,8 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
   section{padding-bottom:5rem}
   .business{padding-block:4rem 5rem}
   .list{grid-template-columns:1fr 1fr;gap:3rem 2.5rem}
+  .firms{grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;padding:2rem}
+  .firms h3{font-size:2.5rem}
   .service{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;padding:3rem}
   .service h3{font-size:2.75rem}
   .service p:first-child{margin-top:0}
@@ -125,6 +133,14 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
       <p class="note" data-ro="Plătești pe Etsy. Produsele printate 3D se fac la comandă și se livrează în România și UE. Restul sunt fișiere pe care le descarci imediat.">You pay on Etsy. The 3D printed items are made to order and ship to Romania and the EU. Everything else is an instant download.</p>
       <h3 class="label" data-ro="Printate 3D, personalizate">3D printed, personalised</h3>
       <div class="list" data-group="etsy-3d"></div>
+      <article class="firms" id="martisoare-firme">
+        <figure><img src="assets/martisoare/inima-ana.webp" width="1200" height="900" alt="" loading="lazy"><figcaption data-ro="Randare 3D; produsul printat poate diferi ușor">3D render; the printed item may differ slightly</figcaption></figure>
+        <div>
+          <h3 data-ro="Mărțișoare pentru firme">Custom mărțișoare for companies (Romania)</h3>
+          <p class="benefit" data-ro="Printate 3D, cu logoul sau inițialele firmei. Minimum 50 de bucăți, de la 6,50 lei bucata, cu livrare în România inclusă. Preț final, firmă neplătitoare de TVA. Se comandă pe email, nu pe Etsy.">Small spring gifts for March 1, 3D printed with your logo or initials. From 6.50 lei each, 50 pieces minimum, delivery in Romania included. Final price, no VAT added. Order by email, not on Etsy.</p>
+          <a class="cta" href="martisoare-firme/" data-ro="Vezi oferta">See the offer (in Romanian)</a>
+        </div>
+      </article>
       <h3 class="label" data-ro="Pentru afaceri mici și creatori handmade">For small businesses and makers</h3>
       <div class="list" data-group="etsy-business"></div>
       <h3 class="label" data-ro="De printat acasă">Printables for home</h3>
@@ -143,12 +159,13 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
         <a class="cta" id="message-link" href="#business" data-ro="Scrie-ne" hidden>Message us</a>
       </div>
     </article>
+    <a class="more" href="https://doriannicolaepopescu-boop.github.io/matte-studio-demos/portfolio/?utm_source=linkinbio" data-ro="Portofoliu: site-uri și materiale făcute cu AI">Portfolio: AI-made sites and visuals</a>
     </div>
   </section>
 </main>
 <footer>
   <div class="wrap">
-    <p data-ro="Produsele sunt fișiere digitale, plătite și livrate prin Gumroad sau Etsy. Livrăm fizic doar produsele printate 3D.">Products are digital files, paid for and delivered through Gumroad or Etsy. Only the 3D printed items are shipped.</p>
+    <p data-ro="Produsele sunt fișiere digitale, plătite și livrate prin Gumroad sau Etsy. Livrăm fizic doar produsele printate 3D. Mărțișoarele pentru firme se comandă pe email.">Products are digital files, paid for and delivered through Gumroad or Etsy. Only the 3D printed items are shipped. Mărțișoare for companies are ordered by email.</p>
     <p>Matte Studio, <a href="mailto:mattestudiosrl@gmail.com">mattestudiosrl@gmail.com</a></p>
   </div>
 </footer>
