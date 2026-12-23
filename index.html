@@ -87,7 +87,7 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
 @media(min-width:64rem){
   .list{grid-template-columns:repeat(6,1fr);gap:3.5rem 2rem}
   .product{grid-column:span 2}
-  [data-group=year] .product:nth-child(-n+2),[data-group=etsy] .product:nth-child(-n+4),[data-group=business] .product{grid-column:span 3}
+  [data-group=year] .product:nth-child(-n+2),[data-group=etsy-business] .product:nth-child(-n+2),[data-group=etsy] .product,[data-group=business] .product{grid-column:span 3}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -125,7 +125,9 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
       <p class="note" data-ro="Plătești pe Etsy. Produsele printate 3D se fac la comandă și se livrează în România și UE. Restul sunt fișiere pe care le descarci imediat.">You pay on Etsy. The 3D printed items are made to order and ship to Romania and the EU. Everything else is an instant download.</p>
       <h3 class="label" data-ro="Printate 3D, personalizate">3D printed, personalised</h3>
       <div class="list" data-group="etsy-3d"></div>
-      <h3 class="label" data-ro="De descărcat imediat">Instant downloads</h3>
+      <h3 class="label" data-ro="Pentru afaceri mici și creatori handmade">For small businesses and makers</h3>
+      <div class="list" data-group="etsy-business"></div>
+      <h3 class="label" data-ro="De printat acasă">Printables for home</h3>
       <div class="list" data-group="etsy"></div>
     </div>
   </section>
@@ -160,7 +162,7 @@ const DISCOUNT = 30; // percent, applied to every product that has a code
 
 // To add a product, copy one { ... } block, paste it in and change the values.
 // group: "year", "wall-art" or "business". link: the end of the Gumroad address (/l/xxxxx).
-// For a product sold only on Etsy use group: "etsy" (or "etsy-3d" if it is 3D printed), etsy: the listing number instead of link,
+// For a product sold only on Etsy use group: "etsy-3d", "etsy-business" or "etsy" (printables), etsy: the listing number instead of link,
 // a price in EUR and code: "".
 // price: the full price in USD. code: "" if there is no discount. Texts are [English, Romanian].
 const PRODUCTS = [
@@ -295,7 +297,7 @@ const PRODUCTS = [
     alt: ["Phone upright in a white 3D printed stand with the name Matei in green", "Telefon așezat într-un suport alb printat 3D, cu numele Matei în verde"]
   },
   {
-    id: "inventory", group: "etsy", etsy: "4646746929", code: "", price: 9.90,
+    id: "inventory", group: "etsy-business", etsy: "4646746929", code: "", price: 9.90,
     image: "inventory.webp", size: [1200, 900],
     name: ["Inventory Tracker", "Gestiune de stoc"],
     benefit: [
@@ -305,7 +307,7 @@ const PRODUCTS = [
     alt: ["Inventory tracker dashboard with stock charts and a reorder list", "Panoul de gestiune a stocului, cu grafice și listă de recomandat"]
   },
   {
-    id: "crm", group: "etsy", etsy: "4646738156", code: "", price: 9.90,
+    id: "crm", group: "etsy-business", etsy: "4646738156", code: "", price: 9.90,
     image: "crm.webp", size: [1200, 900],
     name: ["Client CRM", "CRM pentru clienți"],
     benefit: [
@@ -315,7 +317,7 @@ const PRODUCTS = [
     alt: ["Client CRM dashboard with revenue and client tier charts", "Panoul CRM, cu grafice de încasări și categorii de clienți"]
   },
   {
-    id: "appointments", group: "etsy", etsy: "4646738158", code: "", price: 9.90,
+    id: "appointments", group: "etsy-business", etsy: "4646738158", code: "", price: 9.90,
     image: "appointments.webp", size: [1200, 900],
     name: ["Appointment Tracker", "Agendă de programări"],
     benefit: [
@@ -323,6 +325,56 @@ const PRODUCTS = [
       "Programări, neprezentări și încasări pe serviciu, pentru saloane și servicii. În Excel sau Google Sheets, în română și engleză."],
     button: ["Get the tracker", "Vreau agenda"],
     alt: ["Appointment tracker dashboard with booking and revenue charts", "Panoul agendei de programări, cu grafice de programări și încasări"]
+  },
+  {
+    id: "bookkeeping", group: "etsy-business", etsy: "4646758289", code: "", price: 9.90,
+    image: "bookkeeping.webp", size: [1200, 900],
+    name: ["Bookkeeping Sheet", "Evidență venituri și cheltuieli"],
+    benefit: [
+      "Log what you earn and spend, then see your profit, your biggest costs and how much to put aside for tax. In Excel or Google Sheets.",
+      "Notezi ce încasezi și ce cheltuiești, apoi vezi profitul, cele mai mari costuri și cât să pui deoparte pentru taxe. În Excel sau Google Sheets, în engleză."],
+    button: ["Get the sheet", "Vreau fișierul"],
+    alt: ["Bookkeeping dashboard with income, expense and profit charts", "Panou de evidență, cu grafice de venituri, cheltuieli și profit"]
+  },
+  {
+    id: "invoices", group: "etsy-business", etsy: "4646749634", code: "", price: 8.90,
+    image: "invoices.webp", size: [1200, 900],
+    name: ["Invoice Tracker", "Evidența facturilor"],
+    benefit: [
+      "Make a printable invoice, log the payment and see who still owes you and how late they are. In Excel or Google Sheets.",
+      "Faci o factură de printat, notezi plata și vezi cine mai are de plătit și cu cât a întârziat. În Excel sau Google Sheets, în engleză."],
+    button: ["Get the tracker", "Vreau trackerul"],
+    alt: ["Invoice tracker dashboard next to a printable invoice", "Panoul de evidență a facturilor, lângă o factură de printat"]
+  },
+  {
+    id: "pricing", group: "etsy-business", etsy: "4646758291", code: "", price: 7.90,
+    image: "pricing.webp", size: [1200, 900],
+    name: ["Handmade Pricing Calculator", "Calculator de preț pentru handmade"],
+    benefit: [
+      "Add your materials, time and selling fees, and get a price that leaves you a profit. In Excel or Google Sheets.",
+      "Adaugi materialele, timpul și comisioanele și afli prețul care îți lasă profit. În Excel sau Google Sheets, în engleză."],
+    button: ["Get the calculator", "Vreau calculatorul"],
+    alt: ["Pricing calculator dashboard with cost and margin charts", "Panoul calculatorului de preț, cu grafice de costuri și marjă"]
+  },
+  {
+    id: "orders", group: "etsy-business", etsy: "4646749630", code: "", price: 8.90,
+    image: "orders.webp", size: [1200, 900],
+    name: ["Custom Order Tracker", "Evidența comenzilor personalizate"],
+    benefit: [
+      "Personalization details, deposits and due dates in one place, with a list of what to make next. In Excel or Google Sheets.",
+      "Detalii de personalizare, avansuri și termene într-un singur loc, plus lista cu ce ai de făcut mai întâi. În Excel sau Google Sheets, în engleză."],
+    button: ["Get the tracker", "Vreau trackerul"],
+    alt: ["Custom order tracker dashboard with a to-make list", "Panoul comenzilor personalizate, cu lista de lucru"]
+  },
+  {
+    id: "content-planner", group: "etsy-business", etsy: "4646749756", code: "", price: 6.90,
+    image: "content-planner.webp", size: [1200, 900],
+    name: ["Social Media Content Planner", "Planificator de postări social media"],
+    benefit: [
+      "A monthly calendar, an idea bank and a results page that shows which posts people respond to. In Excel or Google Sheets.",
+      "Calendar lunar, listă de idei și o pagină de rezultate care arată ce postări prind la public. În Excel sau Google Sheets, în engleză."],
+    button: ["Get the planner", "Vreau planificatorul"],
+    alt: ["Content planner dashboard with a monthly posting calendar", "Panoul planificatorului de postări, cu calendar lunar"]
   },
   {
     id: "chores", group: "etsy", etsy: "4646745151", code: "", price: 3.90,
