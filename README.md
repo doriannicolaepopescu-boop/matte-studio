@@ -4,9 +4,13 @@ One static page: `index.html` plus the `assets/` folder. No build step. To previ
 
 Live at https://doriannicolaepopescu-boop.github.io/matte-studio/
 
+## Service links
+
+The three cards at the top (website audit, AI receptionist, portfolio) take their addresses from `SERVICE_URLS`, at the start of the script in `index.html`, as `[English, Romanian]`. The page adds `utm_source=linkinbio`. When the pages move, change them there. The same addresses are also in the cards' `href`, used only when JavaScript is off.
+
 ## Contact link
 
-The "Message us" button uses `CONTACT_URL`, at the start of the script in `index.html`. The email address in the footer is separate, so change both if it changes. If `CONTACT_URL` is empty, the button hides and the card asks people to message the profile they came from.
+The "Message us" link in the Services section uses `CONTACT_URL`, at the start of the script in `index.html`. The email address in the footer is separate, so change both if it changes. If `CONTACT_URL` is empty, the link hides and the section asks people to message the profile they came from.
 
 ## Add a product
 
