@@ -99,7 +99,7 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
 @media(min-width:64rem){
   .list{grid-template-columns:repeat(6,1fr);gap:3.5rem 2rem}
   .product{grid-column:span 2}
-  [data-group=year] .product:nth-child(-n+2),[data-group=etsy-business] .product:nth-child(-n+2),[data-group=etsy] .product,[data-group=business] .product{grid-column:span 3}
+  [data-group=year] .product:nth-child(-n+2),[data-group=etsy-business] .product:nth-child(-n+2),[data-group=etsy] .product,[data-group=etsy-3d] .product,[data-group=business] .product{grid-column:span 3}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -468,6 +468,17 @@ const PRODUCTS = [
     button: ["Get the files", "Vreau fișierele"],
     note: ["The image is a render. Digital files, nothing is shipped. Not yet test-printed by us.", "Imaginea este o randare. Fișiere digitale, nu se livrează nimic fizic. Încă neprintate de noi."],
     alt: ["Render of a power strip with cords labelled TV, router, laptop, charger and lamp", "Randare: prelungitor cu etichete pe cabluri pentru televizor, router, laptop, încărcător și lampă"]
+  },
+  {
+    id: "cap-opener-stl", group: "etsy-3d", etsy: "4647224245", code: "", price: 3.50,
+    image: "cap-opener.webp", size: [1200, 900],
+    name: ["Bottle Cap Opener, STL + 3MF Files", "Desfăcător de capace, fișiere STL + 3MF"],
+    benefit: [
+      "Print a kitchen opener with two ends, designed for plastic screw caps of 28⁠–⁠32 mm and 38⁠–⁠41 mm. Not for glass bottles or metal caps.",
+      "Printezi un desfăcător de bucătărie cu două capete, gândit pentru capace de plastic cu filet de 28⁠–⁠32 mm și 38⁠–⁠41 mm. Nu este pentru recipiente de sticlă sau capace metalice."],
+    button: ["Get the files", "Vreau fișierele"],
+    note: ["The image is a render. Digital files, nothing is shipped. Not yet test-printed by us or tested on real bottles.", "Imaginea este o randare. Fișiere digitale, nu se livrează nimic fizic. Încă neprintat de noi și netestat pe sticle reale."],
+    alt: ["Render of a yellow two-ended cap opener marked 28-32 and 38-41 on a wooden surface", "Randare: desfăcător galben cu două capete, marcat 28-32 și 38-41, pe o suprafață de lemn"]
   }
 ];
 // ---- END OF EDITS ----
