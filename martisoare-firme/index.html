@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mărțișoare personalizate pentru firme, cu logo | Matte Studio</title>
-<meta name="description" content="Mărțișoare corporate printate 3D, cu logoul sau inițialele firmei. De la 6,50 lei/buc, minimum 50 de bucăți, cu livrare. Preț final, firmă neplătitoare de TVA.">
+<title>Mărțișoare personalizate pentru firme: listă de interes | Matte Studio</title>
+<meta name="description" content="Listă de interes pentru mărțișoare printate 3D, cu logoul sau inițialele firmei. Comenzile nu sunt deschise încă. Vezi modelele și prețurile orientative.">
 <meta name="theme-color" content="#FCFAF6">
 <meta property="og:title" content="Mărțișoare personalizate pentru firme">
-<meta property="og:description" content="Printate 3D, cu logoul sau inițialele firmei. De la 6,50 lei/buc, cu livrare în România inclusă. Preț final, firmă neplătitoare de TVA.">
+<meta property="og:description" content="Listă de interes. Comenzile nu sunt deschise încă; îți scriem când le deschidem.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ro_RO">
 <meta property="og:site_name" content="Matte Studio">
@@ -26,7 +26,7 @@
   "@type": "Service",
   "name": "Mărțișoare personalizate pentru firme",
   "serviceType": "Mărțișoare corporate printate 3D, cu logo, text sau inițiale",
-  "description": "Mărțișoare printate 3D cu logoul, inițialele sau un text scurt al firmei, cu clips printat în spate. Material: PLA, în două sau trei culori pe piesă. Minimum 50 de bucăți, ambalare și livrare la o adresă din România incluse. Preț final, firmă neplătitoare de TVA. Comenzi până vineri, 12 februarie 2027 (randare aprobată și avans plătit), sau până se ocupă cele 2.000 de bucăți. Producția începe după confirmarea mostrei.",
+  "description": "Mărțișoare printate 3D cu logoul, inițialele sau un text scurt al firmei, cu clips printat în spate. Material: PLA, în două sau trei culori pe piesă. Comenzile nu sunt deschise încă; firmele se pot înscrie pe lista de interes.",
   "url": "https://doriannicolaepopescu-boop.github.io/matte-studio/martisoare-firme/",
   "image": "https://doriannicolaepopescu-boop.github.io/matte-studio/assets/martisoare/share.jpg",
   "areaServed": {"@type": "Country", "name": "România"},
@@ -37,18 +37,6 @@
     "legalName": "Matte Studio SRL",
     "email": "mattestudiosrl@gmail.com",
     "url": "https://doriannicolaepopescu-boop.github.io/matte-studio/"
-  },
-  "offers": {
-    "@type": "AggregateOffer",
-    "priceCurrency": "RON",
-    "lowPrice": "6.50",
-    "highPrice": "9.00",
-    "offerCount": 3,
-    "offers": [
-      {"@type": "Offer", "name": "50 de bucăți", "validThrough": "2027-02-12", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "9.00", "priceCurrency": "RON", "unitText": "bucată", "eligibleQuantity": {"@type": "QuantitativeValue", "minValue": 50, "maxValue": 99}}},
-      {"@type": "Offer", "name": "100 de bucăți", "validThrough": "2027-02-12", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "7.50", "priceCurrency": "RON", "unitText": "bucată", "eligibleQuantity": {"@type": "QuantitativeValue", "minValue": 100, "maxValue": 199}}},
-      {"@type": "Offer", "name": "200 de bucăți", "validThrough": "2027-02-12", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "6.50", "priceCurrency": "RON", "unitText": "bucată", "eligibleQuantity": {"@type": "QuantitativeValue", "minValue": 200, "maxValue": 2000}}}
-    ]
   }
 }
 </script>
@@ -70,8 +58,10 @@ header .wrap{padding-block:.75rem 3rem}
 .hero{display:grid;gap:2rem;margin-top:.75rem}
 h1{font-size:2.5rem}
 .intro{max-width:34rem;margin-top:1rem;color:var(--soft)}
-.from{margin-top:1rem}
-.from strong{font-size:1.375rem;font-weight:500}
+.status{margin-top:1.1rem;background:var(--sand);padding:.9rem 1.1rem;font-weight:500;max-width:34rem}
+.privacy{margin-top:.75rem;font-size:.875rem;color:var(--soft);max-width:34rem}
+.after{padding-top:3rem}
+.contact .consent{font-weight:500}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem;margin-top:1.25rem}
 .actions a:not(.cta){font-weight:500;padding-block:.65rem;text-underline-offset:.3em;text-decoration-color:var(--clay)}
 .cta{display:inline-block;background:var(--clay);color:#fff;font-weight:500;text-decoration:none;padding:.7rem 1.1rem;border-radius:2px}
@@ -95,18 +85,12 @@ th,td{text-align:left;vertical-align:baseline;padding:.9rem .75rem .9rem 0;borde
 th:last-child,td:last-child{padding-right:0}
 thead th{font-weight:500;font-size:.875rem;color:var(--soft)}
 tbody th{font-weight:500}
-tbody th,td:nth-child(3){white-space:nowrap}
+tbody th{white-space:nowrap}
 @media(max-width:30rem){th,td{padding-right:.6rem;font-size:.9375rem}.unit{font-size:1.125rem}}
 .unit{font-size:1.25rem;font-weight:500;white-space:nowrap}
 .under{margin-top:1.25rem}
 .under+.under{margin-top:.6rem}
-.steps{padding:0;list-style:none;counter-reset:s;display:grid;gap:1.5rem}
-.steps li{counter-increment:s;display:grid;grid-template-columns:2.25rem 1fr}
-.steps li::before{content:counter(s);font:600 1.625rem/1.08 Cormorant,Georgia,serif;color:var(--clay)}
-.steps p,.faq p{margin-top:.35rem;color:var(--soft)}
-.two{display:grid;gap:2.5rem}
-.two p+p{margin-top:.75rem}
-.date{font:600 1.75rem/1.15 Cormorant,Georgia,serif;color:var(--clay);margin-bottom:.75rem}
+.faq p{margin-top:.35rem;color:var(--soft)}
 .colors{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;margin-bottom:1rem}
 .colors li{display:flex;align-items:center;gap:.5rem}
 .colors i{width:1.75rem;height:1.75rem;border-radius:50%;border:1px solid #B9A893;background:var(--c)}
@@ -131,9 +115,8 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
   .model>h3+p{margin-top:.2rem}
   .model{grid-template-columns:1fr 1.4fr;gap:3rem;padding-block:2rem 3rem}
   .views{gap:1.5rem}
-  .steps{grid-template-columns:repeat(3,1fr);gap:2.5rem 2rem}
-  .two,.faq{grid-template-columns:1fr 1fr;gap:3rem}
-  .faq{gap:2.25rem 3rem}
+  .faq{grid-template-columns:1fr 1fr;gap:2.25rem 3rem}
+  .after{padding-top:5rem}
   .contact{padding-block:4rem}
 }
 </style>
@@ -146,10 +129,10 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
     <div class="hero">
       <div>
         <h1>Mărțișoare personalizate pentru firme</h1>
-        <p class="intro">Le printăm 3D din PLA, cu logoul, inițialele sau un text scurt al firmei tale. Au clips printat în spate și se prind de rever, buzunar sau butonieră, fără șnur și fără metal.</p>
-        <p class="from"><strong>6,50–9 lei bucata</strong>, cu ambalare și livrare la o adresă din România incluse. Preț final, firmă neplătitoare de TVA. Minimum 50 de bucăți.</p>
-        <p class="from">Comenzi până vineri, 12 februarie 2027 (randare aprobată și avans plătit), sau până se ocupă cele 2.000 de bucăți.</p>
-        <div class="actions"><a class="cta" href="mailto:mattestudiosrl@gmail.com?subject=Oferta%20martisoare%20firma&amp;body=Bun%C4%83%20ziua%2C%0D%0A%0D%0AA%C8%99%20dori%20o%20ofert%C4%83%20pentru%20m%C4%83r%C8%9Bi%C8%99oare%20personalizate.%0D%0A%0D%0AFirma%3A%0D%0ACantitatea%20%28minimum%2050%20de%20buc%C4%83%C8%9Bi%29%3A%0D%0AModelul%20%28inim%C4%83%2C%20trifoi%2C%20ghiocel%20sau%20form%C4%83%20proprie%29%3A%0D%0ATextul%2C%20ini%C8%9Bialele%20sau%20logoul%20%28ata%C8%99a%C8%9Bi%20fi%C8%99ierul%20SVG%2C%20PDF%20sau%20AI%29%3A%0D%0ACulorile%20%28dou%C4%83%20sau%20trei%20dintre%3A%20alb%2C%20verde%2C%20galben%2C%20negru%2C%20maro%29%3A%0D%0A%0D%0AMul%C8%9Bumesc%21">Cere o ofertă pe email</a><a href="#preturi">Vezi prețurile</a></div>
+        <p class="status">Comenzile nu sunt deschise încă. Lasă-ne datele și îți scriem când deschidem comenzile.</p>
+        <p class="intro">Mărțișoare printate 3D din PLA, cu logoul, inițialele sau un text scurt al firmei tale. Au clips printat în spate și se prind de rever, buzunar sau butonieră, fără șnur și fără metal.</p>
+        <div class="actions"><a class="cta" href="mailto:mattestudiosrl@gmail.com?subject=Lista%20de%20interes%20martisoare&amp;body=Bun%C4%83%20ziua%2C%0D%0A%0D%0AVreau%20s%C4%83%20fiu%20pe%20lista%20de%20interes%20pentru%20m%C4%83r%C8%9Bi%C8%99oare.%0D%0A%0D%0AFirma%3A%0D%0APersoana%20de%20contact%3A%0D%0ACantitatea%20aproximativ%C4%83%3A%0D%0AModelul%20%28inim%C4%83%2C%20trifoi%2C%20ghiocel%20sau%20form%C4%83%20proprie%29%3A%0D%0A%0D%0ASunt%20de%20acord%20ca%20Matte%20Studio%20SRL%20s%C4%83%20m%C4%83%20contacteze%20pe%20acest%20email%20doar%20pentru%20a%20m%C4%83%20anun%C8%9Ba%20c%C3%A2nd%20se%20deschid%20comenzile%20de%20m%C4%83r%C8%9Bi%C8%99oare.%20Pot%20cere%20oric%C3%A2nd%20%C8%99tergerea%20datelor.">Înscrie-te pe lista de interes</a><a href="#preturi">Vezi prețurile orientative</a></div>
+        <p class="privacy">Folosim datele doar pentru acel singur mesaj. Le ștergem la cerere, la mattestudiosrl@gmail.com.</p>
       </div>
       <figure><img src="../assets/martisoare/inima-ana.webp" width="1200" height="900" alt="Mărțișor personalizat în formă de inimă, verde cu alb, cu textul ANA și o fundă în relief" fetchpriority="high"><figcaption>Randare 3D; produsul printat poate diferi ușor</figcaption></figure>
     </div>
@@ -159,7 +142,7 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
   <section id="modele">
     <div class="wrap">
       <h2>Mărțișoare cu logo, text sau inițiale</h2>
-      <p class="lead">Alegi un model pentru angajați, clienți sau parteneri. Șnurul și funda din imagini sunt desene în relief, printate odată cu piesa.</p>
+      <p class="lead">Modele pentru angajați, clienți sau parteneri. Șnurul și funda din imagini sunt desene în relief, printate odată cu piesa.</p>
       <article class="model">
         <div><h3>Inimă</h3><p>34 × 36 mm. În relief punem o inițială, un text de până la 5 litere sau un logo simplu.</p></div>
         <div class="views"><figure><img src="../assets/martisoare/inima-initiala-m.webp" width="900" height="900" alt="Mărțișor inimă alb cu verde, cu inițiala M în relief, 34 pe 36 mm" loading="lazy"><figcaption>Randare 3D; produsul printat poate diferi ușor</figcaption></figure><figure><img src="../assets/martisoare/inima-initiala-spate.webp" width="900" height="900" alt="Spatele alb al mărțișorului inimă, cu clipsul printat" loading="lazy"><figcaption>Randare 3D; produsul printat poate diferi ușor</figcaption></figure></div>
@@ -174,79 +157,56 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
       </article>
       <article class="model">
         <h3>Forma aleasă de tine</h3>
-        <p>Un contur simplu, de exemplu forma logoului. Îți trimitem o randare și intră în producție doar după ce o aprobi.</p>
+        <p>Un contur simplu, de exemplu forma logoului.</p>
       </article>
     </div>
   </section>
   <section class="sand" id="preturi">
     <div class="wrap">
-      <h2>Prețuri pentru mărțișoare corporate</h2>
+      <h2>Prețuri orientative</h2>
       <table>
-        <thead><tr><th scope="col">Cantitate</th><th scope="col">Pe bucată</th><th scope="col">Total</th><th scope="col">Producție</th></tr></thead>
+        <thead><tr><th scope="col">Cantitate</th><th scope="col">Pe bucată, preț orientativ</th><th scope="col">Total, preț orientativ</th></tr></thead>
         <tbody>
-          <tr><th scope="row">50 buc</th><td class="unit">9 lei</td><td>450 lei</td><td>3 zile lucrătoare</td></tr>
-          <tr><th scope="row">100 buc</th><td class="unit">7,50 lei</td><td>750 lei</td><td>4 zile lucrătoare</td></tr>
-          <tr><th scope="row">200 buc</th><td class="unit">6,50 lei</td><td>1.300 lei</td><td>5 zile lucrătoare</td></tr>
-          <tr><th scope="row">peste 200</th><td class="unit">6,50 lei</td><td>după cantitate</td><td>5 zile lucrătoare, plus 1 zi la fiecare 100 buc în plus</td></tr>
+          <tr><th scope="row">50 buc</th><td class="unit">9 lei</td><td>450 lei</td></tr>
+          <tr><th scope="row">100 buc</th><td class="unit">7,50 lei</td><td>750 lei</td></tr>
+          <tr><th scope="row">200 buc</th><td class="unit">6,50 lei</td><td>1.300 lei</td></tr>
+          <tr><th scope="row">peste 200</th><td class="unit">6,50 lei</td><td>după cantitate</td></tr>
         </tbody>
       </table>
       <p class="under">Preț final, firmă neplătitoare de TVA.</p>
-      <p class="under">Între trepte se aplică prețul treptei de dedesubt și termenul celei de deasupra: 150 de bucăți costă 7,50 lei bucata și sunt gata în 5 zile lucrătoare. Putem face cel mult 2.000 de bucăți în total, pentru toate comenzile.</p>
-      <p class="under">Sunt incluse adaptarea textului sau a logoului pentru print 3D, randarea de aprobat, ambalarea și livrarea la o singură adresă din România.</p>
+      <p class="under">Minimum 50 de bucăți. Între trepte se aplică prețul treptei de dedesubt: la 150 de bucăți, 7,50 lei bucata. Confirmăm prețurile când deschidem comenzile.</p>
     </div>
   </section>
-  <section id="comanda" style="padding-top:3rem">
+  <section id="culori" class="after">
     <div class="wrap">
-      <h2>Cum comanzi</h2>
-      <ol class="steps">
-        <li><div><h3>Ne scrii</h3><p>Ne spui firma, cantitatea, modelul, textul sau logoul și culorile.</p></div></li>
-        <li><div><h3>Aprobi randarea</h3><p>Îți trimitem o imagine 3D cu mărțișorul tău. O aprobi înainte de orice plată; până atunci nu cerem avans.</p></div></li>
-        <li><div><h3>Confirmăm mostra</h3><p>Înainte de prima comandă facem un singur test de print: un mărțișor, ca să verificăm clipsul, apoi o placă de 30 de bucăți. Nu cerem avans până nu trece testul. Producția începe după confirmarea mostrei.</p></div></li>
-        <li><div><h3>Plătești avansul</h3><p>50% prin transfer bancar, după ce ai aprobat randarea. Restul se plătește înainte de expediere. Primești factură de la Matte Studio SRL.</p></div></li>
-        <li><div><h3>Printăm comanda</h3><p>3, 4 sau 5 zile lucrătoare pentru 50, 100 sau 200 de bucăți. Peste 200, încă o zi la fiecare 100 de bucăți în plus.</p></div></li>
-        <li><div><h3>Trimitem coletul</h3><p>Ajunge în 1–2 zile prin Sameday sau Fan Courier.</p></div></li>
-      </ol>
-    </div>
-  </section>
-  <section id="termene">
-    <div class="wrap two">
-      <div>
-        <h2>Termene pentru 1 martie</h2>
-        <p class="date">Comenzi până vineri, 12 februarie 2027 (randare aprobată și avans plătit), sau până se ocupă cele 2.000 de bucăți</p>
-        <p>Trimite cererea cu câteva zile mai devreme, ca să avem timp de randare. Comenzile intră în ordinea plății avansului.</p>
-        <p>Zilele de producție se numără de la aprobarea randării și plata avansului. Se adaugă 1–2 zile de curier.</p>
-      </div>
-      <div>
-        <h2>Culori și ambalare</h2>
-        <ul class="colors"><li><i style="--c:#fff"></i>alb</li><li><i style="--c:#00AE42"></i>verde</li><li><i style="--c:#F4D01F"></i>galben</li><li><i style="--c:#1C1B1A"></i>negru</li><li><i style="--c:#6B4630"></i>maro</li></ul>
-        <p>Alegi două sau trei culori pe piesă, de exemplu alb cu verde sau un trifoi verde cu inel galben și inițiala albă. Nu avem roșu. Materialul e PLA.</p>
-        <p>Toate mărțișoarele vin într-o singură cutie de carton, pe straturi despărțite cu hârtie. Nu sunt ambalate individual.</p>
-      </div>
+      <h2>Culori și material</h2>
+      <ul class="colors"><li><i style="--c:#fff"></i>alb</li><li><i style="--c:#00AE42"></i>verde</li><li><i style="--c:#F4D01F"></i>galben</li><li><i style="--c:#1C1B1A"></i>negru</li><li><i style="--c:#6B4630"></i>maro</li></ul>
+      <p>Două sau trei culori pe piesă, de exemplu alb cu verde sau un trifoi verde cu inel galben și inițiala albă. Nu avem roșu. Materialul e PLA.</p>
     </div>
   </section>
   <section id="intrebari">
     <div class="wrap">
-      <h2>Întrebări despre mărțișoarele 3D pentru firme</h2>
+      <h2>Întrebări despre lista de interes</h2>
       <div class="faq">
+        <div><h3>Pot comanda acum?</h3><p>Nu. Comenzile nu sunt deschise încă, așa că nu primim comenzi și nu cerem niciun avans. Te poți înscrie pe lista de interes.</p></div>
+        <div><h3>Când se deschid comenzile?</h3><p>Nu avem încă o dată. Dacă ești pe listă, îți scriem un email când le deschidem.</p></div>
+        <div><h3>Mă obligă la ceva înscrierea?</h3><p>Nu. Nu e o comandă și nu plătești nimic. Ne spui doar ce model și ce cantitate te interesează.</p></div>
+        <div><h3>Prețurile sunt definitive?</h3><p>Nu, sunt orientative. Le confirmăm când deschidem comenzile.</p></div>
+        <div><h3>Se adaugă TVA?</h3><p>Nu. Preț final, firmă neplătitoare de TVA.</p></div>
         <div><h3>Care e cantitatea minimă?</h3><p>50 de bucăți.</p></div>
-        <div><h3>Pot vedea o randare înainte?</h3><p>Da. Randările de pe pagină sunt exemple, iar pentru comanda ta facem una cu textul sau logoul tău, pe care o aprobi înainte de avans.</p></div>
-        <div><h3>Când plătesc avansul?</h3><p>După ce aprobi randarea cu inițiala sau logoul tău, la fiecare comandă. Avansul e de 50%, iar înainte de aprobare nu cerem nicio plată.</p></div>
-        <div><h3>Când începe producția?</h3><p>Producția începe după confirmarea mostrei. Termenul se numără de la aprobarea randării și plata avansului.</p></div>
-        <div><h3>Cât durează o comandă între trepte sau peste 200 de bucăți?</h3><p>Între trepte, termenul e cel al treptei de deasupra: 150 de bucăți sunt gata în 5 zile lucrătoare. Peste 200, sunt 5 zile lucrătoare plus o zi la fiecare 100 de bucăți în plus: 300 de bucăți sunt gata în 6 zile.</p></div>
-        <div><h3>Până când pot comanda pentru 1 martie?</h3><p>Comenzi până vineri, 12 februarie 2027 (randare aprobată și avans plătit), sau până se ocupă cele 2.000 de bucăți. Trimite cererea cu câteva zile mai devreme.</p></div>
         <div><h3>Din ce sunt făcute?</h3><p>Din PLA, printate 3D în două sau trei culori pe piesă.</p></div>
-        <div><h3>Ce trebuie pentru logo?</h3><p>Un fișier SVG, PDF sau AI, într-o singură culoare, și un email prin care confirmi că firma are dreptul să folosească logoul și că ne permite să îl printăm. Detaliile sub 1 mm nu ies la print, așa că le simplificăm și le vezi în randare.</p></div>
-        <div><h3>Se adaugă TVA?</h3><p>Preț final, firmă neplătitoare de TVA. La prețurile de pe pagină nu se adaugă TVA.</p></div>
-        <div><h3>Cum se face livrarea?</h3><p>Prin Sameday sau Fan Courier, la o singură adresă din România. Costul e inclus în preț.</p></div>
+        <div><h3>Trebuie să trimit logoul acum?</h3><p>Nu. Pentru listă ajung firma, persoana de contact, cantitatea aproximativă și modelul.</p></div>
+        <div><h3>Ce faceți cu datele mele?</h3><p>Le folosim doar ca să îți scriem o dată, când deschidem comenzile. Le ștergem oricând ne ceri asta la mattestudiosrl@gmail.com.</p></div>
       </div>
     </div>
   </section>
   <section class="contact" id="contact">
     <div class="wrap">
-      <h2>Cere o ofertă pentru firma ta</h2>
-      <p>Butonul deschide un email în care completezi firma, cantitatea, modelul, textul sau logoul și culorile.</p>
-      <a class="cta" href="mailto:mattestudiosrl@gmail.com?subject=Oferta%20martisoare%20firma&amp;body=Bun%C4%83%20ziua%2C%0D%0A%0D%0AA%C8%99%20dori%20o%20ofert%C4%83%20pentru%20m%C4%83r%C8%9Bi%C8%99oare%20personalizate.%0D%0A%0D%0AFirma%3A%0D%0ACantitatea%20%28minimum%2050%20de%20buc%C4%83%C8%9Bi%29%3A%0D%0AModelul%20%28inim%C4%83%2C%20trifoi%2C%20ghiocel%20sau%20form%C4%83%20proprie%29%3A%0D%0ATextul%2C%20ini%C8%9Bialele%20sau%20logoul%20%28ata%C8%99a%C8%9Bi%20fi%C8%99ierul%20SVG%2C%20PDF%20sau%20AI%29%3A%0D%0ACulorile%20%28dou%C4%83%20sau%20trei%20dintre%3A%20alb%2C%20verde%2C%20galben%2C%20negru%2C%20maro%29%3A%0D%0A%0D%0AMul%C8%9Bumesc%21">Scrie-ne pe email</a>
-      <p>Sau scrie direct la mattestudiosrl@gmail.com.</p>
+      <h2>Află când deschidem comenzile</h2>
+      <p>Butonul deschide un email în care completezi firma, persoana de contact, cantitatea aproximativă și modelul. Emailul conține și acordul de mai jos, pe care îl dai când îl trimiți:</p>
+      <p class="consent">„Sunt de acord ca Matte Studio SRL să mă contacteze pe acest email doar pentru a mă anunța când se deschid comenzile de mărțișoare. Pot cere oricând ștergerea datelor.”</p>
+      <a class="cta" href="mailto:mattestudiosrl@gmail.com?subject=Lista%20de%20interes%20martisoare&amp;body=Bun%C4%83%20ziua%2C%0D%0A%0D%0AVreau%20s%C4%83%20fiu%20pe%20lista%20de%20interes%20pentru%20m%C4%83r%C8%9Bi%C8%99oare.%0D%0A%0D%0AFirma%3A%0D%0APersoana%20de%20contact%3A%0D%0ACantitatea%20aproximativ%C4%83%3A%0D%0AModelul%20%28inim%C4%83%2C%20trifoi%2C%20ghiocel%20sau%20form%C4%83%20proprie%29%3A%0D%0A%0D%0ASunt%20de%20acord%20ca%20Matte%20Studio%20SRL%20s%C4%83%20m%C4%83%20contacteze%20pe%20acest%20email%20doar%20pentru%20a%20m%C4%83%20anun%C8%9Ba%20c%C3%A2nd%20se%20deschid%20comenzile%20de%20m%C4%83r%C8%9Bi%C8%99oare.%20Pot%20cere%20oric%C3%A2nd%20%C8%99tergerea%20datelor.">Înscrie-te pe lista de interes</a>
+      <p>Folosim datele doar pentru acel singur mesaj. Le ștergem la cerere, la mattestudiosrl@gmail.com.</p>
     </div>
   </section>
 </main>

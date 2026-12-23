@@ -59,11 +59,12 @@ h3{font-size:1.625rem}
 .shop:hover{background:var(--clay);color:#fff}
 .note{max-width:34rem;color:var(--soft);margin:-.75rem 0 1.5rem}
 .label{font:500 1rem/1.5 Inter,system-ui,sans-serif;color:var(--clay);border-top:1px solid var(--line);padding-top:.75rem;margin-bottom:1rem}
-.list+.label,.firms+.label{margin-top:3rem}
+.list+.label{margin-top:3rem}
 .firms{display:grid;gap:1.25rem;margin-top:3rem;background:var(--sand);padding:1.25rem}
 .firms img{display:block;width:100%;height:auto}
 .firms figcaption{margin-top:.5rem;font-size:.875rem;color:var(--soft)}
 .firms h3{font-size:2rem}
+.business .firms{background:var(--paper)}
 .firms .cta{display:inline-block;margin-top:1.1rem}
 .ends{margin-top:.5rem;font-size:.875rem;color:var(--soft)}
 .services{display:grid;gap:1rem}
@@ -152,33 +153,31 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
   <section id="etsy">
     <div class="wrap">
       <h2 data-ro="Doar pe Etsy">Only on Etsy</h2>
-      <p class="note" data-ro="Plătești pe Etsy. Produsele printate 3D se fac la comandă și se livrează în România și UE. Restul sunt fișiere pe care le descarci imediat.">You pay on Etsy. The 3D printed items are made to order and ship to Romania and the EU. Everything else is an instant download.</p>
-      <h3 class="label" data-ro="Printate 3D, personalizate">3D printed, personalised</h3>
-      <div class="list" data-group="etsy-3d"></div>
-      <article class="firms" id="martisoare-firme">
-        <figure><img src="assets/martisoare/inima-ana.webp" width="1200" height="900" alt="" loading="lazy"><figcaption data-ro="Randare 3D; produsul printat poate diferi ușor">3D render; the printed item may differ slightly</figcaption></figure>
-        <div>
-          <h3 data-ro="Mărțișoare pentru firme">Custom mărțișoare for companies (Romania)</h3>
-          <p class="benefit" data-ro="Printate 3D, cu logoul sau inițialele firmei. Minimum 50 de bucăți, de la 6,50 lei bucata, cu livrare în România inclusă. Preț final, firmă neplătitoare de TVA. Se comandă pe email, nu pe Etsy.">Small spring gifts for March 1, 3D printed with your logo or initials. From 6.50 lei each, 50 pieces minimum, delivery in Romania included. Final price, no VAT added. Order by email, not on Etsy.</p>
-          <a class="cta" href="martisoare-firme/" data-ro="Vezi oferta">See the offer (in Romanian)</a>
-        </div>
-      </article>
-      <h3 class="label" data-ro="Pentru afaceri mici și creatori handmade">For small businesses and makers</h3>
-      <div class="list" data-group="etsy-business"></div>
+      <p class="note" data-ro="Plătești pe Etsy și descarci fișierele imediat.">You pay on Etsy and download the files right away.</p>
       <h3 class="label" data-ro="De printat acasă">Printables for home</h3>
       <div class="list" data-group="etsy"></div>
+      <h3 class="label" data-ro="Pentru afaceri mici și creatori handmade">For small businesses and makers</h3>
+      <div class="list" data-group="etsy-business"></div>
     </div>
   </section>
   <section class="business" id="business">
     <div class="wrap">
       <h2 data-ro="Pentru afaceri locale">For local businesses</h2>
       <div class="list" data-group="business"></div>
+      <article class="firms" id="martisoare-firme">
+        <figure><img src="assets/martisoare/inima-ana.webp" width="1200" height="900" alt="" loading="lazy"><figcaption data-ro="Randare 3D; produsul printat poate diferi ușor">3D render; the printed item may differ slightly</figcaption></figure>
+        <div>
+          <h3 data-ro="Mărțișoare pentru firme: listă de interes">Custom mărțișoare for companies: interest list</h3>
+          <p class="benefit" data-ro="Comenzile nu sunt deschise încă. Lasă-ne datele și îți scriem când deschidem comenzile.">Small spring gifts with your logo or initials, for companies in Romania. Orders are not open yet. Leave your details and we will write to you when they open.</p>
+          <a class="cta" href="martisoare-firme/" data-ro="Vezi modelele și lista">See the models (in Romanian)</a>
+        </div>
+      </article>
     </div>
   </section>
 </main>
 <footer>
   <div class="wrap">
-    <p data-ro="Produsele sunt fișiere digitale, plătite și livrate prin Gumroad sau Etsy. Livrăm fizic doar produsele printate 3D. Mărțișoarele pentru firme se comandă pe email.">Products are digital files, paid for and delivered through Gumroad or Etsy. Only the 3D printed items are shipped. Mărțișoare for companies are ordered by email.</p>
+    <p data-ro="Produsele sunt fișiere digitale, plătite și livrate prin Gumroad sau Etsy. Comenzile de mărțișoare pentru firme nu sunt deschise încă.">Products are digital files, paid for and delivered through Gumroad or Etsy. Orders for company mărțișoare are not open yet.</p>
     <p>Matte Studio, <a href="mailto:mattestudiosrl@gmail.com">mattestudiosrl@gmail.com</a></p>
   </div>
 </footer>
@@ -205,7 +204,7 @@ const DISCOUNT = 30; // percent, applied to every product that has a code
 
 // To add a product, copy one { ... } block, paste it in and change the values.
 // group: "year", "wall-art" or "business". link: the end of the Gumroad address (/l/xxxxx).
-// For a product sold only on Etsy use group: "etsy-3d", "etsy-business" or "etsy" (printables), etsy: the listing number instead of link,
+// For a product sold only on Etsy use group: "etsy-business" or "etsy" (printables), etsy: the listing number instead of link,
 // a price in EUR and code: "".
 // price: the full price in USD. code: "" if there is no discount. Texts are [English, Romanian].
 const PRODUCTS = [
@@ -310,36 +309,6 @@ const PRODUCTS = [
     alt: ["Cold Email Templates cover with two sample subject lines", "Coperta Cold Email Templates, cu două exemple de subiect"]
   },
   {
-    id: "wifi", group: "etsy-3d", etsy: "4646738050", code: "", price: 17.90,
-    image: "wifi.webp", size: [1200, 900],
-    name: ["WiFi QR Sign, 3D Printed", "Semn WiFi cu cod QR, printat 3D"],
-    benefit: [
-      "Guests scan it and they are connected, with no password to type. Made for your own network, 10 x 12 cm, with a stand.",
-      "Musafirii scanează codul și sunt conectați, fără să tasteze parola. Făcut pentru rețeaua ta, 10 x 12 cm, cu suport."],
-    button: ["Get the sign", "Vreau semnul"],
-    alt: ["White 3D printed WiFi sign with a raised black QR code, standing on two legs", "Semn WiFi alb printat 3D, cu cod QR negru în relief, pe două piciorușe"]
-  },
-  {
-    id: "door-sign", group: "etsy-3d", etsy: "4646742278", code: "", price: 14.90,
-    image: "door-sign.webp", size: [1200, 900],
-    name: ["Name Door Sign", "Plăcuță de ușă cu nume"],
-    benefit: [
-      "Your name in raised black letters, with room for a second line. 15 x 5 cm, goes up with double-sided tape (not included).",
-      "Numele tău cu litere negre în relief și loc pentru un al doilea rând. 15 x 5 cm, se lipește cu bandă dublu adezivă (neinclusă)."],
-    button: ["Get the sign", "Vreau plăcuța"],
-    alt: ["White 3D printed door sign with the name Familia Matei in raised black letters", "Plăcuță de ușă albă printată 3D, cu numele Familia Matei în litere negre în relief"]
-  },
-  {
-    id: "phone-stand", group: "etsy-3d", etsy: "4646750955", code: "", price: 13.90,
-    image: "phone-stand.webp", size: [1200, 900],
-    name: ["Phone Stand with Name", "Suport de telefon cu nume"],
-    benefit: [
-      "A desk stand with your name on the front, up to 10 letters. Fits phones up to 10 mm thick with the case on. No opening for a charging cable.",
-      "Suport de birou cu numele tău în față, până la 10 litere. Pentru telefoane de până la 10 mm grosime, cu tot cu husă. Nu are loc pentru cablul de încărcare."],
-    button: ["Get the stand", "Vreau suportul"],
-    alt: ["Phone upright in a white 3D printed stand with the name Matei in green", "Telefon așezat într-un suport alb printat 3D, cu numele Matei în verde"]
-  },
-  {
     id: "inventory", group: "etsy-business", etsy: "4646746929", code: "", price: 9.90,
     image: "inventory.webp", size: [1200, 900],
     name: ["Inventory Tracker", "Gestiune de stoc"],
@@ -420,6 +389,16 @@ const PRODUCTS = [
     alt: ["Content planner dashboard with a monthly posting calendar", "Panoul planificatorului de postări, cu calendar lunar"]
   },
   {
+    id: "savings", group: "etsy", etsy: "4646736902", code: "", price: 4.50,
+    image: "savings.webp", size: [1200, 900],
+    name: ["Savings Challenges", "Provocări de economisire"],
+    benefit: [
+      "Color in each amount as you save it: 100 envelopes, 52 weeks, $10,000 or your own goal. Printable PDF.",
+      "Colorezi fiecare sumă pe măsură ce o pui deoparte: 100 de plicuri, 52 de săptămâni, 10.000 $ sau ținta ta. PDF de printat, în engleză."],
+    button: ["Get the challenges", "Vreau provocările"],
+    alt: ["Printable 100 envelope and 52 week savings challenge pages", "Pagini de printat cu provocările 100 de plicuri și 52 de săptămâni"]
+  },
+  {
     id: "chores", group: "etsy", etsy: "4646745151", code: "", price: 3.90,
     image: "chores.webp", size: [1200, 900],
     name: ["Kids Chore Chart", "Tabel de sarcini pentru copii"],
@@ -438,16 +417,6 @@ const PRODUCTS = [
       "Șase mesaje originale, în teracotă, verde salvie și muștar, în dimensiuni pentru aproape orice ramă. Mesajele sunt în engleză."],
     button: ["Get the prints", "Vreau printurile"],
     alt: ["Three framed quote prints above a wooden sideboard", "Trei printuri înrămate cu mesaje, deasupra unei comode din lemn"]
-  },
-  {
-    id: "savings", group: "etsy", etsy: "4646736902", code: "", price: 4.50,
-    image: "savings.webp", size: [1200, 900],
-    name: ["Savings Challenges", "Provocări de economisire"],
-    benefit: [
-      "Color in each amount as you save it: 100 envelopes, 52 weeks, $10,000 or your own goal. Printable PDF.",
-      "Colorezi fiecare sumă pe măsură ce o pui deoparte: 100 de plicuri, 52 de săptămâni, 10.000 $ sau ținta ta. PDF de printat, în engleză."],
-    button: ["Get the challenges", "Vreau provocările"],
-    alt: ["Printable 100 envelope and 52 week savings challenge pages", "Pagini de printat cu provocările 100 de plicuri și 52 de săptămâni"]
   },
   {
     id: "meals", group: "etsy", etsy: "4646745769", code: "", price: 3.50,

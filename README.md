@@ -18,11 +18,13 @@ The "Message us" link in the Services section uses `CONTACT_URL`, at the start o
 2. In `index.html`, find `PRODUCTS`, copy one `{ ... }` block, paste it after another one (keep a comma between blocks) and change the values. Set `price` to the full price: the page works out the discounted one.
 3. Open the page, click the new button and check that Gumroad shows the discount. If the code doesn't cover that product, set `code: ""`.
 
-For a product sold only on Etsy, use `group: "etsy-3d"` (3D printed), `"etsy-business"` (small businesses and makers) or `"etsy"` (printables), put the listing number in `etsy` instead of `link`, give the price in EUR and leave `code: ""`. Use a 1200x900 cover. The text above that group and the footer say that only the 3D printed items are shipped, so change both if you add another kind of physical product.
+For a product sold only on Etsy, use `group: "etsy-business"` (small businesses and makers) or `"etsy"` (printables), put the listing number in `etsy` instead of `link`, give the price in EUR and leave `code: ""`. Use a 1200x900 cover.
+
+The page sells digital files only. The three 3D printed items (WiFi sign, door sign, phone stand) were removed on 23 December 2026, because we take no orders for physical products until the company has a production activity code. Their blocks are in the git history and their images are still in `assets/`.
 
 ## Mărțișoare for companies
 
-`martisoare-firme/index.html` is a separate Romanian page (images in `assets/martisoare/`). Prices appear in the hero, the table, the meta description, the `og:description` and the JSON-LD block, and on the card in the main `index.html`, so change them together. The last order day, 12 February 2027, is in the text and in the JSON-LD. After that date, remove the card or update the page. `sitemap.xml` lists both pages.
+`martisoare-firme/index.html` is a separate Romanian page (images in `assets/martisoare/`). It is an interest list only: no orders, no advance payment, no delivery dates. The button opens an email with a consent line; keep that line, and use those addresses only to say that orders are open. The prices are indicative and appear only in the table and the text under it. The JSON-LD has no offer on purpose. `sitemap.xml` lists both pages.
 
 ## Google Search Console
 
