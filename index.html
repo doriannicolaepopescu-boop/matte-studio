@@ -99,7 +99,7 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
 @media(min-width:64rem){
   .list{grid-template-columns:repeat(6,1fr);gap:3.5rem 2rem}
   .product{grid-column:span 2}
-  [data-group=year] .product:nth-child(-n+2),[data-group=etsy-business] .product:nth-child(-n+2),[data-group=etsy] .product,[data-group=etsy-3d] .product,[data-group=business] .product{grid-column:span 3}
+  [data-group=year] .product:nth-child(-n+2),[data-group=etsy-business] .product:nth-child(-n+2),[data-group=etsy] .product,[data-group=business] .product{grid-column:span 3}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -457,6 +457,17 @@ const PRODUCTS = [
     button: ["Order the organizer", "Vreau cutia"],
     note: ["The image is a render. Real photos are in the Etsy listing.", "Imaginea este o randare. Pozele reale sunt în listarea de pe Etsy."],
     alt: ["Render of the weekly organizer on a dark wood nightstand next to a glass of water", "Randare: organizatorul săptămânal pe o noptieră din lemn închis, lângă un pahar cu apă"]
+  },
+  {
+    id: "cable-labels-stl", group: "etsy-3d", etsy: "4647215152", code: "", price: 4.50,
+    image: "cable-labels.webp", size: [1200, 900],
+    name: ["10 Cable Labels, STL + 3MF Files", "10 etichete de cabluri, fișiere STL + 3MF"],
+    benefit: [
+      "Print clip-on labels that show which plug is which. For round cables of 3⁠–⁠5 mm and 5.5⁠–⁠8 mm, in English and Romanian.",
+      "Printezi etichete care se prind de cablu și arată ce ștecher e al cui. Pentru cabluri rotunde de 3⁠–⁠5 mm și 5,5⁠–⁠8 mm, în română și engleză."],
+    button: ["Get the files", "Vreau fișierele"],
+    note: ["The image is a render. Digital files, nothing is shipped. Not yet test-printed by us.", "Imaginea este o randare. Fișiere digitale, nu se livrează nimic fizic. Încă neprintate de noi."],
+    alt: ["Render of a power strip with cords labelled TV, router, laptop, charger and lamp", "Randare: prelungitor cu etichete pe cabluri pentru televizor, router, laptop, încărcător și lampă"]
   }
 ];
 // ---- END OF EDITS ----
