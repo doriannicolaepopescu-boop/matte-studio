@@ -99,7 +99,7 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
 @media(min-width:64rem){
   .list{grid-template-columns:repeat(6,1fr);gap:3.5rem 2rem}
   .product{grid-column:span 2}
-  [data-group=year] .product:nth-child(-n+2),[data-group=etsy-business] .product:nth-child(-n+2),[data-group=etsy] .product,[data-group=etsy-3d] .product,[data-group=business] .product{grid-column:span 3}
+  [data-group=year] .product:nth-child(-n+2),[data-group=etsy-business] .product:nth-child(-n+2),[data-group=etsy] .product,[data-group=etsy-3d] .product:nth-child(-n+2),[data-group=business] .product{grid-column:span 3}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -479,6 +479,17 @@ const PRODUCTS = [
     button: ["Get the files", "Vreau fișierele"],
     note: ["The image is a render. Digital files, nothing is shipped. Not yet test-printed by us or tested on real bottles.", "Imaginea este o randare. Fișiere digitale, nu se livrează nimic fizic. Încă neprintat de noi și netestat pe sticle reale."],
     alt: ["Render of a yellow two-ended cap opener marked 28-32 and 38-41 on a wooden surface", "Randare: desfăcător galben cu două capete, marcat 28-32 și 38-41, pe o suprafață de lemn"]
+  },
+  {
+    id: "key-covers-stl", group: "etsy-3d", etsy: "4647215150", code: "", price: 3.50,
+    image: "key-covers.webp", size: [1200, 900],
+    name: ["4 Key Covers, STL + 3MF Files", "4 huse de chei, fișiere STL + 3MF"],
+    benefit: [
+      "Print covers with a symbol and a big letter for the house, garage, mailbox and cellar keys. Three sizes, for key heads up to 30 mm wide.",
+      "Printezi huse cu simbol și literă mare pentru cheile de la casă, garaj, poștă și beci. Trei mărimi, pentru chei cu capul de cel mult 30 mm lățime."],
+    button: ["Get the files", "Vreau fișierele"],
+    note: ["The image is a render. Digital files, nothing is shipped. Keys and rings not included. Not yet test-printed by us.", "Imaginea este o randare. Fișiere digitale, nu se livrează nimic fizic. Cheile și inelele nu sunt incluse. Încă neprintate de noi."],
+    alt: ["Render of four keys in yellow covers marked H, G, M and C, hanging on hooks", "Randare: patru chei în huse galbene, marcate H, G, M și C, agățate în cârlige"]
   }
 ];
 // ---- END OF EDITS ----
