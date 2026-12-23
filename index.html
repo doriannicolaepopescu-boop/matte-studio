@@ -55,6 +55,9 @@ h3{font-size:1.625rem}
 .off{color:var(--clay);font-weight:500;margin-left:.35rem;white-space:nowrap}
 .cta{flex:none;background:var(--clay);color:#fff;font-weight:500;text-decoration:none;padding:.7rem 1.1rem;border-radius:2px}
 .cta:hover{background:var(--clay-dark)}
+.shop{display:inline-block;margin-top:1rem;border:2px solid var(--clay);color:var(--clay);font-weight:500;text-decoration:none;padding:.65rem 1.1rem;border-radius:2px}
+.shop:hover{background:var(--clay);color:#fff}
+.note{max-width:34rem;color:var(--soft);margin:-.75rem 0 1.5rem}
 .ends{margin-top:.5rem;font-size:.875rem;color:var(--soft)}
 .service{background:var(--clay-dark);color:#FBF3EA;margin-top:3rem;padding:1.75rem 1.5rem}
 .service h3{font-size:2rem}
@@ -82,7 +85,7 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
 @media(min-width:64rem){
   .list{grid-template-columns:repeat(6,1fr);gap:3.5rem 2rem}
   .product{grid-column:span 2}
-  [data-group=year] .product:nth-child(-n+2),[data-group=business] .product{grid-column:span 3}
+  [data-group=year] .product:nth-child(-n+2),[data-group=etsy] .product:nth-child(-n+2),[data-group=business] .product{grid-column:span 3}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -96,11 +99,12 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
       <div class="lang" role="group" aria-label="Language" hidden><button type="button" data-lang="ro" lang="ro" aria-label="Română">RO</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></div>
     </div>
     <p class="intro" data-ro="Fișiere pe care le descarci azi și le folosești tot anul.">Files you download today and use all year.</p>
-    <nav aria-label="Products"><a href="#wall-art" data-ro="Artă pentru pereți">Wall art</a><a href="#business" data-ro="Pentru afaceri locale">For local businesses</a></nav>
+    <a class="shop" href="https://www.etsy.com/shop/MatteCreative?utm_source=linkinbio&amp;utm_medium=bio&amp;utm_campaign=launch2027&amp;utm_content=shop" data-ro="Suntem și pe Etsy">Also on Etsy</a>
+    <nav aria-label="Products"><a href="#wall-art" data-ro="Artă pentru pereți">Wall art</a><a href="#etsy" data-ro="Doar pe Etsy">Only on Etsy</a><a href="#business" data-ro="Pentru afaceri locale">For local businesses</a></nav>
   </div>
 </header>
 <main>
-  <noscript><p class="wrap">See every product in <a href="https://4114463351466.gumroad.com/?utm_source=linkinbio">our Gumroad shop</a>.</p></noscript>
+  <noscript><p class="wrap">See every product in <a href="https://4114463351466.gumroad.com/?utm_source=linkinbio">our Gumroad shop</a> and <a href="https://www.etsy.com/shop/MatteCreative?utm_source=linkinbio">our Etsy shop</a>.</p></noscript>
   <section id="year">
     <div class="wrap">
       <h2 data-ro="Pentru 2027">For your 2027</h2>
@@ -111,6 +115,13 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
     <div class="wrap">
       <h2 data-ro="Artă pentru pereți">Wall art</h2>
       <div class="list" data-group="wall-art"></div>
+    </div>
+  </section>
+  <section id="etsy">
+    <div class="wrap">
+      <h2 data-ro="Doar pe Etsy">Only on Etsy</h2>
+      <p class="note" data-ro="Plătești pe Etsy. Semnul WiFi este printat la comandă și se livrează în România și UE. Restul sunt fișiere pe care le descarci imediat.">You pay on Etsy. The WiFi sign is printed to order and ships to Romania and the EU. Everything else is an instant download.</p>
+      <div class="list" data-group="etsy"></div>
     </div>
   </section>
   <section class="business" id="business">
@@ -130,7 +141,7 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
 </main>
 <footer>
   <div class="wrap">
-    <p data-ro="Produsele sunt fișiere digitale, plătite și livrate prin Gumroad. Nu se expediază nimic prin poștă.">Products are digital files, paid for and delivered through Gumroad. Nothing is shipped.</p>
+    <p data-ro="Produsele sunt fișiere digitale, plătite și livrate prin Gumroad sau Etsy. Prin poștă trimitem doar semnul WiFi printat 3D.">Products are digital files, paid for and delivered through Gumroad or Etsy. Only the 3D printed WiFi sign is shipped by post.</p>
     <p>Matte Studio, <a href="mailto:mattestudiosrl@gmail.com">mattestudiosrl@gmail.com</a></p>
   </div>
 </footer>
@@ -144,10 +155,12 @@ const DISCOUNT = 30; // percent, applied to every product that has a code
 
 // To add a product, copy one { ... } block, paste it in and change the values.
 // group: "year", "wall-art" or "business". link: the end of the Gumroad address (/l/xxxxx).
+// For a product sold only on Etsy use group: "etsy", etsy: the listing number instead of link,
+// a price in EUR and code: "".
 // price: the full price in USD. code: "" if there is no discount. Texts are [English, Romanian].
 const PRODUCTS = [
   {
-    id: "planner", group: "year", link: "ginms", code: "LAUNCH2027", price: 9.00,
+    id: "planner", group: "year", link: "ginms", code: "LAUNCH2027", price: 7.00,
     image: "planner.webp", size: [1200, 675],
     name: ["2027 Planner", "Planner 2027"],
     benefit: [
@@ -245,6 +258,86 @@ const PRODUCTS = [
       "35 de emailuri scurte ca să-ți vinzi serviciile afacerilor locale, cu subiecte A/B. În română și engleză."],
     button: ["Get the templates", "Vreau emailurile"],
     alt: ["Cold Email Templates cover with two sample subject lines", "Coperta Cold Email Templates, cu două exemple de subiect"]
+  },
+  {
+    id: "wifi", group: "etsy", etsy: "4646738050", code: "", price: 17.90,
+    image: "wifi.webp", size: [1200, 900],
+    name: ["WiFi QR Sign, 3D Printed", "Semn WiFi cu cod QR, printat 3D"],
+    benefit: [
+      "Guests scan it and they are connected, with no password to type. Made for your own network, 10 x 12 cm, with a stand.",
+      "Musafirii scanează codul și sunt conectați, fără să tasteze parola. Făcut pentru rețeaua ta, 10 x 12 cm, cu suport."],
+    button: ["Get the sign", "Vreau semnul"],
+    alt: ["White 3D printed WiFi sign with a raised black QR code, standing on two legs", "Semn WiFi alb printat 3D, cu cod QR negru în relief, pe două piciorușe"]
+  },
+  {
+    id: "inventory", group: "etsy", etsy: "4646746929", code: "", price: 9.90,
+    image: "inventory.webp", size: [1200, 900],
+    name: ["Inventory Tracker", "Gestiune de stoc"],
+    benefit: [
+      "See what is on the shelf, what is running low and what to order next. In Excel or Google Sheets, English and Romanian.",
+      "Vezi ce ai pe raft, ce se termină și ce trebuie comandat. În Excel sau Google Sheets, în română și engleză."],
+    button: ["Get the tracker", "Vreau trackerul"],
+    alt: ["Inventory tracker dashboard with stock charts and a reorder list", "Panoul de gestiune a stocului, cu grafice și listă de recomandat"]
+  },
+  {
+    id: "crm", group: "etsy", etsy: "4646738156", code: "", price: 9.90,
+    image: "crm.webp", size: [1200, 900],
+    name: ["Client CRM", "CRM pentru clienți"],
+    benefit: [
+      "Know your best clients, whose birthday is coming up and who to call this week. In Excel or Google Sheets, English and Romanian.",
+      "Afli cine sunt cei mai buni clienți, cine își serbează ziua și pe cine să suni săptămâna asta. În Excel sau Google Sheets, în română și engleză."],
+    button: ["Get the CRM", "Vreau CRM-ul"],
+    alt: ["Client CRM dashboard with revenue and client tier charts", "Panoul CRM, cu grafice de încasări și categorii de clienți"]
+  },
+  {
+    id: "appointments", group: "etsy", etsy: "4646738158", code: "", price: 9.90,
+    image: "appointments.webp", size: [1200, 900],
+    name: ["Appointment Tracker", "Agendă de programări"],
+    benefit: [
+      "Bookings, no-shows and revenue per service for salons and service businesses. In Excel or Google Sheets, English and Romanian.",
+      "Programări, neprezentări și încasări pe serviciu, pentru saloane și servicii. În Excel sau Google Sheets, în română și engleză."],
+    button: ["Get the tracker", "Vreau agenda"],
+    alt: ["Appointment tracker dashboard with booking and revenue charts", "Panoul agendei de programări, cu grafice de programări și încasări"]
+  },
+  {
+    id: "chores", group: "etsy", etsy: "4646745151", code: "", price: 3.90,
+    image: "chores.webp", size: [1200, 900],
+    name: ["Kids Chore Chart", "Tabel de sarcini pentru copii"],
+    benefit: [
+      "Chore charts, routines and a star reward chart to print as often as you need. A4 and US Letter.",
+      "Tabele de sarcini, rutine și recompense cu stele, de printat ori de câte ori ai nevoie. A4 și US Letter, în engleză."],
+    button: ["Get the charts", "Vreau tabelele"],
+    alt: ["Printable weekly chore chart and reward chart in pastel colors", "Tabel săptămânal de sarcini și tabel de recompense, în culori pastel"]
+  },
+  {
+    id: "quotes", group: "etsy", etsy: "4646745649", code: "", price: 7.50,
+    image: "quotes.webp", size: [1200, 900],
+    name: ["Quote Prints, Set of 6", "Printuri cu mesaje, set de 6"],
+    benefit: [
+      "Six original quotes in terracotta, sage and mustard, in sizes for almost any frame.",
+      "Șase mesaje originale, în teracotă, verde salvie și muștar, în dimensiuni pentru aproape orice ramă. Mesajele sunt în engleză."],
+    button: ["Get the prints", "Vreau printurile"],
+    alt: ["Three framed quote prints above a wooden sideboard", "Trei printuri înrămate cu mesaje, deasupra unei comode din lemn"]
+  },
+  {
+    id: "savings", group: "etsy", etsy: "4646736902", code: "", price: 4.50,
+    image: "savings.webp", size: [1200, 900],
+    name: ["Savings Challenges", "Provocări de economisire"],
+    benefit: [
+      "Color in each amount as you save it: 100 envelopes, 52 weeks, $10,000 or your own goal. Printable PDF.",
+      "Colorezi fiecare sumă pe măsură ce o pui deoparte: 100 de plicuri, 52 de săptămâni, 10.000 $ sau ținta ta. PDF de printat, în engleză."],
+    button: ["Get the challenges", "Vreau provocările"],
+    alt: ["Printable 100 envelope and 52 week savings challenge pages", "Pagini de printat cu provocările 100 de plicuri și 52 de săptămâni"]
+  },
+  {
+    id: "meals", group: "etsy", etsy: "4646745769", code: "", price: 3.50,
+    image: "meals.webp", size: [1200, 900],
+    name: ["Meal Planner", "Planificator de mese"],
+    benefit: [
+      "Plan the week’s meals, then shop from a grocery list sorted by aisle. Printable PDF.",
+      "Planifici mesele săptămânii, apoi faci cumpărăturile după o listă împărțită pe raioane. PDF de printat, în engleză."],
+    button: ["Get the planner", "Vreau planificatorul"],
+    alt: ["Printable weekly meal plan and grocery list", "Plan săptămânal de mese și listă de cumpărături, de printat"]
   }
 ];
 // ---- END OF EDITS ----
@@ -260,9 +353,10 @@ function el(tag, props = {}, ...children) {
 }
 function card(p, first) {
   const t = pair => pair[lang === "ro" ? 1 : 0];
-  const money = n => lang === "ro" ? n.toFixed(2).replace(".", ",") + " $" : "$" + n.toFixed(2);
+  const sign = p.etsy ? "€" : "$";
+  const money = n => lang === "ro" ? n.toFixed(2).replace(".", ",") + " " + sign : sign + n.toFixed(2);
   const sale = offerOn && p.code;
-  const url = new URL("https://4114463351466.gumroad.com/l/" + p.link);
+  const url = new URL(p.etsy ? "https://www.etsy.com/listing/" + p.etsy : "https://4114463351466.gumroad.com/l/" + p.link);
   if (sale) url.searchParams.set("code", p.code);
   url.searchParams.set("utm_source", "linkinbio");
   url.searchParams.set("utm_medium", "bio");

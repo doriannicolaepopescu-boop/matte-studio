@@ -14,6 +14,8 @@ The "Message us" button uses `CONTACT_URL`, at the start of the script in `index
 2. In `index.html`, find `PRODUCTS`, copy one `{ ... }` block, paste it after another one (keep a comma between blocks) and change the values. Set `price` to the full price: the page works out the discounted one.
 3. Open the page, click the new button and check that Gumroad shows the discount. If the code doesn't cover that product, set `code: ""`.
 
+For a product sold only on Etsy, use `group: "etsy"`, put the listing number in `etsy` instead of `link`, give the price in EUR and leave `code: ""`. Use a 1200x900 cover. The text above that group and the footer say that only the WiFi sign is shipped, so change both if you add another physical product.
+
 ## Hosting
 
 GitHub Pages serves the `main` branch of this repository for free. Push a change to `main` and the page updates in a minute or two.
