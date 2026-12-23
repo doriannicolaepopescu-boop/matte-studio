@@ -10,11 +10,14 @@
 <meta property="og:description" content="Planner, budget tracker, wall art and business templates. 30% off until January 15.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://doriannicolaepopescu-boop.github.io/matte-studio/">
-<meta property="og:image" content="https://doriannicolaepopescu-boop.github.io/matte-studio/assets/share.jpg">
+<meta property="og:image" content="https://doriannicolaepopescu-boop.github.io/matte-studio/assets/share-logo.png">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="900">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Matte Studio logo">
 <link rel="canonical" href="https://doriannicolaepopescu-boop.github.io/matte-studio/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F4ECE1'/%3E%3Cpath d='M4 32V18a12 12 0 0 1 24 0v14z' fill='%23B4623F'/%3E%3Cpath d='M11 32V19a5 5 0 0 1 10 0v13z' fill='%23F4ECE1'/%3E%3C/svg%3E">
+<link rel="icon" href="assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="assets/favicon.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/CormorantGaramond-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Cormorant;src:url(assets/CormorantGaramond-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
@@ -32,11 +35,13 @@ a{color:inherit}
 .tiles{display:block;width:100%;height:2rem}
 header .wrap{padding-block:1.25rem 1.5rem}
 .top{display:flex;justify-content:space-between;align-items:center;gap:1rem}
-h1{font-size:2.25rem}
+h1{font-size:2.25rem;display:flex;align-items:center;gap:.3em;white-space:nowrap}
+h1 img{height:1em;width:auto}
+@media(max-width:24rem){h1{font-size:1.625rem}}
 .lang{display:flex;margin-right:-.6rem}
 .lang button{font:500 .875rem Inter,system-ui,sans-serif;color:var(--soft);background:none;border:0;min-width:2.75rem;min-height:2.75rem;cursor:pointer}
 .lang [aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
-.intro{max-width:34rem;color:var(--soft)}
+.intro{max-width:34rem;margin-top:.5rem;color:var(--soft)}
 nav{display:flex;flex-wrap:wrap;gap:0 1.5rem;margin-top:.5rem}
 nav a{font-weight:500;padding-block:.65rem;text-underline-offset:.3em;text-decoration-color:var(--clay)}
 section h2{font-size:2rem;margin-bottom:1.25rem}
@@ -104,7 +109,7 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
   <svg class="tiles" aria-hidden="true"><defs><pattern id="t" width="288" height="48" patternUnits="userSpaceOnUse"><path fill="#EADFCF" d="M0 0h288v48H0z"/><path fill="#B4623F" d="M0 0h48A48 48 0 0 1 0 48z"/><path fill="#DCC3A0" d="M96 0v48H48A48 48 0 0 1 96 0z"/><path fill="#C79356" d="M96 0h48v48A48 48 0 0 1 96 0z"/><path fill="#8E4D37" d="M144 48V0a48 48 0 0 1 48 48z"/><path fill="#E2BCA6" d="M240 0v48h-48a48 48 0 0 1 48-48z"/><path fill="#9FA083" d="M240 0h48v48a48 48 0 0 1-48-48z"/></pattern></defs><rect width="100%" height="48" fill="url(#t)"/></svg>
   <div class="wrap">
     <div class="top">
-      <h1>Matte Studio</h1>
+      <h1><img src="assets/logo.svg" width="557" height="531" alt="">Matte Studio</h1>
       <div class="lang" role="group" aria-label="Language" hidden><button type="button" data-lang="ro" lang="ro" aria-label="Română">RO</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></div>
     </div>
     <p class="intro" data-ro="Servicii pentru afaceri locale și fișiere digitale pe care le folosești tot anul">Services for local businesses, and digital files you use all year</p>

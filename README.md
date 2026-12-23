@@ -4,6 +4,10 @@ One static page: `index.html` plus the `assets/` folder. No build step. To previ
 
 Live at https://doriannicolaepopescu-boop.github.io/matte-studio/
 
+## Logo
+
+`assets/logo.svg` is the official logo (M with a dot, #b7b7b7 and #030707). Do not change its shape, proportions or colours; on a dark background put it on a white surface. The browser icons (`favicon.svg`, `favicon-48.png`, `apple-touch-icon.png`) and the share image (`share-logo.png`) use it on white. `accounts/source/render.sh` in the matte-marketing repository renders the PNG files.
+
 ## Service links
 
 The three cards at the top (website audit, AI receptionist, portfolio) take their addresses from `SERVICE_URLS`, at the start of the script in `index.html`, as `[English, Romanian]`. The page adds `utm_source=linkinbio`. When the pages move, change them there. The same addresses are also in the cards' `href`, used only when JavaScript is off.
