@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matte Studio | Planner, budget tracker, wall art and business templates</title>
+<meta name="description" content="2027 planners and calendars, budget spreadsheets, printable wall art, and templates for local businesses. 30% off until January 15.">
+<meta name="theme-color" content="#FCFAF6">
+<meta property="og:title" content="Matte Studio">
+<meta property="og:description" content="Planner, budget tracker, wall art and business templates. 30% off until January 15.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://doriannicolaepopescu-boop.github.io/matte-studio/">
+<meta property="og:image" content="https://doriannicolaepopescu-boop.github.io/matte-studio/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="900">
+<link rel="canonical" href="https://doriannicolaepopescu-boop.github.io/matte-studio/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F4ECE1'/%3E%3Cpath d='M4 32V18a12 12 0 0 1 24 0v14z' fill='%23B4623F'/%3E%3Cpath d='M11 32V19a5 5 0 0 1 10 0v13z' fill='%23F4ECE1'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/CormorantGaramond-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Cormorant;src:url(assets/CormorantGaramond-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(assets/Inter-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(assets/Inter-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--paper:#FCFAF6;--sand:#EFE5D7;--ink:#2F2621;--soft:#66574D;--clay:#8E4D37;--clay-dark:#753D2A;--line:#DDD0BF}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 1rem/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Cormorant,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:72rem;margin:auto;padding-inline:1.25rem}
+.tiles{display:block;width:100%;height:2rem}
+header .wrap{padding-block:1.25rem 1.5rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+h1{font-size:2.25rem}
+.lang{display:flex;margin-right:-.6rem}
+.lang button{font:500 .875rem Inter,system-ui,sans-serif;color:var(--soft);background:none;border:0;min-width:2.75rem;min-height:2.75rem;cursor:pointer}
+.lang [aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
+.intro{max-width:34rem;color:var(--soft)}
+nav{display:flex;flex-wrap:wrap;gap:0 1.5rem;margin-top:.5rem}
+nav a{font-weight:500;padding-block:.65rem;text-underline-offset:.3em;text-decoration-color:var(--clay)}
+section h2{font-size:2rem;margin-bottom:1.25rem}
+section{padding-bottom:3rem}
+.business{background:var(--sand);padding-block:2.5rem 3rem}
+.list{display:grid;gap:2.5rem}
+.product{display:flex;flex-direction:column}
+.product img{display:block;width:100%;height:auto}
+.body{padding-top:1rem;display:flex;flex-direction:column;flex:1}
+h3{font-size:1.625rem}
+.benefit{margin-top:.35rem;max-width:34rem;color:var(--soft)}
+.buy{padding-top:.9rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:auto}
+.price{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .5rem}
+.price strong{flex-basis:100%;font-size:1.375rem;font-weight:500}
+.price s{color:var(--soft)}
+.off{color:var(--clay);font-weight:500;margin-left:.35rem;white-space:nowrap}
+.cta{flex:none;background:var(--clay);color:#fff;font-weight:500;text-decoration:none;padding:.7rem 1.1rem;border-radius:2px}
+.cta:hover{background:var(--clay-dark)}
+.ends{margin-top:.5rem;font-size:.875rem;color:var(--soft)}
+.service{background:var(--clay-dark);color:#FBF3EA;margin-top:3rem;padding:1.75rem 1.5rem}
+.service h3{font-size:2rem}
+.service p{max-width:36rem;margin-top:.6rem}
+.service .cta{display:inline-block;margin-top:1.1rem;background:#FBF3EA;color:var(--clay-dark)}
+.service .cta:hover{background:#fff}
+.service :focus-visible{outline-color:#fff}
+footer{padding-block:2rem 2.5rem;color:var(--soft);font-size:.9375rem}
+footer p+p{margin-top:.35rem}
+[hidden]{display:none!important}
+@media(min-width:48rem){
+  .tiles{height:3rem}
+  header .wrap{padding-block:2rem 2.5rem}
+  h1{font-size:3.25rem}
+  .intro{font-size:1.125rem}
+  section h2{font-size:2.75rem;margin-bottom:1.75rem}
+  section{padding-bottom:5rem}
+  .business{padding-block:4rem 5rem}
+  .list{grid-template-columns:1fr 1fr;gap:3rem 2.5rem}
+  .service{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;padding:3rem}
+  .service h3{font-size:2.75rem}
+  .service p:first-child{margin-top:0}
+}
+@media(min-width:64rem){
+  .list{grid-template-columns:repeat(6,1fr);gap:3.5rem 2rem}
+  .product{grid-column:span 2}
+  [data-group=year] .product:nth-child(-n+2),[data-group=business] .product{grid-column:span 3}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <svg class="tiles" aria-hidden="true"><defs><pattern id="t" width="288" height="48" patternUnits="userSpaceOnUse"><path fill="#EADFCF" d="M0 0h288v48H0z"/><path fill="#B4623F" d="M0 0h48A48 48 0 0 1 0 48z"/><path fill="#DCC3A0" d="M96 0v48H48A48 48 0 0 1 96 0z"/><path fill="#C79356" d="M96 0h48v48A48 48 0 0 1 96 0z"/><path fill="#8E4D37" d="M144 48V0a48 48 0 0 1 48 48z"/><path fill="#E2BCA6" d="M240 0v48h-48a48 48 0 0 1 48-48z"/><path fill="#9FA083" d="M240 0h48v48a48 48 0 0 1-48-48z"/></pattern></defs><rect width="100%" height="48" fill="url(#t)"/></svg>
+  <div class="wrap">
+    <div class="top">
+      <h1>Matte Studio</h1>
+      <div class="lang" role="group" aria-label="Language" hidden><button type="button" data-lang="ro" lang="ro" aria-label="Română">RO</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></div>
+    </div>
+    <p class="intro" data-ro="Fișiere pe care le descarci azi și le folosești tot anul.">Files you download today and use all year.</p>
+    <nav aria-label="Products"><a href="#wall-art" data-ro="Artă pentru pereți">Wall art</a><a href="#business" data-ro="Pentru afaceri locale">For local businesses</a></nav>
+  </div>
+</header>
+<main>
+  <noscript><p class="wrap">See every product in <a href="https://4114463351466.gumroad.com/?utm_source=linkinbio">our Gumroad shop</a>.</p></noscript>
+  <section id="year">
+    <div class="wrap">
+      <h2 data-ro="Pentru 2027">For your 2027</h2>
+      <div class="list" data-group="year"></div>
+    </div>
+  </section>
+  <section id="wall-art">
+    <div class="wrap">
+      <h2 data-ro="Artă pentru pereți">Wall art</h2>
+      <div class="list" data-group="wall-art"></div>
+    </div>
+  </section>
+  <section class="business" id="business">
+    <div class="wrap">
+      <h2 data-ro="Pentru afaceri locale">For local businesses</h2>
+      <div class="list" data-group="business"></div>
+    <article class="service">
+      <h3 data-ro="Vrei să îl instalăm noi?">Want it set up for you?</h3>
+      <div>
+        <p data-ro="Recepționer AI este serviciul nostru: îți instalăm un asistent care răspunde clienților pe site și trimite un SMS când pierzi un apel.">Recepționer AI is our done-for-you service: an assistant that answers customers on your website and texts back when you miss a call.</p>
+        <p id="message-hint" data-ro="Scrie-ne „recepționer” pe profilul de pe care ai ajuns aici.">Message us the word “receptionist” on the profile that brought you here.</p>
+        <a class="cta" id="message-link" href="#business" data-ro="Scrie-ne" hidden>Message us</a>
+      </div>
+    </article>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p data-ro="Produsele sunt fișiere digitale, plătite și livrate prin Gumroad. Nu se expediază nimic prin poștă.">Products are digital files, paid for and delivered through Gumroad. Nothing is shipped.</p>
+    <p>Matte Studio</p>
+  </div>
+</footer>
+<script>
+// ---- EDIT HERE ----
+// Your contact link, e.g. "https://wa.me/40..." or "mailto:...". While it is empty,
+// the service card asks people to message the profile they came from.
+const CONTACT_URL = "";
+const OFFER_ENDS = "2027-01-15T21:59:59Z"; // when the first Gumroad codes expire
+const DISCOUNT = 30; // percent, applied to every product that has a code
+
+// To add a product, copy one { ... } block, paste it in and change the values.
+// group: "year", "wall-art" or "business". link: the end of the Gumroad address (/l/xxxxx).
+// price: the full price in USD. code: "" if there is no discount. Texts are [English, Romanian].
+const PRODUCTS = [
+  {
+    id: "planner", group: "year", link: "ginms", code: "LAUNCH2027", price: 9.00,
+    image: "planner.webp", size: [1200, 675],
+    name: ["2027 Planner", "Planner 2027"],
+    benefit: [
+      "Tap from year to month to week on your iPad, or print only the pages you need.",
+      "Treci dintr-o atingere de la an la lună și săptămână pe iPad sau printezi doar paginile de care ai nevoie."],
+    button: ["Get the planner", "Vreau plannerul"],
+    alt: ["2027 Planner cover with month and week pages", "Coperta Plannerului 2027, cu pagini lunare și săptămânale"]
+  },
+  {
+    id: "budget", group: "year", link: "jldah", code: "LAUNCH2027", price: 9.50,
+    image: "budget.webp", size: [1200, 675],
+    name: ["2027 Budget Tracker", "Budget Tracker 2027"],
+    benefit: [
+      "Type in what you earn and spend. The dashboard shows where the money went, in Excel or Google Sheets.",
+      "Introduci ce câștigi și ce cheltuiești, iar panoul îți arată unde s-au dus banii. În Excel sau Google Sheets."],
+    button: ["Get the tracker", "Vreau trackerul"],
+    alt: ["2027 Budget Tracker dashboard on a laptop and a phone", "Panoul Budget Tracker 2027 pe laptop și telefon"]
+  },
+  {
+    id: "calendar", group: "year", link: "velkqp", code: "LAUNCH2027", price: 4.50,
+    image: "calendar.webp", size: [1200, 675],
+    name: ["2027 Wall Calendar", "Calendar de perete 2027"],
+    benefit: [
+      "A soft landscape for every month, with date boxes big enough to write in. Print it on A4 or US Letter.",
+      "Un peisaj calm pentru fiecare lună și căsuțe mari, în care chiar poți scrie. Îl printezi pe A4 sau US Letter."],
+    button: ["Get the calendar", "Vreau calendarul"],
+    alt: ["Printed 2027 wall calendar pages with seasonal landscapes", "Pagini din calendarul de perete 2027, cu peisaje de sezon"]
+  },
+  {
+    id: "wedding", group: "year", link: "uppgtw", code: "LAUNCH2027", price: 9.50,
+    image: "wedding.webp", size: [1200, 675],
+    name: ["Wedding Budget Planner", "Buget de nuntă"],
+    benefit: [
+      "Budget, vendors, guest list and checklist in one spreadsheet you can share with your partner.",
+      "Buget, furnizori, invitați și listă de sarcini într-un singur fișier, pe care îl completați împreună."],
+    button: ["Get the planner", "Vreau fișierul"],
+    alt: ["Wedding budget dashboard with totals and a cost chart", "Panoul bugetului de nuntă, cu totaluri și grafic de costuri"]
+  },
+  {
+    id: "debt", group: "year", link: "neflth", code: "LAUNCH2027", price: 6.50,
+    image: "debt.webp", size: [1200, 675],
+    name: ["Debt Payoff Tracker", "Plan de achitare a datoriilor"],
+    benefit: [
+      "Enter your debts once and get a payoff date for each one. Compare snowball and avalanche in one click.",
+      "Introduci datoriile o singură dată și afli când scapi de fiecare. Compari metodele snowball și avalanche cu un clic."],
+    button: ["Get the tracker", "Vreau trackerul"],
+    alt: ["Debt payoff plan with a timeline chart", "Plan de achitare a datoriilor, cu grafic în timp"]
+  },
+  {
+    id: "wallart", group: "wall-art", link: "nlkbmk", code: "LAUNCH2027", price: 12.00,
+    image: "wall-art.webp", size: [950, 800],
+    name: ["Neutral Abstract, Set of 6", "Abstract neutru, set de 6"],
+    benefit: [
+      "Six matching terracotta and beige prints for a full gallery wall.",
+      "Șase printuri asortate, teracotă și bej, pentru un perete întreg."],
+    button: ["Get the prints", "Vreau printurile"],
+    alt: ["Six framed abstract prints in terracotta, sand and sage", "Șase printuri abstracte înrămate, în teracotă, nisip și verde salvie"]
+  },
+  {
+    id: "botanical", group: "wall-art", link: "anfqvm", code: "LAUNCH2027", price: 8.50,
+    image: "botanical.webp", size: [950, 800],
+    name: ["Botanical Line Art, Set of 6", "Plante în linii fine, set de 6"],
+    benefit: [
+      "Six fine-line plant drawings in sage, blush and sand, for a bedroom or home office.",
+      "Șase desene cu plante, în verde salvie, roz pal și nisip, pentru dormitor sau birou."],
+    button: ["Get the prints", "Vreau printurile"],
+    alt: ["Six framed line drawings of plants on soft color shapes", "Șase desene înrămate cu plante, pe forme în culori calde"]
+  },
+  {
+    id: "nursery", group: "wall-art", link: "zrzojw", code: "LAUNCH2027", price: 8.50,
+    image: "nursery.webp", size: [950, 800],
+    name: ["Nursery Animals, Set of 6", "Animale pentru camera copilului, set de 6"],
+    benefit: [
+      "A bear, bunny, fox, elephant, whale and lion in soft pastels for a baby’s room.",
+      "Urs, iepuraș, vulpe, elefant, balenă și leu, în culori pastel, pentru camera bebelușului."],
+    button: ["Get the prints", "Vreau printurile"],
+    alt: ["Six framed pastel animal prints", "Șase printuri înrămate cu animale în culori pastel"]
+  },
+  {
+    id: "receptionist", group: "business", link: "qsowiz", code: "RECEPTIONIST30", price: 19.00,
+    image: "receptionist.webp", size: [1200, 675],
+    name: ["AI Receptionist Prompt Pack", "AI Receptionist Prompt Pack"],
+    benefit: [
+      "Copy-paste prompts, FAQs and missed-call texts that turn a chatbot into a front desk, for 6 types of business.",
+      "Prompturi, răspunsuri și SMS-uri pentru apeluri pierdute, gata de copiat, pentru 6 tipuri de afaceri. În engleză."],
+    button: ["Get the prompts", "Vreau prompturile"],
+    alt: ["AI Receptionist Prompt Pack cover with a sample booking chat", "Coperta AI Receptionist Prompt Pack, cu un exemplu de conversație pentru programare"]
+  },
+  {
+    id: "coldemail", group: "business", link: "racqz", code: "COLDEMAIL30", price: 15.00,
+    image: "cold-email.webp", size: [1200, 675],
+    name: ["Cold Email Templates", "Cold Email Templates"],
+    benefit: [
+      "35 short emails for selling your services to local businesses, with A/B subject lines. In English and Romanian.",
+      "35 de emailuri scurte ca să-ți vinzi serviciile afacerilor locale, cu subiecte A/B. În română și engleză."],
+    button: ["Get the templates", "Vreau emailurile"],
+    alt: ["Cold Email Templates cover with two sample subject lines", "Coperta Cold Email Templates, cu două exemple de subiect"]
+  }
+];
+// ---- END OF EDITS ----
+
+const $$ = s => document.querySelectorAll(s);
+const offerOn = Date.now() <= Date.parse(OFFER_ENDS);
+let lang = "en";
+
+function el(tag, props = {}, ...children) {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...children);
+  return e;
+}
+function card(p, first) {
+  const t = pair => pair[lang === "ro" ? 1 : 0];
+  const money = n => lang === "ro" ? n.toFixed(2).replace(".", ",") + " $" : "$" + n.toFixed(2);
+  const sale = offerOn && p.code;
+  const url = new URL("https://4114463351466.gumroad.com/l/" + p.link);
+  if (sale) url.searchParams.set("code", p.code);
+  url.searchParams.set("utm_source", "linkinbio");
+  url.searchParams.set("utm_medium", "bio");
+  url.searchParams.set("utm_campaign", "launch2027");
+  url.searchParams.set("utm_content", p.id);
+
+  const price = el("p", {className: "price"},
+    el("strong", {}, money(sale ? Math.round(p.price * (100 - DISCOUNT)) / 100 : p.price)));
+  if (sale) price.append(el("span", {},
+    el("span", {className: "sr"}, t(["was ", "înainte "])), el("s", {}, money(p.price)), " ",
+    el("span", {className: "off"}, t([DISCOUNT + "% off", "-" + DISCOUNT + "%"]))));
+
+  const cta = el("a", {className: "cta", href: url.href}, t(p.button));
+  cta.setAttribute("aria-label", t(p.button) + ": " + t(p.name));
+  const body = el("div", {className: "body"},
+    el("h3", {}, t(p.name)), el("p", {className: "benefit"}, t(p.benefit)),
+    el("div", {className: "buy"}, price, cta));
+  if (sale) body.append(el("p", {className: "ends"},
+    t(["Launch offer ends Jan 15", "Oferta de lansare se încheie pe 15 ianuarie"])));
+  return el("article", {className: "product"},
+    el("img", {loading: first ? "eager" : "lazy", width: p.size[0], height: p.size[1], alt: t(p.alt), src: "assets/" + p.image}), body);
+}
+
+if (CONTACT_URL) {
+  const a = document.getElementById("message-link");
+  a.href = CONTACT_URL;
+  if (/^https?:/.test(CONTACT_URL)) {
+    const u = new URL(CONTACT_URL);
+    u.searchParams.set("utm_source", "linkinbio");
+    a.href = u.href;
+  }
+  a.hidden = false;
+  document.getElementById("message-hint").hidden = true;
+}
+
+$$("[data-ro]").forEach(e => e.dataset.en = e.textContent);
+function setLang(l) {
+  lang = document.documentElement.lang = l;
+  $$("[data-ro]").forEach(e => e.textContent = e.dataset[l]);
+  $$("[data-group]").forEach(g => g.replaceChildren(
+    ...PRODUCTS.filter(p => p.group === g.dataset.group).map(p => card(p, p === PRODUCTS[0]))));
+  $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+}
+let saved;
+try { saved = localStorage.getItem("lang"); } catch {}
+setLang((new URLSearchParams(location.search).get("lang") || saved) === "ro" ? "ro" : "en");
+document.querySelector(".lang").hidden = false;
+$$("[data-lang]").forEach(b => b.onclick = () => {
+  setLang(b.dataset.lang);
+  try { localStorage.setItem("lang", b.dataset.lang); } catch {}
+});
+</script>
+</body>
+</html>
