@@ -106,8 +106,8 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
       <h1>Matte Studio</h1>
       <div class="lang" role="group" aria-label="Language" hidden><button type="button" data-lang="ro" lang="ro" aria-label="Română">RO</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></div>
     </div>
-    <p class="intro" data-ro="Fișiere pe care le descarci azi și le folosești tot anul.">Files you download today and use all year.</p>
-    <a class="shop" href="https://www.etsy.com/shop/MatteCreative?utm_source=linkinbio&amp;utm_medium=bio&amp;utm_campaign=launch2027&amp;utm_content=shop" data-ro="Suntem și pe Etsy">Also on Etsy</a>
+    <p class="intro" data-ro="Servicii pentru afaceri locale și fișiere digitale pe care le folosești tot anul">Services for local businesses, and digital files you use all year</p>
+    <a class="shop" id="shop-link" href="https://www.etsy.com/shop/MatteCreative?utm_source=linkinbio&amp;utm_medium=bio&amp;utm_campaign=launch2027&amp;utm_content=shop" data-ro="Suntem și pe Etsy">Also on Etsy</a>
     <nav aria-label="Sections"><a href="#services" data-ro="Servicii">Services</a><a href="#wall-art" data-ro="Artă pentru pereți">Wall art</a><a href="#etsy" data-ro="Doar pe Etsy">Only on Etsy</a><a href="#business" data-ro="Pentru afaceri locale">For local businesses</a></nav>
   </div>
 </header>
@@ -465,6 +465,13 @@ const PRODUCTS = [
 const $$ = s => document.querySelectorAll(s);
 const offerOn = Date.now() <= Date.parse(OFFER_ENDS);
 let lang = "en";
+// Where the visitor came from: ?utm_source=youtube on this page becomes utm_medium=youtube on the outgoing links.
+const cameFrom = (new URLSearchParams(location.search).get("utm_source") || "").toLowerCase().replace(/[^a-z0-9._-]/g, "").slice(0, 40);
+function tag(u) {
+  u.searchParams.set("utm_source", "linkinbio");
+  if (cameFrom && cameFrom !== "linkinbio") u.searchParams.set("utm_medium", cameFrom);
+  return u;
+}
 
 function el(tag, props = {}, ...children) {
   const e = Object.assign(document.createElement(tag), props);
@@ -478,8 +485,8 @@ function card(p, first) {
   const sale = offerOn && p.code;
   const url = new URL(p.etsy ? "https://www.etsy.com/listing/" + p.etsy : "https://4114463351466.gumroad.com/l/" + p.link);
   if (sale) url.searchParams.set("code", p.code);
-  url.searchParams.set("utm_source", "linkinbio");
   url.searchParams.set("utm_medium", "bio");
+  tag(url);
   url.searchParams.set("utm_campaign", "launch2027");
   url.searchParams.set("utm_content", p.id);
 
@@ -504,22 +511,21 @@ if (CONTACT_URL) {
   const box = document.getElementById("message-link"), a = box.firstElementChild;
   a.href = CONTACT_URL;
   if (/^https?:/.test(CONTACT_URL)) {
-    const u = new URL(CONTACT_URL);
-    u.searchParams.set("utm_source", "linkinbio");
-    a.href = u.href;
+    a.href = tag(new URL(CONTACT_URL)).href;
   }
   box.hidden = false;
   document.getElementById("message-hint").hidden = true;
 }
+
+const shop = document.getElementById("shop-link");
+shop.href = tag(new URL(shop.href)).href;
 
 $$("[data-ro]").forEach(e => e.dataset.en = e.textContent);
 function setLang(l) {
   lang = document.documentElement.lang = l;
   $$("[data-ro]").forEach(e => e.textContent = e.dataset[l]);
   $$("[data-service]").forEach(a => {
-    const u = new URL(SERVICE_URLS[a.dataset.service][l === "ro" ? 1 : 0]);
-    u.searchParams.set("utm_source", "linkinbio");
-    a.href = u.href;
+    a.href = tag(new URL(SERVICE_URLS[a.dataset.service][l === "ro" ? 1 : 0])).href;
   });
   $$("[data-group]").forEach(g => g.replaceChildren(
     ...PRODUCTS.filter(p => p.group === g.dataset.group).map(p => card(p, p === PRODUCTS[0]))));
