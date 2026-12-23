@@ -99,7 +99,7 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
 @media(min-width:64rem){
   .list{grid-template-columns:repeat(6,1fr);gap:3.5rem 2rem}
   .product{grid-column:span 2}
-  [data-group=year] .product:nth-child(-n+2),[data-group=etsy-business] .product:nth-child(-n+2),[data-group=etsy] .product,[data-group=etsy-3d] .product:nth-child(-n+2),[data-group=business] .product{grid-column:span 3}
+  [data-group=year] .product:nth-child(-n+2),[data-group=etsy-business] .product:nth-child(-n+2),[data-group=etsy] .product,[data-group=business] .product{grid-column:span 3}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -490,6 +490,17 @@ const PRODUCTS = [
     button: ["Get the files", "Vreau fișierele"],
     note: ["The image is a render. Digital files, nothing is shipped. Keys and rings not included. Not yet test-printed by us.", "Imaginea este o randare. Fișiere digitale, nu se livrează nimic fizic. Cheile și inelele nu sunt incluse. Încă neprintate de noi."],
     alt: ["Render of four keys in yellow covers marked H, G, M and C, hanging on hooks", "Randare: patru chei în huse galbene, marcate H, G, M și C, agățate în cârlige"]
+  },
+  {
+    id: "wifi-sign-stl", group: "etsy-3d", etsy: "4647184463", code: "", price: 4.20,
+    image: "wifi-sign.webp", size: [1200, 900],
+    name: ["Wi-Fi QR Sign, STL + 3MF Files", "Plăcuță Wi-Fi cu cod QR, fișiere STL + 3MF"],
+    benefit: [
+      "Make the QR code for your own network in a page that works offline in your computer’s browser. Nothing you type leaves the page.",
+      "Îți faci singur codul QR al rețelei, într-o pagină care merge offline în browserul de pe calculator. Nimic din ce scrii nu pleacă din pagină."],
+    button: ["Get the files", "Vreau fișierele"],
+    note: ["The image is a render with a demo code. Digital files, nothing is shipped. Not yet test-printed by us.", "Imaginea este o randare cu un cod demonstrativ. Fișiere digitale, nu se livrează nimic fizic. Încă neprintată de noi."],
+    alt: ["Render of a white sign with a QR code and the words Scan for Wi-Fi, on a wooden table", "Randare: plăcuță albă cu cod QR și textul Scan for Wi-Fi, pe o masă de lemn"]
   }
 ];
 // ---- END OF EDITS ----
