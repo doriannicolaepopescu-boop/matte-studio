@@ -99,7 +99,7 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
 @media(min-width:64rem){
   .list{grid-template-columns:repeat(6,1fr);gap:3.5rem 2rem}
   .product{grid-column:span 2}
-  [data-group=year] .product:nth-child(-n+2),[data-group=etsy-business] .product:nth-child(-n+2),[data-group=etsy] .product,[data-group=business] .product{grid-column:span 3}
+  [data-group=year] .product:nth-child(-n+2),[data-group=etsy-business] .product:nth-child(-n+2),[data-group=etsy] .product,[data-group=etsy-3d] .product,[data-group=business] .product{grid-column:span 3}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -158,9 +158,11 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
   <section id="etsy">
     <div class="wrap">
       <h2 data-ro="Doar pe Etsy">Only on Etsy</h2>
-      <p class="note" data-ro="Plătești pe Etsy și descarci fișierele imediat.">You pay on Etsy and download the files right away.</p>
+      <p class="note" data-ro="Plătești pe Etsy. Fișierele se descarcă imediat; organizatorul printat vine prin curier.">You pay on Etsy. Files download right away; the printed organizer is shipped.</p>
       <h3 class="label" data-ro="De printat acasă">Printables for home</h3>
       <div class="list" data-group="etsy"></div>
+      <h3 class="label" id="etsy-3d" data-ro="Printare 3D">3D printing</h3>
+      <div class="list" data-group="etsy-3d"></div>
       <h3 class="label" data-ro="Pentru afaceri mici și creatori handmade">For small businesses and makers</h3>
       <div class="list" data-group="etsy-business"></div>
     </div>
@@ -182,7 +184,7 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
 </main>
 <footer>
   <div class="wrap">
-    <p data-ro="Produsele sunt fișiere digitale, plătite și livrate prin Gumroad sau Etsy. Comenzile de mărțișoare pentru firme nu sunt deschise încă.">Products are digital files, paid for and delivered through Gumroad or Etsy. Orders for company mărțișoare are not open yet.</p>
+    <p data-ro="Produsele sunt fișiere digitale, plătite și livrate prin Gumroad sau Etsy, cu excepția organizatorului printat 3D, livrat doar în România și UE. Comenzile de mărțișoare pentru firme nu sunt deschise încă.">Products are digital files, paid for and delivered through Gumroad or Etsy, except the 3D printed organizer, which ships only to Romania and the EU. Orders for company mărțișoare are not open yet.</p>
     <p>Matte Studio, <a href="mailto:mattestudiosrl@gmail.com">mattestudiosrl@gmail.com</a></p>
   </div>
 </footer>
@@ -209,8 +211,9 @@ const DISCOUNT = 30; // percent, applied to every product that has a code
 
 // To add a product, copy one { ... } block, paste it in and change the values.
 // group: "year", "wall-art" or "business". link: the end of the Gumroad address (/l/xxxxx).
-// For a product sold only on Etsy use group: "etsy-business" or "etsy" (printables), etsy: the listing number instead of link,
+// For a product sold only on Etsy use group: "etsy-business" "etsy" (printables) or "etsy-3d" (3D printing), etsy: the listing number instead of link,
 // a price in EUR and code: "".
+// note: optional small print under the button, [English, Romanian].
 // price: the full price in USD. code: "" if there is no discount. Texts are [English, Romanian].
 const PRODUCTS = [
   {
@@ -432,6 +435,28 @@ const PRODUCTS = [
       "Planifici mesele săptămânii, apoi faci cumpărăturile după o listă împărțită pe raioane. PDF de printat, în engleză."],
     button: ["Get the planner", "Vreau planificatorul"],
     alt: ["Printable weekly meal plan and grocery list", "Plan săptămânal de mese și listă de cumpărături, de printat"]
+  },
+  {
+    id: "pill-organizer-stl", group: "etsy-3d", etsy: "4647171666", code: "", price: 6.90,
+    image: "pill-organizer-stl.webp", size: [1200, 900],
+    name: ["Weekly Pill Organizer, STL + 3MF Files", "Organizator săptămânal de pastile, fișiere STL + 3MF"],
+    benefit: [
+      "Print it yourself: 7 days x 3 compartments, 21 numbered lids. Needs a printer bed of at least 325 x 310 mm.",
+      "Îl printezi tu: 7 zile x 3 compartimente, 21 de capace numerotate. Ai nevoie de un pat de print de cel puțin 325 x 310 mm."],
+    button: ["Get the files", "Vreau fișierele"],
+    note: ["The image is a render. Digital files, nothing is shipped.", "Imaginea este o randare. Fișiere digitale, nu se livrează nimic fizic."],
+    alt: ["Render from above of a weekly organizer with 21 yellow, green and black numbered lids", "Randare de sus: organizator săptămânal cu 21 de capace numerotate, galbene, verzi și negre"]
+  },
+  {
+    id: "pill-organizer", group: "etsy-3d", etsy: "4647171652", code: "", price: 39,
+    image: "pill-organizer.webp", size: [1200, 900],
+    name: ["Weekly Pill Organizer, 3D Printed", "Organizator săptămânal de pastile, printat 3D"],
+    benefit: [
+      "A large box for a table or shelf, printed to order, with English or Romanian labels. Ships only to Romania and the EU.",
+      "O cutie mare, pentru masă sau raft, printată la comandă, cu etichete în română sau engleză. Livrăm doar în România și UE."],
+    button: ["Order the organizer", "Vreau cutia"],
+    note: ["The image is a render. Real photos are in the Etsy listing.", "Imaginea este o randare. Pozele reale sunt în listarea de pe Etsy."],
+    alt: ["Render of the weekly organizer on a dark wood nightstand next to a glass of water", "Randare: organizatorul săptămânal pe o noptieră din lemn închis, lângă un pahar cu apă"]
   }
 ];
 // ---- END OF EDITS ----
@@ -455,7 +480,7 @@ function el(tag, props = {}, ...children) {
 function card(p, first) {
   const t = pair => pair[lang === "ro" ? 1 : 0];
   const sign = p.etsy ? "€" : "$";
-  const money = n => lang === "ro" ? n.toFixed(2).replace(".", ",") + " " + sign : sign + n.toFixed(2);
+  const money = n => lang === "ro" ? n.toFixed(2).replace(".", ",") + "\u00a0" + sign : sign + n.toFixed(2);
   const sale = offerOn && p.code;
   const url = new URL(p.etsy ? "https://www.etsy.com/listing/" + p.etsy : "https://4114463351466.gumroad.com/l/" + p.link);
   if (sale) url.searchParams.set("code", p.code);
@@ -477,6 +502,7 @@ function card(p, first) {
     el("div", {className: "buy"}, price, cta));
   if (sale) body.append(el("p", {className: "ends"},
     t(["Launch offer ends Jan 15", "Oferta de lansare se încheie pe 15 ianuarie"])));
+  if (p.note) body.append(el("p", {className: "ends"}, t(p.note)));
   return el("article", {className: "product"},
     el("img", {loading: first ? "eager" : "lazy", width: p.size[0], height: p.size[1], alt: t(p.alt), src: "assets/" + p.image}), body);
 }
