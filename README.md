@@ -18,7 +18,11 @@ For a product sold only on Etsy, use `group: "etsy-3d"` (3D printed), `"etsy-bus
 
 ## Mărțișoare for companies
 
-`martisoare-firme/index.html` is a separate Romanian page (images in `assets/martisoare/`). Prices appear in the hero, the table, the meta description, the `og:description` and the JSON-LD block, and on the card in the main `index.html`, so change them together. The last order day, 13 February 2027, is in the text and in the JSON-LD. After that date, remove the card or update the page. `sitemap.xml` lists both pages.
+`martisoare-firme/index.html` is a separate Romanian page (images in `assets/martisoare/`). Prices appear in the hero, the table, the meta description, the `og:description` and the JSON-LD block, and on the card in the main `index.html`, so change them together. The last order day, 12 February 2027, is in the text and in the JSON-LD. After that date, remove the card or update the page. `sitemap.xml` lists both pages.
+
+## Google Search Console
+
+`googleebc6fc2374705a71.html` proves to Google that we own the site. Keep it, or the property loses its verification.
 
 ## Hosting
 
