@@ -6,7 +6,7 @@ Live at https://doriannicolaepopescu-boop.github.io/matte-studio/
 
 ## Contact link
 
-In `index.html`, find `CONTACT_URL` at the start of the script and put your contact link between the quotes, for example `https://wa.me/40...` or `mailto:...`. This turns on the "Message us" button. While it is empty, the card asks people to message the profile they came from.
+The "Message us" button uses `CONTACT_URL`, at the start of the script in `index.html`. The email address in the footer is separate, so change both if it changes. If `CONTACT_URL` is empty, the button hides and the card asks people to message the profile they came from.
 
 ## Add a product
 
