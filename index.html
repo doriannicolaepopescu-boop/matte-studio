@@ -76,6 +76,17 @@ h3{font-size:1.625rem}
 .service{display:flex;flex-direction:column;align-items:flex-start;background:var(--sand);padding:1.25rem}
 .service p{margin:.35rem 0 1rem;max-width:36rem;color:var(--soft)}
 .service .cta{margin-top:auto}
+.work{display:grid;gap:2.5rem}
+.sample{display:flex;flex-direction:column}
+.clip{position:relative;overflow:hidden;background:var(--sand)}
+.clip img{display:block;width:100%;height:auto}
+.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.clip video.on{opacity:1}
+.kind{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:2.75rem;font-size:.875rem;color:var(--soft)}
+.kind button{flex:none;font:500 .875rem Inter,system-ui,sans-serif;color:var(--ink);background:none;border:0;padding:0;min-width:2.75rem;min-height:2.75rem;text-align:right;text-decoration:underline;text-decoration-color:var(--clay);text-underline-offset:.3em;cursor:pointer}
+.about{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding-top:.25rem}
+.practice{text-wrap:balance;max-width:34rem;margin:.75rem 0 1.1rem;font-size:.9375rem;font-weight:500}
+.sample .cta{margin-top:auto}
 .write{margin-top:.75rem;color:var(--soft)}
 .write a{display:inline-block;color:var(--ink);font-weight:500;padding-block:.65rem;text-underline-offset:.3em;text-decoration-color:var(--clay)}
 footer{padding-block:2rem 2.5rem;color:var(--soft);font-size:.9375rem}
@@ -96,11 +107,21 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
   .firms h3{font-size:2.5rem}
   .services{grid-template-columns:repeat(3,1fr);gap:1.5rem}
   .service{padding:1.75rem 1.5rem}
+  #work .note{max-width:none}
+  .work[data-count="1"] .sample{display:grid;grid-template-columns:24rem 1fr;gap:3rem;align-items:center}
+  .work[data-count="1"] .cta{margin-top:0}
+  .work[data-count="1"] h3{font-size:2.5rem}
+  .work[data-count="1"] .benefit{font-size:1.125rem}
+  .work[data-count="2"]{grid-template-columns:1fr 1fr}
+  .work[data-count="3"]{grid-template-columns:repeat(3,1fr);gap:2rem 1.5rem}
 }
 @media(min-width:64rem){
   .list{grid-template-columns:repeat(6,1fr);gap:3.5rem 2rem}
   .product{grid-column:span 2}
   [data-group=holiday] .product,[data-group=year] .product:nth-child(-n+2),[data-group=etsy-business] .product:nth-child(-n+2),[data-group=etsy] .product,[data-group=business] .product{grid-column:span 3}
+  .work[data-count="2"] .sample{display:grid;grid-template-columns:15rem 1fr;gap:1.5rem}
+  .work[data-count="2"] .about{padding:0 0 2.75rem}
+  .work[data-count="3"]{gap:2rem}
   /* five holiday cards: two large, then three */
   [data-group=holiday]:has(.product:nth-child(5)) .product:nth-child(n+3){grid-column:span 2}
 }
@@ -117,7 +138,7 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
     </div>
     <p class="intro" data-ro="Servicii pentru afaceri locale și fișiere digitale pe care le folosești tot anul">Services for local businesses, and digital files you use all year</p>
     <a class="shop" id="shop-link" href="https://www.etsy.com/shop/MatteCreative?utm_source=linkinbio&amp;utm_medium=bio&amp;utm_campaign=launch2027&amp;utm_content=shop" data-ro="Suntem și pe Etsy">Also on Etsy</a>
-    <nav aria-label="Sections"><a href="#services" data-ro="Servicii">Services</a><a href="#wall-art" data-ro="Artă pentru pereți">Wall art</a><a href="#etsy" data-ro="Doar pe Etsy">Only on Etsy</a><a href="#business" data-ro="Pentru afaceri locale">For local businesses</a></nav>
+    <nav aria-label="Sections"><a href="#services" data-ro="Servicii">Services</a><a href="#work" data-ro="Exemple recente" hidden>Recent work</a><a href="#wall-art" data-ro="Artă pentru pereți">Wall art</a><a href="#etsy" data-ro="Doar pe Etsy">Only on Etsy</a><a href="#business" data-ro="Pentru afaceri locale">For local businesses</a></nav>
   </div>
 </header>
 <main>
@@ -150,6 +171,13 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
       </div>
       <p class="write" id="message-hint" data-ro="Ai o întrebare? Scrie-ne pe profilul de pe care ai ajuns aici.">Questions? Message us on the profile that brought you here.</p>
       <p class="write" id="message-link" hidden><a href="#services" data-ro="Ai o întrebare? Scrie-ne">Questions? Message us</a></p>
+    </div>
+  </section>
+  <section id="work" hidden>
+    <div class="wrap">
+      <h2 data-ro="Exemple recente">Recent work</h2>
+      <p class="note" data-ro="Fiecare exemplu duce la serviciul potrivit de pe Contra. Paginile de acolo sunt în engleză.">Each example links to the matching service on Contra, where you can order your own.</p>
+      <div class="work"></div>
     </div>
   </section>
   <section id="year">
@@ -215,6 +243,40 @@ const SERVICE_URLS = {
 // Your contact link, e.g. "https://wa.me/40..." or "mailto:...". While it is empty,
 // the Services section asks people to message the profile they came from.
 const CONTACT_URL = "mailto:mattestudiosrl@gmail.com?subject=Matte%20Studio";
+// Recent work: practice projects for invented clients, linked to the matching Contra service.
+// A card appears on its "from" day (Romanian time) and stays. The section is hidden until the first one.
+const WORK = [
+  {
+    from: "2026-12-25", file: "climbing-gym", campaign: "proba-coarda",
+    link: "https://contra.com/s/e2gmOrkA-motion-set-for-a-social-campaign",
+    kind: ["Social motion set", "Set animat"],
+    name: ["One rope, three posts for a climbing gym", "O coardă, trei postări pentru o sală de escaladă"],
+    benefit: [
+      "The rope ties a first knot, catches a falling word and joins two climbers. The same rope runs through all three.",
+      "Coarda leagă primul nod, prinde un cuvânt care cade și unește doi cățărători. Aceeași coardă trece prin toate trei."],
+    alt: ["Yellow post with a blue climbing rope tied in a figure-eight knot and the words We tie your first knot", "Postare galbenă cu o coardă albastră legată în nod opt și textul We tie your first knot"]
+  },
+  {
+    from: "2026-12-26", file: "door-workshop", campaign: "proba-cazi",
+    link: "https://contra.com/s/v3cWX6lr-logo-brand-kit-and-logo-animation",
+    kind: ["Logo and animation", "Logo și animație"],
+    name: ["A logo that opens like a door", "Un logo care se deschide ca o ușă"],
+    benefit: [
+      "Canat makes solid wood doors, so the “n” in its name is a door frame. The same door works on screen and on a business card.",
+      "Canat face uși din lemn masiv, așa că litera „n” din nume este tocul ușii. Aceeași ușă merge pe ecran și pe cartea de vizită."],
+    alt: ["Canat logo with a blue door inside the letter n, above business cards on a wooden table", "Logo-ul Canat, cu o ușă albastră în litera n, deasupra unor cărți de vizită pe o masă de lemn"]
+  },
+  {
+    from: "2026-12-27", file: "optician", campaign: "proba-ochelari",
+    link: "https://contra.com/s/UYlQZvPW-one-animated-social-post",
+    kind: ["Animated post", "Postare animată"],
+    name: ["An eye chart you read through glasses", "Un tabel de oculist citit prin ochelari"],
+    benefit: [
+      "Red glasses move down a blurred chart, line by line, until the optician’s free eye test comes into focus.",
+      "Niște ochelari roșii coboară pe un tabel neclar, rând cu rând, până când se vede limpede oferta: un test de vedere gratuit."],
+    alt: ["Blurred eye chart with the words How far down can you read, sharp only through a pair of red glasses", "Tabel de oculist neclar, cu textul How far down can you read, clar doar prin ochelarii roșii"]
+  }
+];
 const OFFER_ENDS = "2027-01-15T21:59:59Z"; // when the first Gumroad codes expire
 const DISCOUNT = 30; // percent, applied to every product that has a code
 
@@ -657,6 +719,49 @@ function card(p, first) {
     el("img", {loading: first ? "eager" : "lazy", width: p.size[0], height: p.size[1], alt: t(p.alt), src: "assets/" + p.image}), body);
 }
 
+// Clips load and play only on screen. With reduced motion they wait for the Play button.
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const onScreen = new IntersectionObserver(entries => entries.forEach(({target: v, isIntersecting}) => {
+  if (!isIntersecting) v.pause();
+  else if (!v.dataset.stopped) v.play().catch(() => {});
+}), {threshold: .25});
+function workCard(w) {
+  const t = pair => pair[lang === "ro" ? 1 : 0];
+  // These cards have their own utm_medium and utm_campaign, so each example is counted separately.
+  const url = new URL(w.link), content = new URLSearchParams(location.search).get("utm_content");
+  for (const [k, v] of [["source", "linkinbio"], ["medium", "card"], ["campaign", w.campaign]]) url.searchParams.set("utm_" + k, v);
+  if (content) url.searchParams.set("utm_content", content.slice(0, 100));
+
+  const video = el("video", {muted: true, loop: true, playsInline: true, preload: "none", src: "assets/work/" + w.file + ".mp4"});
+  video.setAttribute("aria-hidden", "true");
+  if (calm) video.dataset.stopped = "1";
+  const toggle = el("button", {type: "button"});
+  const label = () => {
+    toggle.textContent = video.paused ? t(["Play", "Pornește"]) : t(["Pause", "Oprește"]);
+    toggle.setAttribute("aria-label", toggle.textContent + ": " + t(w.name));
+  };
+  label();
+  video.onplay = video.onpause = label;
+  video.onplaying = () => video.classList.add("on");
+  toggle.onclick = () => {
+    if (video.paused) { delete video.dataset.stopped; video.play().catch(() => {}); }
+    else { video.dataset.stopped = "1"; video.pause(); }
+  };
+  onScreen.observe(video);
+
+  const cta = el("a", {className: "cta", href: url.href}, t(["See this service", "Vezi serviciul"]));
+  cta.setAttribute("aria-label", cta.textContent + ": " + t(w.kind));
+  return el("article", {className: "sample"},
+    el("div", {},
+      el("div", {className: "clip"},
+        el("img", {loading: "lazy", width: 720, height: 900, alt: t(w.alt), src: "assets/work/" + w.file + ".webp"}), video),
+      el("div", {className: "kind"}, el("span", {}, t(w.kind)), toggle)),
+    el("div", {className: "about"},
+      el("h3", {}, t(w.name)), el("p", {className: "benefit"}, t(w.benefit)),
+      el("p", {className: "practice"}, t(["Practice project for an invented client, made with AI tools.", "Exercițiu pentru un client inventat, făcut cu unelte AI."])),
+      cta));
+}
+
 if (CONTACT_URL) {
   const box = document.getElementById("message-link"), a = box.firstElementChild;
   a.href = CONTACT_URL;
@@ -679,6 +784,11 @@ function setLang(l) {
   });
   $$("[data-group]").forEach(g => g.replaceChildren(
     ...PRODUCTS.filter(p => p.group === g.dataset.group && !(p.until && today > p.until)).map(p => card(p, p === PRODUCTS[0]))));
+  const work = WORK.filter(w => today >= w.from), box = document.querySelector(".work");
+  onScreen.disconnect();
+  box.dataset.count = work.length;
+  box.replaceChildren(...work.map(workCard));
+  document.getElementById("work").hidden = document.querySelector('nav [href="#work"]').hidden = !work.length;
   $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
 }
 let saved;

@@ -26,6 +26,12 @@ For a product sold only on Etsy, use `group: "etsy-business"` (small businesses 
 
 The page sells digital files only. The three 3D printed items (WiFi sign, door sign, phone stand) were removed on 23 December 2026, because we take no orders for physical products until the company has a production activity code. Their blocks are in the git history and their images are still in `assets/`.
 
+## Recent work
+
+The cards come from `WORK`, at the start of the script in `index.html`. Each one appears on its `from` day (Romanian time, checked in the page) and stays; the section and its menu link stay hidden until the first one. The links go to Contra with `utm_medium=card` and the card's own `campaign`, so the visitor's `utm_campaign` is not passed on here, as it is on the service links.
+
+Each card needs `assets/work/<file>.mp4` and a `<file>.webp` cover, both 720x900 (4:5), the clip without sound and under 1.5 MB. The clips load only on screen, have a Pause button, and do not start by themselves for visitors who ask for reduced motion. Keep the line that says the project is practice, for an invented client, made with AI tools.
+
 ## Mărțișoare for companies
 
 `martisoare-firme/index.html` is a separate Romanian page (images in `assets/martisoare/`). It is an interest list only: no orders, no advance payment, no delivery dates. The button opens an email with a consent line; keep that line, and use those addresses only to say that orders are open. The prices are indicative and appear only in the table and the text under it. The JSON-LD has no offer on purpose. `sitemap.xml` lists both pages.
