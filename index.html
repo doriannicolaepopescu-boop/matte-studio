@@ -99,7 +99,7 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
 @media(min-width:64rem){
   .list{grid-template-columns:repeat(6,1fr);gap:3.5rem 2rem}
   .product{grid-column:span 2}
-  [data-group=year] .product:nth-child(-n+2),[data-group=etsy-business] .product:nth-child(-n+2),[data-group=etsy] .product,[data-group=business] .product{grid-column:span 3}
+  [data-group=holiday] .product,[data-group=year] .product:nth-child(-n+2),[data-group=etsy-business] .product:nth-child(-n+2),[data-group=etsy] .product,[data-group=business] .product{grid-column:span 3}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -119,6 +119,12 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
 </header>
 <main>
   <noscript><p class="wrap">See every product in <a href="https://4114463351466.gumroad.com/?utm_source=linkinbio">our Gumroad shop</a> and <a href="https://www.etsy.com/shop/MatteCreative?utm_source=linkinbio">our Etsy shop</a>.</p></noscript>
+  <section id="holiday">
+    <div class="wrap">
+      <h2 data-ro="De sărbători">For the holidays</h2>
+      <div class="list" data-group="holiday"></div>
+    </div>
+  </section>
   <section id="services">
     <div class="wrap">
       <h2 data-ro="Servicii">Services</h2>
@@ -210,12 +216,34 @@ const OFFER_ENDS = "2027-01-15T21:59:59Z"; // when the first Gumroad codes expir
 const DISCOUNT = 30; // percent, applied to every product that has a code
 
 // To add a product, copy one { ... } block, paste it in and change the values.
-// group: "year", "wall-art" or "business". link: the end of the Gumroad address (/l/xxxxx).
+// group: "holiday", "year", "wall-art" or "business". link: the end of the Gumroad address (/l/xxxxx).
 // For a product sold only on Etsy use group: "etsy-business" "etsy" (printables) or "etsy-3d" (3D printing), etsy: the listing number instead of link,
 // a price in EUR and code: "".
 // note: optional small print under the button, [English, Romanian].
 // price: the full price in USD. code: "" if there is no discount. Texts are [English, Romanian].
 const PRODUCTS = [
+  {
+    id: "xmas-pack", group: "holiday", link: "gdunrb", campaign: "xmas2026", code: "", price: 4.90,
+    image: "xmas-pack.webp", size: [1200, 900],
+    name: ["Christmas Printable Pack", "Pachet de Crăciun de printat"],
+    benefit: [
+      "Gift tags, labels, folding cards and gift vouchers for last-minute gifts. Print them at home.",
+      "Etichete, felicitări și vouchere pentru cadourile de ultim moment. Le printezi acasă. Textul este în engleză."],
+    button: ["Get the pack", "Vreau pachetul"],
+    note: ["Digital PDF files, A4 and US Letter. Nothing is shipped.", "Fișiere digitale PDF, A4 și US Letter. Nu se livrează nimic fizic."],
+    alt: ["Printable Christmas cards, gift tags and vouchers on a red background", "Felicitări, etichete și vouchere de Crăciun de printat, pe fundal roșu"]
+  },
+  {
+    id: "nye-pack", group: "holiday", link: "wgrulf", campaign: "nye2026", code: "", price: 6.90,
+    image: "nye-pack.webp", size: [1200, 900],
+    name: ["New Year’s Eve Party Pack", "Pachet de Revelion de printat"],
+    benefit: [
+      "24 bingo cards, party games, a 2027 banner, photo props and cupcake toppers, in 33 pages.",
+      "24 de cartonașe de bingo, jocuri, banner 2027 și accesorii pentru poze, în 33 de pagini. Textul este în engleză."],
+    button: ["Get the pack", "Vreau pachetul"],
+    note: ["Digital PDF files, A4 and US Letter. Nothing is shipped.", "Fișiere digitale PDF, A4 și US Letter. Nu se livrează nimic fizic."],
+    alt: ["Printable New Year’s Eve games, banner flags and photo props on a navy background", "Jocuri, stegulețe și accesorii foto de Revelion de printat, pe fundal bleumarin"]
+  },
   {
     id: "planner", group: "year", link: "ginms", code: "LAUNCH2027", price: 7.00,
     image: "planner.webp", size: [1200, 675],
@@ -569,7 +597,7 @@ function card(p, first) {
   if (sale) url.searchParams.set("code", p.code);
   url.searchParams.set("utm_medium", "bio");
   tag(url);
-  url.searchParams.set("utm_campaign", "launch2027");
+  url.searchParams.set("utm_campaign", p.campaign || "launch2027");
   url.searchParams.set("utm_content", p.id);
 
   const price = el("p", {className: "price"},
