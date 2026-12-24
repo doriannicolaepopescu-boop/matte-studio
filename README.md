@@ -10,7 +10,7 @@ Live at https://doriannicolaepopescu-boop.github.io/matte-studio/
 
 ## Service links
 
-The three cards at the top (website audit, AI receptionist, portfolio) take their addresses from `SERVICE_URLS`, at the start of the script in `index.html`, as `[English, Romanian]`. The page adds `utm_source=linkinbio`. When the pages move, change them there. The same addresses are also in the cards' `href`, used only when JavaScript is off.
+The three cards at the top (website audit, AI receptionist, portfolio) take their addresses from `SERVICE_URLS`, at the start of the script in `index.html`, as `[English, Romanian]`. The page adds `utm_source=linkinbio` and passes on the visitor's `utm_campaign` and `utm_content`. When the pages move, change them there. The same addresses are also in the cards' `href`, used only when JavaScript is off.
 
 ## Contact link
 

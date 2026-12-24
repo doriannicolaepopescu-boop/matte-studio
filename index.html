@@ -548,6 +548,12 @@ function tag(u) {
   if (cameFrom && cameFrom !== "linkinbio") u.searchParams.set("utm_medium", cameFrom);
   return u;
 }
+// The service links also keep the visitor's utm_campaign and utm_content. The product links have their own.
+function tagService(u) {
+  const from = new URLSearchParams(location.search);
+  for (const k of ["utm_campaign", "utm_content"]) if (from.get(k)) u.searchParams.set(k, from.get(k).slice(0, 100));
+  return tag(u);
+}
 
 function el(tag, props = {}, ...children) {
   const e = Object.assign(document.createElement(tag), props);
@@ -602,7 +608,7 @@ function setLang(l) {
   lang = document.documentElement.lang = l;
   $$("[data-ro]").forEach(e => e.textContent = e.dataset[l]);
   $$("[data-service]").forEach(a => {
-    a.href = tag(new URL(SERVICE_URLS[a.dataset.service][l === "ro" ? 1 : 0])).href;
+    a.href = tagService(new URL(SERVICE_URLS[a.dataset.service][l === "ro" ? 1 : 0])).href;
   });
   $$("[data-group]").forEach(g => g.replaceChildren(
     ...PRODUCTS.filter(p => p.group === g.dataset.group).map(p => card(p, p === PRODUCTS[0]))));
