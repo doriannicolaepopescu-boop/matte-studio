@@ -52,17 +52,17 @@ section{padding-bottom:3rem}
 .product img{display:block;width:100%;height:auto}
 .body{padding-top:1rem;display:flex;flex-direction:column;flex:1}
 h3{font-size:1.625rem}
-.benefit{margin-top:.35rem;max-width:34rem;color:var(--soft)}
+.benefit{margin-top:.35rem;max-width:34rem;color:var(--soft);text-wrap:pretty}
 .buy{padding-top:.9rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:auto}
 .price{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .5rem}
 .price strong{flex-basis:100%;font-size:1.375rem;font-weight:500}
-.price s{color:var(--soft)}
-.off{color:var(--clay);font-weight:500;margin-left:.35rem;white-space:nowrap}
+.price s{color:var(--soft);margin-right:.35rem}
+.off{color:var(--clay);font-weight:500;white-space:nowrap}
 .cta{flex:none;background:var(--clay);color:#fff;font-weight:500;text-decoration:none;padding:.7rem 1.1rem;border-radius:2px}
 .cta:hover{background:var(--clay-dark)}
 .shop{display:inline-block;margin-top:1rem;border:2px solid var(--clay);color:var(--clay);font-weight:500;text-decoration:none;padding:.65rem 1.1rem;border-radius:2px}
 .shop:hover{background:var(--clay);color:#fff}
-.note{max-width:34rem;color:var(--soft);margin:-.75rem 0 1.5rem}
+.note{text-wrap:pretty;max-width:34rem;color:var(--soft);margin:-.75rem 0 1.5rem}
 .label{font:500 1rem/1.5 Inter,system-ui,sans-serif;color:var(--clay);border-top:1px solid var(--line);padding-top:.75rem;margin-bottom:1rem}
 .list+.label{margin-top:3rem}
 .firms{display:grid;gap:1.25rem;margin-top:3rem;background:var(--sand);padding:1.25rem}
@@ -71,7 +71,7 @@ h3{font-size:1.625rem}
 .firms h3{font-size:2rem}
 .business .firms{background:var(--paper)}
 .firms .cta{display:inline-block;margin-top:1.1rem}
-.ends{margin-top:.5rem;font-size:.875rem;color:var(--soft)}
+.ends{text-wrap:pretty;margin-top:.5rem;font-size:.875rem;color:var(--soft)}
 .services{display:grid;gap:1rem}
 .service{display:flex;flex-direction:column;align-items:flex-start;background:var(--sand);padding:1.25rem}
 .service p{margin:.35rem 0 1rem;max-width:36rem;color:var(--soft)}
@@ -91,6 +91,7 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
   section{padding-bottom:5rem}
   .business{padding-block:4rem 5rem}
   .list{grid-template-columns:1fr 1fr;gap:3rem 2.5rem}
+  .list .product:only-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
   .firms{grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;padding:2rem}
   .firms h3{font-size:2.5rem}
   .services{grid-template-columns:repeat(3,1fr);gap:1.5rem}
@@ -256,13 +257,14 @@ const PRODUCTS = [
   },
   {
     id: "budget", group: "year", link: "jldah", code: "LAUNCH2027", price: 9.50,
-    image: "budget.webp", size: [1200, 675],
+    image: "budget-dashboard.webp", size: [1200, 675],
     name: ["2027 Budget Tracker", "Budget Tracker 2027"],
     benefit: [
-      "Type in what you earn and spend. The dashboard shows where the money went, in Excel or Google Sheets.",
-      "Introduci ce câștigi și ce cheltuiești, iar panoul îți arată unde s-au dus banii. În Excel sau Google Sheets."],
+      "Type in what you earn and spend. The dashboard shows where the money went. For Google Sheets.",
+      "Introduci ce câștigi și ce cheltuiești, iar panoul îți arată unde s-au dus banii. Pentru Google Sheets."],
     button: ["Get the tracker", "Vreau trackerul"],
-    alt: ["2027 Budget Tracker dashboard on a laptop and a phone", "Panoul Budget Tracker 2027 pe laptop și telefon"]
+    note: ["Photo background made with AI", "Fundalul pozei este făcut cu AI"],
+    alt: ["2027 Budget Tracker dashboard on a laptop on a kitchen table", "Panoul Budget Tracker 2027 pe un laptop, pe masa din bucătărie"]
   },
   {
     id: "calendar", group: "year", link: "velkqp", code: "LAUNCH2027", price: 4.50,
@@ -286,13 +288,43 @@ const PRODUCTS = [
   },
   {
     id: "debt", group: "year", link: "neflth", code: "LAUNCH2027", price: 6.30,
-    image: "debt.webp", size: [1200, 675],
+    image: "debt-plan.webp", size: [1200, 675],
     name: ["Debt Payoff Tracker", "Plan de achitare a datoriilor"],
     benefit: [
       "Enter your debts once and get a payoff date for each one. Compare snowball and avalanche in one click.",
       "Introduci datoriile o singură dată și afli când scapi de fiecare. Compari metodele snowball și avalanche cu un clic."],
     button: ["Get the tracker", "Vreau trackerul"],
     alt: ["Debt payoff plan with a timeline chart", "Plan de achitare a datoriilor, cu grafic în timp"]
+  },
+  {
+    id: "savings", group: "year", link: "wjnhev", code: "LAUNCH2027", price: 4.50,
+    image: "savings-wide.webp", size: [1200, 675],
+    name: ["Savings Challenges", "Provocări de economisire"],
+    benefit: [
+      "Color in each amount as you save it: 100 envelopes, 52 weeks, $10,000 or your own goal. Printable PDF.",
+      "Colorezi fiecare sumă pe măsură ce o pui deoparte: 100 de plicuri, 52 de săptămâni, 10.000 $ sau ținta ta. PDF de printat, în engleză."],
+    button: ["Get the challenges", "Vreau provocările"],
+    alt: ["Printable 100 envelope and 52 week savings challenge pages", "Pagini de printat cu provocările 100 de plicuri și 52 de săptămâni"]
+  },
+  {
+    id: "meals", group: "year", link: "amqel", code: "LAUNCH2027", price: 3.70,
+    image: "meals-wide.webp", size: [1200, 675],
+    name: ["Meal Planner", "Planificator de mese"],
+    benefit: [
+      "Plan the week’s meals, then shop from a grocery list sorted by aisle. Printable PDF.",
+      "Planifici mesele săptămânii, apoi faci cumpărăturile după o listă împărțită pe raioane. PDF de printat, în engleză."],
+    button: ["Get the planner", "Vreau planificatorul"],
+    alt: ["Printable weekly meal plan and grocery list", "Plan săptămânal de mese și listă de cumpărături, de printat"]
+  },
+  {
+    id: "chores", group: "year", link: "bvnaby", code: "LAUNCH2027", price: 4.00,
+    image: "chores-wide.webp", size: [1200, 675],
+    name: ["Kids Chore Chart", "Tabel de sarcini pentru copii"],
+    benefit: [
+      "Chore charts, routines and a star reward chart to print as often as you need. A4 and US Letter.",
+      "Tabele de sarcini, rutine și recompense cu stele, de printat ori de câte ori ai nevoie. A4 și US Letter, în engleză."],
+    button: ["Get the charts", "Vreau tabelele"],
+    alt: ["Printable weekly chore chart and reward chart in pastel colors", "Tabel săptămânal de sarcini și tabel de recompense, în culori pastel"]
   },
   {
     id: "wallart", group: "wall-art", link: "nlkbmk", code: "LAUNCH2027", price: 12.00,
@@ -425,26 +457,6 @@ const PRODUCTS = [
     alt: ["Content planner dashboard with a monthly posting calendar", "Panoul planificatorului de postări, cu calendar lunar"]
   },
   {
-    id: "savings", group: "etsy", etsy: "4646736902", code: "", price: 4.50,
-    image: "savings.webp", size: [1200, 900],
-    name: ["Savings Challenges", "Provocări de economisire"],
-    benefit: [
-      "Color in each amount as you save it: 100 envelopes, 52 weeks, $10,000 or your own goal. Printable PDF.",
-      "Colorezi fiecare sumă pe măsură ce o pui deoparte: 100 de plicuri, 52 de săptămâni, 10.000 $ sau ținta ta. PDF de printat, în engleză."],
-    button: ["Get the challenges", "Vreau provocările"],
-    alt: ["Printable 100 envelope and 52 week savings challenge pages", "Pagini de printat cu provocările 100 de plicuri și 52 de săptămâni"]
-  },
-  {
-    id: "chores", group: "etsy", etsy: "4646745151", code: "", price: 3.90,
-    image: "chores.webp", size: [1200, 900],
-    name: ["Kids Chore Chart", "Tabel de sarcini pentru copii"],
-    benefit: [
-      "Chore charts, routines and a star reward chart to print as often as you need. A4 and US Letter.",
-      "Tabele de sarcini, rutine și recompense cu stele, de printat ori de câte ori ai nevoie. A4 și US Letter, în engleză."],
-    button: ["Get the charts", "Vreau tabelele"],
-    alt: ["Printable weekly chore chart and reward chart in pastel colors", "Tabel săptămânal de sarcini și tabel de recompense, în culori pastel"]
-  },
-  {
     id: "quotes", group: "etsy", etsy: "4646745649", code: "", price: 7.50,
     image: "quotes.webp", size: [1200, 900],
     name: ["Quote Prints, Set of 6", "Printuri cu mesaje, set de 6"],
@@ -453,16 +465,6 @@ const PRODUCTS = [
       "Șase mesaje originale, în teracotă, verde salvie și muștar, în dimensiuni pentru aproape orice ramă. Mesajele sunt în engleză."],
     button: ["Get the prints", "Vreau printurile"],
     alt: ["Three framed quote prints above a wooden sideboard", "Trei printuri înrămate cu mesaje, deasupra unei comode din lemn"]
-  },
-  {
-    id: "meals", group: "etsy", etsy: "4646745769", code: "", price: 3.50,
-    image: "meals.webp", size: [1200, 900],
-    name: ["Meal Planner", "Planificator de mese"],
-    benefit: [
-      "Plan the week’s meals, then shop from a grocery list sorted by aisle. Printable PDF.",
-      "Planifici mesele săptămânii, apoi faci cumpărăturile după o listă împărțită pe raioane. PDF de printat, în engleză."],
-    button: ["Get the planner", "Vreau planificatorul"],
-    alt: ["Printable weekly meal plan and grocery list", "Plan săptămânal de mese și listă de cumpărături, de printat"]
   },
   {
     id: "pill-organizer-stl", group: "etsy-3d", etsy: "4647171666", code: "", price: 6.90,
@@ -611,9 +613,9 @@ function card(p, first) {
   const body = el("div", {className: "body"},
     el("h3", {}, t(p.name)), el("p", {className: "benefit"}, t(p.benefit)),
     el("div", {className: "buy"}, price, cta));
-  if (sale) body.append(el("p", {className: "ends"},
-    t(["Launch offer ends Jan 15", "Oferta de lansare se încheie pe 15 ianuarie"])));
-  if (p.note) body.append(el("p", {className: "ends"}, t(p.note)));
+  // One line for both, so prices and buttons stay level across a row.
+  const small = [sale && t(["Launch offer ends Jan 15", "Oferta de lansare se încheie pe 15 ianuarie"]), p.note && t(p.note)].filter(Boolean);
+  if (small.length) body.append(el("p", {className: "ends"}, small.join(". ")));
   return el("article", {className: "product"},
     el("img", {loading: first ? "eager" : "lazy", width: p.size[0], height: p.size[1], alt: t(p.alt), src: "assets/" + p.image}), body);
 }
