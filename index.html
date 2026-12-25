@@ -131,6 +131,8 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
   .work[data-count="2"] .sample{display:grid;grid-template-columns:15rem 1fr;gap:1.5rem}
   .work[data-count="2"] .about{padding:0 0 2.75rem}
   .work[data-count="3"]{gap:2rem}
+  /* four wall art cards: two rows of two, so none is left alone */
+  [data-group=wall-art]:has(.product:nth-child(4):last-child) .product{grid-column:span 3}
   /* five holiday cards: two large, then three */
   [data-group=holiday]:has(.product:nth-child(5)) .product:nth-child(n+3){grid-column:span 2}
 }
@@ -470,6 +472,17 @@ const PRODUCTS = [
     alt: ["Six framed pastel animal prints", "Șase printuri înrămate cu animale în culori pastel"]
   },
   {
+    id: "typography-quotes", group: "wall-art", link: "gycwmw", code: "LAUNCH2027", price: 8.00,
+    medium: "card", campaign: "typography-quotes",
+    image: "typography-quotes.webp", size: [1330, 1120],
+    name: ["Motivational Quote Prints, Set of 6", "Citate motivaționale, set de 6"],
+    benefit: [
+      "Six short, original quotes in warm colors, for an office, bedroom or dorm.",
+      "Șase citate originale, în engleză, în culori calde, pentru birou sau dormitor."],
+    button: ["Get the prints", "Vreau printurile"],
+    alt: ["Six framed quote prints in cream, sage, mustard, charcoal and blush, one reading Today is a good day to try again", "Șase printuri înrămate cu citate în engleză, în crem, verde salvie, muștar, antracit și roz pal"]
+  },
+  {
     id: "receptionist", group: "business", link: "qsowiz", code: "RECEPTIONIST30", price: 19.00,
     image: "receptionist.webp", size: [1200, 675],
     name: ["AI Receptionist Prompt Pack", "AI Receptionist Prompt Pack"],
@@ -714,6 +727,7 @@ function card(p, first) {
   if (sale) url.searchParams.set("code", p.code);
   url.searchParams.set("utm_medium", "bio");
   tag(url);
+  if (p.medium) url.searchParams.set("utm_medium", p.medium);
   url.searchParams.set("utm_campaign", p.campaign || "launch2027");
   url.searchParams.set("utm_content", p.id);
 

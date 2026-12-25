@@ -22,6 +22,8 @@ The "Message us" link in the Services section uses `CONTACT_URL`, at the start o
 2. In `index.html`, find `PRODUCTS`, copy one `{ ... }` block, paste it after another one (keep a comma between blocks) and change the values. Set `price` to the full price: the page works out the discounted one.
 3. Open the page, click the new button and check that Gumroad shows the discount. If the code doesn't cover that product, set `code: ""`.
 
+Optional: `campaign` replaces the default `utm_campaign` (`launch2027`), and `medium` fixes `utm_medium`, whatever profile the visitor came from.
+
 For a product sold only on Etsy, use `group: "etsy-business"` (small businesses and makers) `"etsy"` (printables) or `"etsy-3d"` (3D printing), put the listing number in `etsy` instead of `link`, give the price in EUR and leave `code: ""`. Use a 1200x900 cover. An optional `note` adds small print under the button; use it to say when an image is a render.
 
 The page sells digital files only. The three 3D printed items (WiFi sign, door sign, phone stand) were removed on 23 December 2026, because we take no orders for physical products until the company has a production activity code. Their blocks are in the git history and their images are still in `assets/`.
