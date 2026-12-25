@@ -38,6 +38,8 @@ The page sells digital files only. The three 3D printed items (WiFi sign, door s
 
 The double headphone stand file (`#suport-casti`) is written in the HTML, above the other 3D files, with its own full Etsy link and price (4.90 EUR). Do not say it was printed or tested; keep the lines that say it is a digital file and that the images are renders.
 
+The craft fair signs (`#semne-targ`) are a fixed card too, above the other files for makers, with their own full Etsy link and price (6.90 EUR). The cover is a 3D render that shows real pages from the PDF. Keep the lines that say it is a digital file and that the signs are in English.
+
 ## Recent work
 
 The cards come from `WORK`, at the start of the script in `index.html`. Each one appears on its `from` day (Romanian time, checked in the page) and stays; the section and its menu link stay hidden until the first one. The links go to Contra with `utm_medium=card` and the card's own `campaign`, so the visitor's `utm_campaign` is not passed on here, as it is on the service links.
