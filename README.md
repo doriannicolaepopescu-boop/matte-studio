@@ -24,6 +24,8 @@ The "Message us" link in the Services section uses `CONTACT_URL`, at the start o
 
 Resources for designers (textures, overlays) go in `group: "designers"`. One card alone in a group shows its image and text side by side on wide screens.
 
+For a bundle, add `includes` with the `id` of each product inside. The card takes the full row and works out the savings from those products' current prices, so keep their `price` and `code` correct. Reset 2027 was checked on its Gumroad page on 25 December 2026: 14.90 USD, or 22.80 USD separately. During the offer the same code also covers the three products, so the card compares discounted prices (10.43 and 15.96).
+
 Optional: `campaign` replaces the default `utm_campaign` (`launch2027`), and `medium` fixes `utm_medium`, whatever profile the visitor came from.
 
 For a product sold only on Etsy, use `group: "etsy-business"` (small businesses and makers) `"etsy"` (printables) or `"etsy-3d"` (3D printing), put the listing number in `etsy` instead of `link`, give the price in EUR and leave `code: ""`. Use a 1200x900 cover. An optional `note` adds small print under the button; use it to say when an image is a render.

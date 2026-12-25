@@ -60,6 +60,13 @@ h3{font-size:1.625rem}
 .off{color:var(--clay);font-weight:500;white-space:nowrap}
 .cta{flex:none;background:var(--clay);color:#fff;font-weight:500;text-decoration:none;padding:.7rem 1.1rem;border-radius:2px}
 .cta:hover{background:var(--clay-dark)}
+.inside{list-style:none;padding:0;margin-top:1rem;border-bottom:1px solid var(--line)}
+.inside li{display:flex;flex-direction:column;border-top:1px solid var(--line);padding-block:.6rem}
+.inside strong,.saves strong{font-weight:500}
+.inside span{color:var(--soft)}
+.bundle .benefit{text-wrap:balance}
+.saves{display:flex;flex-wrap:wrap;gap:0 .4em;margin-top:.9rem}
+.saves strong{color:var(--clay)}
 .shop{display:inline-block;margin-top:1rem;border:2px solid var(--clay);color:var(--clay);font-weight:500;text-decoration:none;padding:.65rem 1.1rem;border-radius:2px}
 .shop:hover{background:var(--clay);color:#fff}
 .note{text-wrap:pretty;max-width:34rem;color:var(--soft);margin:-.75rem 0 1.5rem}
@@ -112,6 +119,8 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
   .business{padding-block:4rem 5rem}
   .list{grid-template-columns:1fr 1fr;gap:3rem 2.5rem}
   .list .product:only-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+  .list .bundle{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+  .bundle .body{padding-top:0}
   .firms{grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;padding:2rem}
   .firms h3{font-size:2.5rem}
   .services{grid-template-columns:repeat(3,1fr);gap:1.5rem}
@@ -127,7 +136,10 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
 @media(min-width:64rem){
   .list{grid-template-columns:repeat(6,1fr);gap:3.5rem 2rem}
   .product{grid-column:span 2}
-  [data-group=holiday] .product,[data-group=year] .product:nth-child(-n+2),[data-group=etsy-business] .product:nth-child(-n+2),[data-group=etsy] .product,[data-group=business] .product{grid-column:span 3}
+  [data-group=holiday] .product,[data-group=year] .product:nth-child(-n+3):not(.bundle),[data-group=etsy-business] .product:nth-child(-n+2),[data-group=etsy] .product,[data-group=business] .product{grid-column:span 3}
+  .bundle h3{font-size:2.5rem}
+  .inside li{flex-direction:row;justify-content:space-between;gap:1rem}
+  .bundle .benefit{font-size:1.125rem}
   .work[data-count="2"] .sample{display:grid;grid-template-columns:15rem 1fr;gap:1.5rem}
   .work[data-count="2"] .about{padding:0 0 2.75rem}
   .work[data-count="3"]{gap:2rem}
@@ -365,6 +377,23 @@ const PRODUCTS = [
     button: ["Get the journal", "Vreau jurnalul"],
     note: ["Digital PDF files, A4 and US Letter. Nothing is shipped.", "Fișiere digitale PDF, A4 și US Letter. Nu se livrează nimic fizic."],
     alt: ["Plum 2027 resolutions journal cover with a habit tracker page on a green background", "Coperta jurnalului de rezoluții 2027 și o pagină de obiceiuri, pe fundal verde"]
+  },
+  {
+    id: "reset-2027", group: "year", link: "umfpge", code: "LAUNCH2027", price: 14.90,
+    medium: "card", campaign: "bundle-reset-2027",
+    image: "reset-2027.webp", size: [1200, 900],
+    name: ["Reset 2027 Bundle", "Pachetul Reset 2027"],
+    benefit: [
+      "Start the year with your goals, your weeks and your money in order.",
+      "Începi anul cu obiectivele, săptămânile și banii puși în ordine. Textul este în engleză."],
+    // A bundle: the ids of the products inside, each with a short detail. The card is shown large,
+    // and works out what the buyer saves from the prices of those products.
+    includes: [
+      ["planner", ["106 pages, PDF in A4 and US Letter", "106 pagini, PDF în A4 și US Letter"]],
+      ["budget", ["For Google Sheets", "Pentru Google Sheets"]],
+      ["debt", ["For Google Sheets", "Pentru Google Sheets"]]],
+    button: ["Get the bundle", "Vreau pachetul"],
+    alt: ["Reset 2027 bundle: a budget dashboard, a debt payoff plan and a January planner page on three screens", "Pachetul Reset 2027: panoul de buget, planul de datorii și pagina de ianuarie din planner, pe trei ecrane"]
   },
   {
     id: "planner", group: "year", link: "ginms", code: "LAUNCH2027", price: 7.00,
@@ -736,6 +765,8 @@ function el(tag, props = {}, ...children) {
   e.append(...children);
   return e;
 }
+// What a product costs today, with the discount while the offer runs.
+const priceNow = p => offerOn && p.code ? Math.round(p.price * (100 - DISCOUNT)) / 100 : p.price;
 function card(p, first) {
   const t = pair => pair[lang === "ro" ? 1 : 0];
   const sign = p.etsy ? "€" : "$";
@@ -750,20 +781,31 @@ function card(p, first) {
   url.searchParams.set("utm_content", p.id);
 
   const price = el("p", {className: "price"},
-    el("strong", {}, money(sale ? Math.round(p.price * (100 - DISCOUNT)) / 100 : p.price)));
+    el("strong", {}, money(priceNow(p))));
   if (sale) price.append(el("span", {},
     el("span", {className: "sr"}, t(["was ", "înainte "])), el("s", {}, money(p.price)), " ",
     el("span", {className: "off"}, t([DISCOUNT + "% off", "-" + DISCOUNT + "%"]))));
 
   const cta = el("a", {className: "cta", href: url.href}, t(p.button));
   cta.setAttribute("aria-label", t(p.button) + ": " + t(p.name));
+  const inside = [];
+  if (p.includes) {
+    const items = p.includes.map(([id, detail]) => [PRODUCTS.find(q => q.id === id), detail]);
+    const apart = items.reduce((sum, [q]) => sum + priceNow(q), 0);
+    inside.push(
+      el("ul", {className: "inside"}, ...items.map(([q, detail]) =>
+        el("li", {}, el("strong", {}, t(q.name)), " ", el("span", {}, t(detail))))),
+      el("p", {className: "saves"},
+        el("span", {}, t(["Bought separately: ", "Luate separat: "]) + money(apart) + "."), " ",
+        el("strong", {}, t(["You save ", "Economisești "]) + money(apart - priceNow(p)) + ".")));
+  }
   const body = el("div", {className: "body"},
-    el("h3", {}, t(p.name)), el("p", {className: "benefit"}, t(p.benefit)),
+    el("h3", {}, t(p.name)), el("p", {className: "benefit"}, t(p.benefit)), ...inside,
     el("div", {className: "buy"}, price, cta));
   // One line for both, so prices and buttons stay level across a row.
   const small = [sale && t(["Launch offer ends Jan 15", "Oferta de lansare se încheie pe 15 ianuarie"]), p.note && t(p.note)].filter(Boolean);
   if (small.length) body.append(el("p", {className: "ends"}, small.join(". ")));
-  return el("article", {className: "product"},
+  return el("article", {className: p.includes ? "product bundle" : "product"},
     el("img", {loading: first ? "eager" : "lazy", width: p.size[0], height: p.size[1], alt: t(p.alt), src: "assets/" + p.image}), body);
 }
 
