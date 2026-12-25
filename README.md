@@ -22,6 +22,8 @@ The "Message us" link in the Services section uses `CONTACT_URL`, at the start o
 2. In `index.html`, find `PRODUCTS`, copy one `{ ... }` block, paste it after another one (keep a comma between blocks) and change the values. Set `price` to the full price: the page works out the discounted one.
 3. Open the page, click the new button and check that Gumroad shows the discount. If the code doesn't cover that product, set `code: ""`.
 
+Resources for designers (textures, overlays) go in `group: "designers"`. One card alone in a group shows its image and text side by side on wide screens.
+
 Optional: `campaign` replaces the default `utm_campaign` (`launch2027`), and `medium` fixes `utm_medium`, whatever profile the visitor came from.
 
 For a product sold only on Etsy, use `group: "etsy-business"` (small businesses and makers) `"etsy"` (printables) or `"etsy-3d"` (3D printing), put the listing number in `etsy` instead of `link`, give the price in EUR and leave `code: ""`. Use a 1200x900 cover. An optional `note` adds small print under the button; use it to say when an image is a render.

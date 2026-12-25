@@ -149,7 +149,7 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
     </div>
     <p class="intro" data-ro="Servicii pentru afaceri locale și fișiere digitale pe care le folosești tot anul">Services for local businesses, and digital files you use all year</p>
     <a class="shop" id="shop-link" href="https://www.etsy.com/shop/MatteCreative?utm_source=linkinbio&amp;utm_medium=bio&amp;utm_campaign=launch2027&amp;utm_content=shop" data-ro="Suntem și pe Etsy">Also on Etsy</a>
-    <nav aria-label="Sections"><a href="#services" data-ro="Servicii">Services</a><a href="#work" data-ro="Exemple recente" hidden>Recent work</a><a href="#wall-art" data-ro="Artă pentru pereți">Wall art</a><a href="#etsy" data-ro="Doar pe Etsy">Only on Etsy</a><a href="#business" data-ro="Pentru afaceri locale">For local businesses</a></nav>
+    <nav aria-label="Sections"><a href="#services" data-ro="Servicii">Services</a><a href="#work" data-ro="Exemple recente" hidden>Recent work</a><a href="#wall-art" data-ro="Artă pentru pereți">Wall art</a><a href="#designers" data-ro="Pentru designeri">For designers</a><a href="#etsy" data-ro="Doar pe Etsy">Only on Etsy</a><a href="#business" data-ro="Pentru afaceri locale">For local businesses</a></nav>
   </div>
 </header>
 <main>
@@ -208,6 +208,12 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
     <div class="wrap">
       <h2 data-ro="Artă pentru pereți">Wall art</h2>
       <div class="list" data-group="wall-art"></div>
+    </div>
+  </section>
+  <section id="designers">
+    <div class="wrap">
+      <h2 data-ro="Pentru designeri">For designers</h2>
+      <div class="list" data-group="designers"></div>
     </div>
   </section>
   <section id="etsy">
@@ -299,7 +305,7 @@ const OFFER_ENDS = "2027-01-15T21:59:59Z"; // when the first Gumroad codes expir
 const DISCOUNT = 30; // percent, applied to every product that has a code
 
 // To add a product, copy one { ... } block, paste it in and change the values.
-// group: "holiday", "year", "wall-art" or "business". link: the end of the Gumroad address (/l/xxxxx).
+// group: "holiday", "year", "wall-art", "designers" or "business". link: the end of the Gumroad address (/l/xxxxx).
 // For a product sold only on Etsy use group: "etsy-business" "etsy" (printables) or "etsy-3d" (3D printing), etsy: the listing number instead of link,
 // a price in EUR and code: "".
 // note: optional small print under the button, [English, Romanian].
@@ -481,6 +487,18 @@ const PRODUCTS = [
       "Șase citate originale, în engleză, în culori calde, pentru birou sau dormitor."],
     button: ["Get the prints", "Vreau printurile"],
     alt: ["Six framed quote prints in cream, sage, mustard, charcoal and blush, one reading Today is a good day to try again", "Șase printuri înrămate cu citate în engleză, în crem, verde salvie, muștar, antracit și roz pal"]
+  },
+  {
+    id: "texture-pack", group: "designers", link: "qvcgrcr", code: "TEXTURE30", price: 12.00,
+    medium: "card", campaign: "texturi-halftone",
+    image: "texture-pack.webp", size: [1200, 675],
+    name: ["Halftone, Torn Paper & Collage Texture Pack", "Texturi halftone, hârtie ruptă și colaj"],
+    benefit: [
+      "64 transparent PNG textures, up to 5000 px, for posters, album covers and social posts. Drag one in, recolor it and layer it in Photoshop, Procreate, Figma or Canva. Commercial use included.",
+      "64 de texturi PNG transparente, de până la 5000 px, pentru afișe, coperte de album și postări. Le schimbi culoarea și le suprapui în Photoshop, Procreate, Figma sau Canva. Licența permite și lucrări comerciale."],
+    button: ["Get the pack", "Vreau texturile"],
+    note: ["The photos and fonts in the image are not included.", "Fotografiile și fonturile din imagine nu sunt incluse."],
+    alt: ["Collage of a halftone statue, flowers and torn paper strips reading Halftone, Torn Paper, Collage", "Colaj cu o statuie și flori în halftone, lângă fâșii de hârtie ruptă cu textul Halftone, Torn Paper, Collage"]
   },
   {
     id: "receptionist", group: "business", link: "qsowiz", code: "RECEPTIONIST30", price: 19.00,
