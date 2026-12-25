@@ -78,6 +78,13 @@ h3{font-size:1.625rem}
 .firms h3{font-size:2rem}
 .business .firms{background:var(--paper)}
 .firms .cta{display:inline-block;margin-top:1.1rem}
+.film{padding:0;gap:0}
+.offer{display:flex;flex-direction:column;align-items:flex-start;padding:1.5rem 1.25rem .75rem}
+.film h3{font-size:2.25rem}
+.film .from{margin-top:.5rem;font-size:1.5rem;font-weight:500}
+.film .cta{margin:1.75rem 0;padding:.9rem 1.5rem}
+.film .kind{align-self:stretch;border-top:1px solid var(--line);padding-top:.5rem}
+.film .kind span{color:var(--ink);text-wrap:balance}
 .ends{text-wrap:pretty;margin-top:.5rem;font-size:.875rem;color:var(--soft)}
 .services{display:grid;gap:1rem}
 .service{display:flex;flex-direction:column;align-items:flex-start;background:var(--sand);padding:1.25rem}
@@ -124,6 +131,10 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
   .bundle .body,.product:first-child:has(+.bundle) .body{padding-top:0}
   .firms{grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;padding:2rem}
   .firms h3{font-size:2.5rem}
+  .film{gap:0;padding:0;margin-top:4rem;align-items:stretch}
+  .film h3{font-size:2.25rem;margin-top:auto}
+  .film .cta{margin:2rem 0 auto}
+  .offer{padding:2rem 2rem 1rem}
   .services{grid-template-columns:repeat(3,1fr);gap:1.5rem}
   .service{padding:1.75rem 1.5rem}
   #work .note{max-width:none}
@@ -145,6 +156,10 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
   .bundle h3,.product:first-child:has(+.bundle) h3{font-size:2.5rem}
   .inside li{flex-direction:row;justify-content:space-between;gap:1rem}
   .bundle .benefit,.product:first-child:has(+.bundle) .benefit{font-size:1.125rem}
+  .film h3{font-size:3.75rem}
+  .film .from{margin-top:.75rem;font-size:1.875rem}
+  .film .cta{margin-top:2.75rem;font-size:1.125rem;padding:1rem 1.75rem}
+  .offer{padding:3rem 3rem 1.25rem}
   .work[data-count="2"] .sample{display:grid;grid-template-columns:15rem 1fr;gap:1.5rem}
   .work[data-count="2"] .about{padding:0 0 2.75rem}
   .work[data-count="3"]{gap:2rem}
@@ -212,6 +227,19 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
       <h2 data-ro="Exemple recente">Recent work</h2>
       <p class="note" data-ro="Fiecare exemplu duce la serviciul potrivit de pe Contra. Paginile de acolo sunt în engleză.">Each example links to the matching service on Contra, where you can order your own.</p>
       <div class="work"></div>
+      <!-- 3D film service: fixed card, written in the HTML with its full link. The price is the "Starting at" one on Contra: change both languages when it changes there. -->
+      <article class="firms film" id="film-3d">
+        <div class="clip">
+          <img src="assets/work/product-film.webp" width="720" height="900" alt="Cream speaker with a metal dial, standing on orange pins that rise in a ring around it" data-alt-ro="Boxă crem cu buton metalic, pe pini portocalii care se ridică în cerc în jurul ei" loading="lazy">
+          <video src="assets/work/product-film.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+        </div>
+        <div class="offer">
+          <h3 data-ro="Film 3D de produs">3D product film</h3>
+          <p class="from" data-ro="de la 450&nbsp;$">from $450</p>
+          <a class="cta" href="https://contra.com/s/gQZvZXkB-3-d-product-film-for-your-shop-or-ads?utm_source=linkinbio&amp;utm_medium=card&amp;utm_campaign=film-3d&amp;utm_content=boxa-unda" data-ro="Cereți o ofertă">Request a quote</a>
+          <div class="kind"><span data-ro="Demo, produs inventat, făcut cu ajutorul AI">Demo, concept product, made with AI help</span><button type="button"></button></div>
+        </div>
+      </article>
     </div>
   </section>
   <section id="year">
@@ -839,20 +867,12 @@ const onScreen = new IntersectionObserver(entries => entries.forEach(({target: v
   if (!isIntersecting) v.pause();
   else if (!v.dataset.stopped) v.play().catch(() => {});
 }), {threshold: .25});
-function workCard(w) {
+function playable(video, toggle, name) {
   const t = pair => pair[lang === "ro" ? 1 : 0];
-  // These cards have their own utm_medium and utm_campaign, so each example is counted separately.
-  const url = new URL(w.link), content = new URLSearchParams(location.search).get("utm_content");
-  for (const [k, v] of [["source", "linkinbio"], ["medium", "card"], ["campaign", w.campaign]]) url.searchParams.set("utm_" + k, v);
-  if (content) url.searchParams.set("utm_content", content.slice(0, 100));
-
-  const video = el("video", {muted: true, loop: true, playsInline: true, preload: "none", src: "assets/work/" + w.file + ".mp4"});
-  video.setAttribute("aria-hidden", "true");
-  if (calm) video.dataset.stopped = "1";
-  const toggle = el("button", {type: "button"});
+  if (calm && video.paused) video.dataset.stopped = "1";
   const label = () => {
     toggle.textContent = video.paused ? t(["Play", "Pornește"]) : t(["Pause", "Oprește"]);
-    toggle.setAttribute("aria-label", toggle.textContent + ": " + t(w.name));
+    toggle.setAttribute("aria-label", toggle.textContent + ": " + name);
   };
   label();
   video.onplay = video.onpause = label;
@@ -862,6 +882,18 @@ function workCard(w) {
     else { video.dataset.stopped = "1"; video.pause(); }
   };
   onScreen.observe(video);
+}
+function workCard(w) {
+  const t = pair => pair[lang === "ro" ? 1 : 0];
+  // These cards have their own utm_medium and utm_campaign, so each example is counted separately.
+  const url = new URL(w.link), content = new URLSearchParams(location.search).get("utm_content");
+  for (const [k, v] of [["source", "linkinbio"], ["medium", "card"], ["campaign", w.campaign]]) url.searchParams.set("utm_" + k, v);
+  if (content) url.searchParams.set("utm_content", content.slice(0, 100));
+
+  const video = el("video", {muted: true, loop: true, playsInline: true, preload: "none", src: "assets/work/" + w.file + ".mp4"});
+  video.setAttribute("aria-hidden", "true");
+  const toggle = el("button", {type: "button"});
+  playable(video, toggle, t(w.name));
 
   const cta = el("a", {className: "cta", href: url.href}, t(["See this service", "Vezi serviciul"]));
   cta.setAttribute("aria-label", cta.textContent + ": " + t(w.kind));
@@ -893,6 +925,7 @@ $$("[data-ro]").forEach(e => e.dataset.en = e.textContent);
 function setLang(l) {
   lang = document.documentElement.lang = l;
   $$("[data-ro]").forEach(e => e.textContent = e.dataset[l]);
+  $$("[data-alt-ro]").forEach(e => { e.dataset.altEn ??= e.alt; e.alt = l === "ro" ? e.dataset.altRo : e.dataset.altEn; });
   $$("[data-service]").forEach(a => {
     a.href = tagService(new URL(SERVICE_URLS[a.dataset.service][l === "ro" ? 1 : 0])).href;
   });
@@ -902,6 +935,8 @@ function setLang(l) {
   onScreen.disconnect();
   box.dataset.count = work.length;
   box.replaceChildren(...work.map(workCard));
+  const film = document.getElementById("film-3d");
+  playable(film.querySelector("video"), film.querySelector("button"), film.querySelector("h3").textContent);
   document.getElementById("work").hidden = document.querySelector('nav [href="#work"]').hidden = !work.length;
   $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
 }
