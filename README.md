@@ -36,6 +36,8 @@ For a product sold only on Etsy, use `group: "etsy-business"` (small businesses 
 
 The page sells digital files only. The three 3D printed items (WiFi sign, door sign, phone stand) were removed on 23 December 2026, because we take no orders for physical products until the company has a production activity code. Their blocks are in the git history and their images are still in `assets/`.
 
+The double headphone stand file (`#suport-casti`) is written in the HTML, above the other 3D files, with its own full Etsy link and price (4.90 EUR). Do not say it was printed or tested; keep the lines that say it is a digital file and that the images are renders.
+
 ## Recent work
 
 The cards come from `WORK`, at the start of the script in `index.html`. Each one appears on its `from` day (Romanian time, checked in the page) and stays; the section and its menu link stay hidden until the first one. The links go to Contra with `utm_medium=card` and the card's own `campaign`, so the visitor's `utm_campaign` is not passed on here, as it is on the service links.

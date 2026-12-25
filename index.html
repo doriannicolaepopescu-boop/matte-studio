@@ -72,6 +72,8 @@ h3{font-size:1.625rem}
 .note{text-wrap:pretty;max-width:34rem;color:var(--soft);margin:-.75rem 0 1.5rem}
 .label{font:500 1rem/1.5 Inter,system-ui,sans-serif;color:var(--clay);border-top:1px solid var(--line);padding-top:.75rem;margin-bottom:1rem}
 .list+.label{margin-top:3rem}
+.list+.list{margin-top:2.5rem}
+#suport-casti .ends{text-wrap:balance}
 .firms{display:grid;gap:1.25rem;margin-top:3rem;background:var(--sand);padding:1.25rem}
 .firms img{display:block;width:100%;height:auto}
 .firms figcaption{margin-top:.5rem;font-size:.875rem;color:var(--soft)}
@@ -157,6 +159,8 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
   .bundle h3,.product:first-child:has(+.bundle) h3{font-size:2.5rem}
   .inside li{flex-direction:row;justify-content:space-between;gap:1rem}
   .bundle .benefit,.product:first-child:has(+.bundle) .benefit{font-size:1.125rem}
+  #suport-casti h3{font-size:2.5rem}
+  #suport-casti .benefit{font-size:1.125rem}
   .film h3{font-size:3.75rem}
   .film .from{margin-top:.75rem;font-size:1.875rem}
   .film .cta{margin-top:2.75rem;font-size:1.125rem;padding:1rem 1.75rem}
@@ -277,6 +281,21 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
       <h3 class="label" data-ro="De printat acasă">Printables for home</h3>
       <div class="list" data-group="etsy"></div>
       <h3 class="label" id="etsy-3d" data-ro="Printare 3D">3D printing</h3>
+      <!-- Newest 3D file: fixed card, written in the HTML with its full link. The other nine come from PRODUCTS. -->
+      <div class="list">
+        <article class="product" id="suport-casti">
+          <img src="assets/headphone-stand.webp" width="1200" height="900" loading="lazy" alt="Render of a cream double headphone stand clamped to a wooden desk, holding one white and one black headset" data-alt-ro="Randare: suport crem prins de un birou din lemn, cu o pereche de căști albe și una neagră">
+          <div class="body">
+            <h3 data-ro="Suport dublu de căști, fișier de printat 3D">Double headphone stand, 3D print file</h3>
+            <p class="benefit" data-ro="Se prinde de blaturi de 10⁠–⁠45&nbsp;mm și are loc pentru două perechi de căști. Fișier digital STL&nbsp;+&nbsp;3MF: îl printezi tu, nu se livrează nimic fizic.">Clamps to desk tops 10⁠–⁠45&nbsp;mm thick, with room for two headsets. Digital STL&nbsp;+&nbsp;3MF file: you print it yourself, nothing is shipped.</p>
+            <div class="buy">
+              <p class="price"><strong data-ro="4,90&nbsp;€">€4.90</strong></p>
+              <a class="cta" href="https://www.etsy.com/listing/4648535342?utm_source=linkinbio&amp;utm_medium=card&amp;utm_campaign=suport-casti&amp;utm_content=card" data-ro="Comandă acum">Order now</a>
+            </div>
+            <p class="ends" data-ro="Imaginile sunt randări 3D. Cea mai lungă piesă are 293&nbsp;mm.">Images are 3D renders. The longest part is 293&nbsp;mm.</p>
+          </div>
+        </article>
+      </div>
       <div class="list" data-group="etsy-3d"></div>
       <h3 class="label" data-ro="Pentru afaceri mici și creatori handmade">For small businesses and makers</h3>
       <div class="list" data-group="etsy-business"></div>
