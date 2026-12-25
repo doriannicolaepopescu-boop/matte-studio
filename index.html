@@ -120,8 +120,8 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
   .business{padding-block:4rem 5rem}
   .list{grid-template-columns:1fr 1fr;gap:3rem 2.5rem}
   .list .product:only-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
-  .list .bundle{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
-  .bundle .body{padding-top:0}
+  .list .bundle,.list .product:first-child:has(+.bundle){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+  .bundle .body,.product:first-child:has(+.bundle) .body{padding-top:0}
   .firms{grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;padding:2rem}
   .firms h3{font-size:2.5rem}
   .services{grid-template-columns:repeat(3,1fr);gap:1.5rem}
@@ -134,20 +134,24 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
   .work[data-count="2"]{grid-template-columns:1fr 1fr}
   .work[data-count="3"]{grid-template-columns:repeat(3,1fr);gap:2rem 1.5rem}
 }
+/* three holiday cards in two columns: the last one takes the full row */
+@media(min-width:48rem) and (max-width:63.99rem){
+  [data-group=holiday] .product:nth-child(3):last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+}
 @media(min-width:64rem){
   .list{grid-template-columns:repeat(6,1fr);gap:3.5rem 2rem}
   .product{grid-column:span 2}
-  [data-group=holiday] .product,[data-group=year] .product:nth-child(-n+3):not(.bundle),[data-group=etsy-business] .product:nth-child(-n+2),[data-group=etsy] .product,[data-group=business] .product{grid-column:span 3}
-  .bundle h3{font-size:2.5rem}
+  [data-group=top] .product:not(.bundle),[data-group=holiday] .product,[data-group=year] .product:nth-child(-n+2),[data-group=etsy-business] .product:nth-child(-n+2),[data-group=etsy] .product,[data-group=business] .product{grid-column:span 3}
+  .bundle h3,.product:first-child:has(+.bundle) h3{font-size:2.5rem}
   .inside li{flex-direction:row;justify-content:space-between;gap:1rem}
-  .bundle .benefit{font-size:1.125rem}
+  .bundle .benefit,.product:first-child:has(+.bundle) .benefit{font-size:1.125rem}
   .work[data-count="2"] .sample{display:grid;grid-template-columns:15rem 1fr;gap:1.5rem}
   .work[data-count="2"] .about{padding:0 0 2.75rem}
   .work[data-count="3"]{gap:2rem}
   /* four wall art cards: two rows of two, so none is left alone */
   [data-group=wall-art]:has(.product:nth-child(4):last-child) .product{grid-column:span 3}
-  /* five holiday cards: two large, then three */
-  [data-group=holiday]:has(.product:nth-child(5)) .product:nth-child(n+3){grid-column:span 2}
+  /* three holiday cards: one row */
+  [data-group=holiday]:has(.product:nth-child(3):last-child) .product{grid-column:span 2}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -167,6 +171,12 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
 </header>
 <main>
   <noscript><p class="wrap">See every product in <a href="https://4114463351466.gumroad.com/?utm_source=linkinbio">our Gumroad shop</a> and <a href="https://www.etsy.com/shop/MatteCreative?utm_source=linkinbio">our Etsy shop</a>.</p></noscript>
+  <section id="top-picks">
+    <div class="wrap">
+      <h2 data-ro="Începe 2027 de aici">Start 2027 here</h2>
+      <div class="list" data-group="top"></div>
+    </div>
+  </section>
   <section id="holiday">
     <div class="wrap">
       <h2 data-ro="Sărbători și An Nou">Holidays and New Year</h2>
@@ -325,6 +335,46 @@ const DISCOUNT = 30; // percent, applied to every product that has a code
 // note: optional small print under the button, [English, Romanian].
 // price: the full price in USD. code: "" if there is no discount. Texts are [English, Romanian].
 const PRODUCTS = [
+  // The first cards on the page, in this order.
+  {
+    id: "nye-pack", group: "top", link: "wgrulf", medium: "card", campaign: "nye2026", code: "", price: 6.90, until: "2026-12-31",
+    image: "nye-pack.webp", size: [1200, 900],
+    name: ["New Year’s Eve Party Pack", "Pachet de Revelion de printat"],
+    benefit: [
+      "24 bingo cards, party games, a 2027 banner, photo props and cupcake toppers, in 33 pages.",
+      "24 de cartonașe de bingo, jocuri, banner 2027 și accesorii pentru poze, în 33 de pagini. Textul este în engleză."],
+    button: ["Get the pack", "Vreau pachetul"],
+    note: ["Digital PDF files, A4 and US Letter. Nothing is shipped.", "Fișiere digitale PDF, A4 și US Letter. Nu se livrează nimic fizic."],
+    alt: ["Printable New Year’s Eve games, banner flags and photo props on a navy background", "Jocuri, stegulețe și accesorii foto de Revelion de printat, pe fundal bleumarin"]
+  },
+  {
+    id: "friday-savings-2027", group: "top", link: "luzbsq", medium: "card", campaign: "foaie-friday-savings", code: "", price: 0,
+    image: "friday-savings.webp", size: [1200, 900],
+    name: ["2027 Friday Savings Challenge", "Economii de vineri 2027"],
+    benefit: [
+      "Save $1 on the first Friday, $2 on the next, and tick each box. By December 31 you have $1,431.",
+      "Pui deoparte 1 $ în prima vineri, 2 $ în a doua și tot așa. Pe 31 decembrie ai 1.431 $. Textul este în engleză."],
+    button: ["Get the free sheet", "Vreau foaia"],
+    note: ["Digital PDF files, A4, US Letter and A6. Nothing is shipped.", "Fișiere digitale PDF, A4, US Letter și A6. Nu se livrează nimic fizic."],
+    alt: ["Printable 2027 Friday savings sheets with a date, an amount and a box for each week, on a green background", "Foi de economisire 2027 de printat, cu dată, sumă și căsuță pentru fiecare vineri, pe fundal verde"]
+  },
+  {
+    id: "reset-2027", group: "top", link: "umfpge", code: "LAUNCH2027", price: 14.90,
+    medium: "card", campaign: "bundle-reset-2027",
+    image: "reset-2027.webp", size: [1200, 900],
+    name: ["Reset 2027 Bundle", "Pachetul Reset 2027"],
+    benefit: [
+      "Start the year with your goals, your weeks and your money in order.",
+      "Începi anul cu obiectivele, săptămânile și banii puși în ordine. Textul este în engleză."],
+    // A bundle: the ids of the products inside, each with a short detail. The card is shown large,
+    // and works out what the buyer saves from the prices of those products.
+    includes: [
+      ["planner", ["106 pages, PDF in A4 and US Letter", "106 pagini, PDF în A4 și US Letter"]],
+      ["budget", ["For Google Sheets", "Pentru Google Sheets"]],
+      ["debt", ["For Google Sheets", "Pentru Google Sheets"]]],
+    button: ["Get the bundle", "Vreau pachetul"],
+    alt: ["Reset 2027 bundle: a budget dashboard, a debt payoff plan and a January planner page on three screens", "Pachetul Reset 2027: panoul de buget, planul de datorii și pagina de ianuarie din planner, pe trei ecrane"]
+  },
   {
     id: "xmas-pack", group: "holiday", link: "gdunrb", campaign: "xmas2026", code: "", price: 4.90,
     image: "xmas-pack.webp", size: [1200, 900],
@@ -335,17 +385,6 @@ const PRODUCTS = [
     button: ["Get the pack", "Vreau pachetul"],
     note: ["Digital PDF files, A4 and US Letter. Nothing is shipped.", "Fișiere digitale PDF, A4 și US Letter. Nu se livrează nimic fizic."],
     alt: ["Printable Christmas cards, gift tags and vouchers on a red background", "Felicitări, etichete și vouchere de Crăciun de printat, pe fundal roșu"]
-  },
-  {
-    id: "nye-pack", group: "holiday", link: "wgrulf", campaign: "nye2026", code: "", price: 6.90,
-    image: "nye-pack.webp", size: [1200, 900],
-    name: ["New Year’s Eve Party Pack", "Pachet de Revelion de printat"],
-    benefit: [
-      "24 bingo cards, party games, a 2027 banner, photo props and cupcake toppers, in 33 pages.",
-      "24 de cartonașe de bingo, jocuri, banner 2027 și accesorii pentru poze, în 33 de pagini. Textul este în engleză."],
-    button: ["Get the pack", "Vreau pachetul"],
-    note: ["Digital PDF files, A4 and US Letter. Nothing is shipped.", "Fișiere digitale PDF, A4 și US Letter. Nu se livrează nimic fizic."],
-    alt: ["Printable New Year’s Eve games, banner flags and photo props on a navy background", "Jocuri, stegulețe și accesorii foto de Revelion de printat, pe fundal bleumarin"]
   },
   {
     id: "decor-2027-stl", group: "holiday", link: "new-year-2027-decor-personal-use", campaign: "decor-2027-gumroad", code: "", price: 3.50, until: "2026-12-31",
@@ -379,23 +418,6 @@ const PRODUCTS = [
     button: ["Get the journal", "Vreau jurnalul"],
     note: ["Digital PDF files, A4 and US Letter. Nothing is shipped.", "Fișiere digitale PDF, A4 și US Letter. Nu se livrează nimic fizic."],
     alt: ["Plum 2027 resolutions journal cover with a habit tracker page on a green background", "Coperta jurnalului de rezoluții 2027 și o pagină de obiceiuri, pe fundal verde"]
-  },
-  {
-    id: "reset-2027", group: "year", link: "umfpge", code: "LAUNCH2027", price: 14.90,
-    medium: "card", campaign: "bundle-reset-2027",
-    image: "reset-2027.webp", size: [1200, 900],
-    name: ["Reset 2027 Bundle", "Pachetul Reset 2027"],
-    benefit: [
-      "Start the year with your goals, your weeks and your money in order.",
-      "Începi anul cu obiectivele, săptămânile și banii puși în ordine. Textul este în engleză."],
-    // A bundle: the ids of the products inside, each with a short detail. The card is shown large,
-    // and works out what the buyer saves from the prices of those products.
-    includes: [
-      ["planner", ["106 pages, PDF in A4 and US Letter", "106 pagini, PDF în A4 și US Letter"]],
-      ["budget", ["For Google Sheets", "Pentru Google Sheets"]],
-      ["debt", ["For Google Sheets", "Pentru Google Sheets"]]],
-    button: ["Get the bundle", "Vreau pachetul"],
-    alt: ["Reset 2027 bundle: a budget dashboard, a debt payoff plan and a January planner page on three screens", "Pachetul Reset 2027: panoul de buget, planul de datorii și pagina de ianuarie din planner, pe trei ecrane"]
   },
   {
     id: "planner", group: "year", link: "ginms", code: "LAUNCH2027", price: 7.00,
@@ -783,7 +805,7 @@ function card(p, first) {
   url.searchParams.set("utm_content", p.id);
 
   const price = el("p", {className: "price"},
-    el("strong", {}, money(priceNow(p))));
+    el("strong", {}, p.price ? money(priceNow(p)) : t(["Free", "Gratuit"])));
   if (sale) price.append(el("span", {},
     el("span", {className: "sr"}, t(["was ", "înainte "])), el("s", {}, money(p.price)), " ",
     el("span", {className: "off"}, t([DISCOUNT + "% off", "-" + DISCOUNT + "%"]))));
@@ -875,7 +897,7 @@ function setLang(l) {
     a.href = tagService(new URL(SERVICE_URLS[a.dataset.service][l === "ro" ? 1 : 0])).href;
   });
   $$("[data-group]").forEach(g => g.replaceChildren(
-    ...PRODUCTS.filter(p => p.group === g.dataset.group && !(p.until && today > p.until)).map(p => card(p, p === PRODUCTS[0]))));
+    ...PRODUCTS.filter(p => p.group === g.dataset.group && !(p.until && today > p.until)).map((p, i) => card(p, !i && p.group === "top"))));
   const work = WORK.filter(w => today >= w.from), box = document.querySelector(".work");
   onScreen.disconnect();
   box.dataset.count = work.length;
