@@ -89,6 +89,15 @@ h3{font-size:1.625rem}
 .sample .cta{margin-top:auto}
 .write{margin-top:.75rem;color:var(--soft)}
 .write a{display:inline-block;color:var(--ink);font-weight:500;padding-block:.65rem;text-underline-offset:.3em;text-decoration-color:var(--clay)}
+/* Plain product links under the 2027 cards. Each phrase wraps as a whole, so no word is left alone on a row. */
+.plan{display:flex;flex-wrap:wrap;gap:0 .4em;margin-top:2.5rem;border-top:1px solid var(--line);padding-top:.5rem;color:var(--soft)}
+.plan>span{padding-block:.65rem;white-space:nowrap}
+.plan>:first-child{color:var(--clay);font-weight:500}
+.plan a{color:var(--ink);font-weight:500;padding-block:.65rem;text-underline-offset:.3em;text-decoration-color:var(--clay)}
+.plan a:hover{color:var(--clay-dark)}
+@media(max-width:47.99rem){.plan{flex-direction:column}.plan>span+span{padding-block:.55rem}}
+@media(max-width:24rem){.plan{font-size:.875rem}}
+@media(min-width:48rem) and (max-width:63.99rem){.plan{font-size:.9375rem}.plan>:first-child{flex-basis:100%;padding-bottom:0}}
 footer{padding-block:2rem 2.5rem;color:var(--soft);font-size:.9375rem}
 footer p+p{margin-top:.35rem}
 footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
@@ -184,6 +193,13 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
     <div class="wrap">
       <h2 data-ro="Pentru 2027">For your 2027</h2>
       <div class="list" data-group="year"></div>
+      <!-- Written in the HTML so search engines see them without JavaScript. data-ro goes on each link and span, never on the paragraph: setLang would erase the links. -->
+      <p class="plan">
+        <span data-ro="Banii tăi în 2027:">Plan your 2027 money:</span>
+        <span><a href="https://4114463351466.gumroad.com/l/jldah" data-ro="tracker de buget">budget tracker</a><span data-ro=" pentru Google Sheets,"> for Google Sheets,</span></span>
+        <span><a href="https://4114463351466.gumroad.com/l/neflth" data-ro="calculator pentru datorii">debt snowball</a><span data-ro=","> spreadsheet,</span></span>
+        <span><a href="https://4114463351466.gumroad.com/l/wjnhev" data-ro="provocări de economisire">savings challenge</a><span data-ro=" de printat"> printables</span></span>
+      </p>
     </div>
   </section>
   <section id="wall-art">
