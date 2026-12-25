@@ -53,6 +53,6 @@ GitHub Pages serves the `main` branch of this repository for free. Push a change
 - `https://doriannicolaepopescu-boop.github.io/matte-studio/?lang=ro` opens the page in Romanian.
 - When the codes expire (January 15, 2027, 23:59 Romanian time) the page switches to full prices by itself and drops the codes from the links. To extend the offer, change `OFFER_ENDS` and the dates in the text.
 - If the address ever changes, update `og:url`, `og:image` and `canonical` at the top of `index.html`.
-- Every product card link carries `utm_source=linkinbio`. The three text links under the 2027 cards (`.plan`) are plain on purpose: they are in the HTML so search engines see them without JavaScript.
+- Every product card link carries `utm_source=linkinbio`. The four text links under the 2027 cards (`.plan`) are plain on purpose: they are in the HTML so search engines see them without JavaScript.
 
 Fonts: Cormorant Garamond and Inter, both under the SIL Open Font License (`assets/OFL.txt`).
