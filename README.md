@@ -40,7 +40,7 @@ The double headphone stand file (`#suport-casti`) is written in the HTML, above 
 
 The seed spacing ruler (`#rigla-semanat`, 3.90 EUR) and the PAY / FILE / DONE document holder (`#suport-acte`, 4.90 EUR) follow the same rules, next to the headphone stand. Their covers are AI scenes based on renders of the exact model; keep the line that says so.
 
-The section "New on Etsy" (`#new-etsy`, under the first cards) has two fixed cards, each with its own full Etsy link and price: the halftone texture pack (`#texturi-halftone`, 12.90 EUR) and the craft fair signs (`#semne-targ`, 6.90 EUR). The menu link "For designers" goes to the texture card. The signs cover is a 3D render that shows real pages from the PDF. Keep the lines that say the files are digital, that the signs are in English and that the photos and fonts in the texture image are not included.
+The section "New on Etsy" (`#new-etsy`, under the first cards) has two fixed cards, each with its own full Etsy link and price: the halftone texture pack (`#texturi-halftone`, 12.90 EUR) and the craft fair signs (`#semne-targ`, 6.90 EUR). The menu link "For designers" goes to the texture card. That card also has a small "Also on Gumroad" link (`utm_content=gumroad`) under the Etsy button (`utm_content=card`), to compare clicks until 10 January 2027. The signs cover is a 3D render that shows real pages from the PDF. Keep the lines that say the files are digital, that the signs are in English and that the photos and fonts in the texture image are not included.
 
 ## Recent work
 
