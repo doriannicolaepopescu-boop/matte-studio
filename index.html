@@ -91,6 +91,8 @@ h3{font-size:1.625rem}
 .ends{text-wrap:pretty;margin-top:.5rem;font-size:.875rem;color:var(--soft)}
 .under{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
 .also{flex:none;min-height:2.75rem;padding-top:.5rem;font-size:.875rem;color:var(--ink);text-decoration:underline;text-decoration-color:var(--clay);text-underline-offset:.3em}
+.alt{flex:none;display:grid;justify-items:end;font-size:.875rem;color:var(--soft)}
+.alt .also{min-height:2.25rem}
 .services{display:grid;gap:1rem}
 .service{display:flex;flex-direction:column;align-items:flex-start;background:var(--sand);padding:1.25rem}
 .service p{margin:.35rem 0 1rem;max-width:36rem;color:var(--soft)}
@@ -136,6 +138,7 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
   .list .bundle,.list .product:first-child:has(+.bundle){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
   /* one or two lines, so the two buttons stay level */
   #new-etsy .ends,#garden .ends,#new-3d .ends,:is([data-group=top],[data-group=holiday]) .product:not(.bundle):nth-child(-n+2) .ends{min-height:2lh}
+  #new-3d .under{min-height:4.75rem}
   .bundle .body,.product:first-child:has(+.bundle) .body{padding-top:0}
   .firms{grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;padding:2rem}
   .firms h3{font-size:2.5rem}
@@ -153,9 +156,10 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
   .work[data-count="2"]{grid-template-columns:1fr 1fr}
   .work[data-count="3"]{grid-template-columns:repeat(3,1fr);gap:2rem 1.5rem}
 }
-/* three cards in two columns: the last one takes the full row */
+/* an odd number of cards in two columns: the last one takes the full row */
 @media(min-width:48rem) and (max-width:63.99rem){
-  :is([data-group=holiday],#new-3d) .product:nth-child(3):last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+  :is([data-group=holiday] .product:nth-child(3),#new-3d .product:nth-child(5)):last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+  #new-3d .under{min-height:5.75rem}
 }
 @media(min-width:64rem){
   .list{grid-template-columns:repeat(6,1fr);gap:3.5rem 2rem}
@@ -174,8 +178,8 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
   .work[data-count="3"]{gap:2rem}
   /* four wall art cards: two rows of two, so none is left alone */
   [data-group=wall-art]:has(.product:nth-child(4):last-child) .product{grid-column:span 3}
-  /* four new 3D files: two rows of two */
-  #new-3d:has(.product:nth-child(4):last-child) .product{grid-column:span 3}
+  /* five new 3D files: two large, then three */
+  #new-3d .product:nth-child(-n+2){grid-column:span 3}
   /* three holiday cards: one row */
   [data-group=holiday]:has(.product:nth-child(3):last-child) .product{grid-column:span 2}
 }
@@ -345,8 +349,26 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
       </div>
       <p class="write guide"><a href="seed-storage-and-spacing-guide/#spacing" data-ro="Cât de adânc și de rar semeni 20 de legume, în engleză">How deep and how far apart to sow 20 vegetables</a></p>
       <h3 class="label" id="etsy-3d" data-ro="Printare 3D">3D printing</h3>
-      <!-- Newest 3D files: four fixed cards, written in the HTML with their full links. The other nine come from PRODUCTS. -->
+      <!-- Newest 3D files: five fixed cards, written in the HTML with their full links. The other nine come from PRODUCTS. -->
       <div class="list" id="new-3d">
+        <article class="product" id="suport-controllere">
+          <img src="assets/two-controller-stand.webp" width="1200" height="900" loading="lazy" alt="Render of a black desk stand named Alex and Maria, holding one white and one green game controller" data-alt-ro="Randare: suport negru de birou cu numele Alex și Maria, cu un controller alb și unul verde">
+          <div class="body">
+            <h3 data-ro="Suport pentru două controllere, cu nume, fișier de printat 3D">Two&#8288;-&#8288;controller stand with names, 3D&nbsp;print&nbsp;file</h3>
+            <p class="benefit" data-ro="Câte un loc pentru fiecare, cu numele în față. Numele le adaugi tu în Bambu Studio. Fișiere digitale STL&nbsp;+&nbsp;3MF: îl printezi tu, nu se livrează nimic fizic.">A place for each of you, with your name in front. You add the names in Bambu Studio. Digital STL&nbsp;+&nbsp;3MF files: you print it yourself, nothing is shipped.</p>
+            <div class="buy">
+              <p class="price"><strong data-ro="4,90&nbsp;€">€4.90</strong></p>
+              <a class="cta" href="https://www.etsy.com/listing/4648761578?utm_source=linkinbio&amp;utm_medium=card&amp;utm_campaign=suport-controllere&amp;utm_content=card" data-ro="Comandă acum">Order now</a>
+            </div>
+            <div class="under">
+              <p class="ends" data-ro="Imagini: randări 3D, nume de exemplu. Controllerele nu sunt incluse. Pat de printare: minimum 180&nbsp;x&nbsp;180&nbsp;mm.">Images: 3D renders, example names. Controllers are not included. Print&nbsp;bed: at least 180&nbsp;x&nbsp;180&nbsp;mm.</p>
+              <p class="alt">
+                <a class="also" href="https://4114463351466.gumroad.com/l/zateo?code=MATTE3D30&amp;utm_source=linkinbio&amp;utm_medium=card&amp;utm_campaign=suport-controllere&amp;utm_content=gumroad" data-ro="Și pe Gumroad">Also on Gumroad</a>
+                <span data-offer hidden data-ro="-30% până&nbsp;pe&nbsp;15.01">-30% until&nbsp;Jan&nbsp;15</span>
+              </p>
+            </div>
+          </div>
+        </article>
         <article class="product" id="suport-carduri">
           <img src="assets/card-case-stand.webp" width="1200" height="900" loading="lazy" alt="Render of a black three-tier stand on a wooden table, holding six illustrated cards in clear rigid cases" data-alt-ro="Randare: suport negru cu trei trepte, pe o masă din lemn, cu șase carduri ilustrate în carcase transparente">
           <div class="body">
@@ -356,19 +378,13 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
               <p class="price"><strong data-ro="4,90&nbsp;€">€4.90</strong></p>
               <a class="cta" href="https://www.etsy.com/listing/4648760668?utm_source=linkinbio&amp;utm_medium=card&amp;utm_campaign=suport-carduri&amp;utm_content=card" data-ro="Comandă acum">Order now</a>
             </div>
-            <p class="ends" data-ro="Imaginile sunt randări 3D. Cardurile și carcasele nu sunt incluse. Pat de printare: minimum 210&nbsp;x&nbsp;180&nbsp;mm.">Images are 3D renders. Cards and cases are not included. Print&nbsp;bed: at least 210&nbsp;x&nbsp;180&nbsp;mm.</p>
-          </div>
-        </article>
-        <article class="product" id="tava-doua-nume">
-          <img src="assets/two-name-tray.webp" width="1200" height="900" loading="lazy" alt="Render of a brick red tray in two halves named Ana and Mihai, holding keys, two rings and an earbud case" data-alt-ro="Randare: tavă cărămizie din două jumătăți, cu numele Ana și Mihai, cu chei, două inele și o cutie de căști">
-          <div class="body">
-            <h3 data-ro="Tavă cu două nume, fișier de printat 3D">Two&#8288;-&#8288;name&nbsp;catch&#8288;-&#8288;all tray, 3D&nbsp;print&nbsp;file</h3>
-            <p class="benefit" data-ro="Fiecare are jumătatea lui, cu nume și loc pentru un inel. Numele le adaugi tu în Bambu Studio. Fișiere digitale STL&nbsp;+&nbsp;3MF: o printezi tu, nu se livrează nimic fizic.">Each of you gets a half, with a name and a post for a ring. You add the names in Bambu Studio. Digital STL&nbsp;+&nbsp;3MF files: you print it yourself, nothing is shipped.</p>
-            <div class="buy">
-              <p class="price"><strong data-ro="4,50&nbsp;€">€4.50</strong></p>
-              <a class="cta" href="https://www.etsy.com/listing/4648652383?utm_source=linkinbio&amp;utm_medium=card&amp;utm_campaign=tava-doua-nume&amp;utm_content=card" data-ro="Comandă acum">Order now</a>
+            <div class="under">
+              <p class="ends" data-ro="Imaginile sunt randări 3D. Cardurile și carcasele nu sunt incluse. Pat de printare: minimum 210&nbsp;x&nbsp;180&nbsp;mm.">Images are 3D renders. Cards and cases are not included. Print&nbsp;bed: at least 210&nbsp;x&nbsp;180&nbsp;mm.</p>
+              <p class="alt">
+                <a class="also" href="https://4114463351466.gumroad.com/l/bqtgbt?code=MATTE3D30&amp;utm_source=linkinbio&amp;utm_medium=card&amp;utm_campaign=suport-carduri&amp;utm_content=gumroad" data-ro="Și pe Gumroad">Also on Gumroad</a>
+                <span data-offer hidden data-ro="-30% până&nbsp;pe&nbsp;15.01">-30% until&nbsp;Jan&nbsp;15</span>
+              </p>
             </div>
-            <p class="ends" data-ro="Imagini: randări 3D, nume de exemplu. Pat de printare: minimum 150&nbsp;x&nbsp;150&nbsp;mm.">Images: 3D renders, example names. Print&nbsp;bed: at least 150&nbsp;x&nbsp;150&nbsp;mm.</p>
           </div>
         </article>
         <article class="product" id="suport-casti">
@@ -381,6 +397,18 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
               <a class="cta" href="https://www.etsy.com/listing/4648535342?utm_source=linkinbio&amp;utm_medium=card&amp;utm_campaign=suport-casti&amp;utm_content=card" data-ro="Comandă acum">Order now</a>
             </div>
             <p class="ends" data-ro="Imaginile sunt randări 3D. Cea&nbsp;mai&nbsp;lungă&nbsp;piesă are 293&nbsp;mm.">Images are 3D renders. The longest part is 293&nbsp;mm.</p>
+          </div>
+        </article>
+        <article class="product" id="tava-doua-nume">
+          <img src="assets/two-name-tray.webp" width="1200" height="900" loading="lazy" alt="Render of a brick red tray in two halves named Ana and Mihai, holding keys, two rings and an earbud case" data-alt-ro="Randare: tavă cărămizie din două jumătăți, cu numele Ana și Mihai, cu chei, două inele și o cutie de căști">
+          <div class="body">
+            <h3 data-ro="Tavă cu două nume, fișier de printat 3D">Two&#8288;-&#8288;name&nbsp;catch&#8288;-&#8288;all tray, 3D&nbsp;print&nbsp;file</h3>
+            <p class="benefit" data-ro="Fiecare are jumătatea lui, cu nume și loc pentru un inel. Numele le adaugi tu în Bambu Studio. Fișiere digitale STL&nbsp;+&nbsp;3MF: o printezi tu, nu se livrează nimic fizic.">Each of you gets a half, with a name and a post for a ring. You add the names in Bambu Studio. Digital STL&nbsp;+&nbsp;3MF files: you print it yourself, nothing is shipped.</p>
+            <div class="buy">
+              <p class="price"><strong data-ro="4,50&nbsp;€">€4.50</strong></p>
+              <a class="cta" href="https://www.etsy.com/listing/4648652383?utm_source=linkinbio&amp;utm_medium=card&amp;utm_campaign=tava-doua-nume&amp;utm_content=card" data-ro="Comandă acum">Order now</a>
+            </div>
+            <p class="ends" data-ro="Imagini: randări 3D, nume de exemplu. Pat de printare: minimum 150&nbsp;x&nbsp;150&nbsp;mm.">Images: 3D renders, example names. Print&nbsp;bed: at least 150&nbsp;x&nbsp;150&nbsp;mm.</p>
           </div>
         </article>
         <article class="product" id="suport-acte">
@@ -906,6 +934,9 @@ const $$ = s => document.querySelectorAll(s);
 const offerOn = Date.now() <= Date.parse(OFFER_ENDS);
 // Today in Romania, as 2026-12-31. A product with until: "2026-12-31" is last shown on that day.
 const today = new Date().toLocaleDateString("sv", {timeZone: "Europe/Bucharest"});
+// The fixed Gumroad links lose the code, and the note beside them stays hidden, once the codes expire.
+$$("[data-offer]").forEach(e => e.hidden = !offerOn);
+if (!offerOn) $$('.also[href*="code="]').forEach(a => { const u = new URL(a.href); u.searchParams.delete("code"); a.href = u; });
 let lang = "en";
 // Where the visitor came from: ?utm_source=youtube on this page becomes utm_medium=youtube on the outgoing links.
 const cameFrom = (new URLSearchParams(location.search).get("utm_source") || "").toLowerCase().replace(/[^a-z0-9._-]/g, "").slice(0, 40);
