@@ -93,6 +93,8 @@ h3{font-size:1.625rem}
 .also{flex:none;min-height:2.75rem;padding-top:.5rem;font-size:.875rem;color:var(--ink);text-decoration:underline;text-decoration-color:var(--clay);text-underline-offset:.3em}
 .alt{flex:none;display:grid;justify-items:end;font-size:.875rem;color:var(--soft)}
 .alt .also{min-height:2.25rem}
+.more{display:flex;flex-wrap:wrap;gap:0 1.25rem;font-size:.875rem;color:var(--soft)}
+.more span{flex-basis:100%}
 #new-3d+.guide{margin-bottom:3rem}
 .services{display:grid;gap:1rem}
 .service{display:flex;flex-direction:column;align-items:flex-start;background:var(--sand);padding:1.25rem}
@@ -140,6 +142,12 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
   /* one or two lines, so the two buttons stay level */
   #new-etsy .ends,#garden .ends,#new-3d .ends,#valentine-3d .ends,:is([data-group=top],[data-group=holiday]) .product:not(.bundle):nth-child(-n+2) .ends{min-height:2lh}
   #new-3d .under,#valentine-3d .under{min-height:4.75rem}
+  /* the cards beside one with Gumroad links keep room for them, so the buttons stay level */
+  [data-group=etsy-3d]{--small:3lh}
+  [data-group=etsy-3d] .ends{min-height:3lh}
+  .product:has(.more) .ends{min-height:var(--small)}
+  .more{min-height:calc(2.75rem + 1lh)}
+  .product:has(.more)+.product .ends{min-height:calc(var(--small) + 2.75rem + 1lh)}
   #valentine-3d #tava-doua-nume .ends{min-height:4.25rem}
   .bundle .body,.product:first-child:has(+.bundle) .body{padding-top:0}
   .firms{grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;padding:2rem}
@@ -183,9 +191,11 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
   [data-group=wall-art]:has(.product:nth-child(4):last-child) .product{grid-column:span 3}
   /* four new 3D files: two rows of two */
   #new-3d .product,#valentine-3d .product{grid-column:span 3}
+  .product:has(.more)+.product+.product .ends{min-height:calc(var(--small) + 2.75rem + 1lh)}
   /* three holiday cards: one row */
   [data-group=holiday]:has(.product:nth-child(3):last-child) .product{grid-column:span 2}
 }
+@media(min-width:75rem){[data-group=etsy-3d]{--small:2lh}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -860,6 +870,21 @@ const PRODUCTS = [
     alt: ["Three framed quote prints above a wooden sideboard", "Trei printuri înrămate cu mesaje, deasupra unei comode din lemn"]
   },
   {
+    id: "wifi-sign-stl", group: "etsy-3d", etsy: "4647184463", medium: "card", campaign: "placuta-wifi", content: "etsy", code: "", price: 4.20,
+    // Small Gumroad links under the Etsy button: [end of address, utm_content, English, Romanian].
+    gumroad: {code: "MATTE3D30", links: [
+      ["wifi-sign-standard-use", "standard", "Also on Gumroad", "Și pe Gumroad"],
+      ["wifi-sign-commercial-use", "commercial", "Commercial license", "Licență comercială"]]},
+    image: "wifi-sign.webp", size: [1200, 900],
+    name: ["Wi-Fi QR Sign, STL + 3MF Files", "Plăcuță Wi-Fi cu cod\u00a0QR, fișiere STL + 3MF"],
+    benefit: [
+      "Make the QR code for your own network in a page that works offline in your computer’s browser. Nothing you type leaves the page.",
+      "Îți faci singur codul QR al rețelei, într-o pagină care merge offline în browserul de pe calculator. Nimic din ce scrii nu pleacă din pagină."],
+    button: ["Order now", "Comandă acum"],
+    note: ["Render with a demo code. Digital files, nothing is shipped. Not yet printed by us.", "Randare cu un cod demonstrativ. Fișiere digitale, nu se livrează nimic fizic. Încă neprintată de noi."],
+    alt: ["Render of a white sign with a QR code and the words Scan for Wi-Fi, on a wooden table", "Randare: plăcuță albă cu cod QR și textul Scan for Wi-Fi, pe o masă de lemn"]
+  },
+  {
     id: "pill-organizer-stl", group: "etsy-3d", etsy: "4647171666", code: "", price: 6.90,
     image: "pill-organizer-stl.webp", size: [1200, 900],
     name: ["Weekly Pill Organizer, STL + 3MF Files", "Organizator săptămânal de pastile, fișiere STL + 3MF"],
@@ -913,17 +938,6 @@ const PRODUCTS = [
     button: ["Get the files", "Vreau fișierele"],
     note: ["The image is a render. Digital files, nothing is shipped. Keys and rings not included. Not yet test-printed by us.", "Imaginea este o randare. Fișiere digitale, nu se livrează nimic fizic. Cheile și inelele nu sunt incluse. Încă neprintate de noi."],
     alt: ["Render of four keys in yellow covers marked H, G, M and C, hanging on hooks", "Randare: patru chei în huse galbene, marcate H, G, M și C, agățate în cârlige"]
-  },
-  {
-    id: "wifi-sign-stl", group: "etsy-3d", etsy: "4647184463", code: "", price: 4.20,
-    image: "wifi-sign.webp", size: [1200, 900],
-    name: ["Wi-Fi QR Sign, STL + 3MF Files", "Plăcuță Wi-Fi cu cod QR, fișiere STL + 3MF"],
-    benefit: [
-      "Make the QR code for your own network in a page that works offline in your computer’s browser. Nothing you type leaves the page.",
-      "Îți faci singur codul QR al rețelei, într-o pagină care merge offline în browserul de pe calculator. Nimic din ce scrii nu pleacă din pagină."],
-    button: ["Get the files", "Vreau fișierele"],
-    note: ["The image is a render with a demo code. Digital files, nothing is shipped. Not yet test-printed by us.", "Imaginea este o randare cu un cod demonstrativ. Fișiere digitale, nu se livrează nimic fizic. Încă neprintată de noi."],
-    alt: ["Render of a white sign with a QR code and the words Scan for Wi-Fi, on a wooden table", "Randare: plăcuță albă cu cod QR și textul Scan for Wi-Fi, pe o masă de lemn"]
   },
   {
     id: "name-keychain-stl", group: "etsy-3d", etsy: "4647184465", code: "", price: 3.30,
@@ -1029,6 +1043,19 @@ function card(p, first) {
   // Gumroad has no plain free price: the buyer types 0. Every free Gumroad card says so.
   const small = [!p.price && !p.etsy && t(["Free: type 0 at checkout", "Gratuit: scrie 0 la plată"]), sale && t(["Launch offer ends Jan 15", "Oferta de lansare se încheie pe 15 ianuarie"]), p.note && t(p.note)].filter(Boolean);
   if (small.length) body.append(el("p", {className: "ends"}, small.join(". ")));
+  if (p.gumroad) {
+    const more = el("p", {className: "more"});
+    for (const [end, content, ...text] of p.gumroad.links) {
+      const u = new URL("https://4114463351466.gumroad.com/l/" + end);
+      if (offerOn) u.searchParams.set("code", p.gumroad.code);
+      for (const [k, v] of [["source", "linkinbio"], ["medium", "card"], ["campaign", p.campaign], ["content", content]]) u.searchParams.set("utm_" + k, v);
+      const a = el("a", {className: "also", href: u.href}, t(text));
+      a.setAttribute("aria-label", t(text) + ": " + t(p.name));
+      more.append(a);
+    }
+    if (offerOn) more.append(el("span", {}, t(["-30% until\u00a0Jan\u00a015", "-30% până\u00a0pe\u00a015.01"])));
+    body.append(more);
+  }
   return el("article", {className: p.includes ? "product bundle" : "product"},
     el("img", {loading: first ? "eager" : "lazy", width: p.size[0], height: p.size[1], alt: t(p.alt), src: "assets/" + p.image}), body);
 }

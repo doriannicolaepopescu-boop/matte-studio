@@ -50,6 +50,8 @@ The stepped stand for cards in rigid cases (`#suport-carduri`, 4.90 EUR) is in "
 
 The two-controller stand with names (`#suport-controllere`, 4.90 EUR) opens the group and follows the same rules. It has the same small Gumroad link and code. Its cover is a crop of the plain render. Do not name consoles, and keep "example names" in the small print. The group has four fixed cards, in two rows of two on a computer.
 
+The Wi-Fi sign (`wifi-sign-stl` in `PRODUCTS`, 4.20 EUR) is the first of the nine cards under the fixed ones. The button goes to Etsy (`utm_content=etsy`). Its `gumroad` field adds two small links, for the standard license (4.50 USD, `utm_content=standard`) and the commercial one (17 USD, `utm_content=commercial`), with the code MATTE3D30. The code and the "-30%" note are left out after `OFFER_ENDS`. The cover is a crop of the first Gumroad render. If the Etsy listing is closed, change the button to the Gumroad standard license. Gumroad must not cost more than Etsy: compare the two when either price changes.
+
 The section "New on Etsy" (`#new-etsy`, under the first cards) has two fixed cards, each with its own full Etsy link and price: the halftone texture pack (`#texturi-halftone`, 12.90 EUR) and the craft fair signs (`#semne-targ`, 6.90 EUR). The menu link "For designers" goes to the texture card. That card also has a small "Also on Gumroad" link (`utm_content=gumroad`) under the Etsy button (`utm_content=card`), to compare clicks until 10 January 2027. The signs cover is a 3D render that shows real pages from the PDF. Keep the lines that say the files are digital, that the signs are in English and that the photos and fonts in the texture image are not included.
 
 ## Recent work
