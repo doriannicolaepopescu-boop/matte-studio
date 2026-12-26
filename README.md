@@ -38,7 +38,7 @@ For a product sold only on Etsy, use `group: "etsy-business"` (small businesses 
 
 The page sells digital files only. The three 3D printed items (WiFi sign, door sign, phone stand) were removed on 23 December 2026, because we take no orders for physical products until the company has a production activity code. Their blocks are in the git history and their images are still in `assets/`.
 
-The double headphone stand file (`#suport-casti`) is written in the HTML, above the other 3D files, with its own full Etsy link and price (4.90 EUR). Do not say it was printed or tested; keep the lines that say it is a digital file and that the images are renders.
+The double headphone stand file (`#suport-casti`) is written in the HTML, above the other 3D files, with its own full Etsy link and price (4.90 EUR). Under the button it has a small Gumroad link (4.50 USD, `utm_campaign=3d-files`), without a code: on 26 December 2026 Gumroad did not accept MATTE3D30 for this product. If the Etsy listing is closed, move the button to Gumroad. Do not say it was printed or tested; keep the lines that say it is a digital file and that the images are renders.
 
 The seed spacing ruler (`#rigla-semanat`, 3.90 EUR) and the PAY / FILE / DONE document holder (`#suport-acte`, 4.90 EUR) follow the same rules. Their covers are AI scenes based on renders of the exact model; keep the line that says so. The ruler sits in the "For the garden" group (`#garden`), next to the printable seed packets (`#pliculete-seminte`, 3.50 EUR). The packets cover is a digital mockup made from the real PDF pages, not an AI scene. Do not say the packets or the ruler were printed or tested.
 
