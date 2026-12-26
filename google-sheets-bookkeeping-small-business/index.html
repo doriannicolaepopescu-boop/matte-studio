@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Do Bookkeeping in Google Sheets for a Small Business</title>
+<meta name="description" content="Learn how to do bookkeeping in Google Sheets: log income and expenses, total each month and see your profit, with a worked example for a small business.">
+<link rel="canonical" href="https://doriannicolaepopescu-boop.github.io/matte-studio/google-sheets-bookkeeping-small-business/">
+<meta name="theme-color" content="#1C4331">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Matte Studio">
+<meta property="og:title" content="How to Do Bookkeeping in Google Sheets for a Small Business">
+<meta property="og:description" content="Learn how to do bookkeeping in Google Sheets: log income and expenses, total each month and see your profit, with a worked example for a small business.">
+<meta property="og:url" content="https://doriannicolaepopescu-boop.github.io/matte-studio/google-sheets-bookkeeping-small-business/">
+<meta property="og:image" content="https://doriannicolaepopescu-boop.github.io/matte-studio/assets/bookkeeping-guide-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A simple bookkeeping sheet with money in, money out and the profit for January">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="../assets/favicon.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/CormorantGaramond-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://doriannicolaepopescu-boop.github.io/matte-studio/#org", "name": "Matte Studio", "url": "https://doriannicolaepopescu-boop.github.io/matte-studio/", "logo": "https://doriannicolaepopescu-boop.github.io/matte-studio/assets/apple-touch-icon.png", "email": "mattestudiosrl@gmail.com"}, {"@type": "Article", "@id": "https://doriannicolaepopescu-boop.github.io/matte-studio/google-sheets-bookkeeping-small-business/#article", "headline": "How to Do Bookkeeping in Google Sheets: A Simple Example for Small Businesses", "description": "Learn how to do bookkeeping in Google Sheets: log income and expenses, total each month and see your profit, with a worked example for a small business.", "image": ["https://doriannicolaepopescu-boop.github.io/matte-studio/assets/bookkeeping-guide-share.jpg"], "datePublished": "2026-12-26", "dateModified": "2026-12-26", "inLanguage": "en", "author": {"@id": "https://doriannicolaepopescu-boop.github.io/matte-studio/#org"}, "publisher": {"@id": "https://doriannicolaepopescu-boop.github.io/matte-studio/#org"}, "mainEntityOfPage": "https://doriannicolaepopescu-boop.github.io/matte-studio/google-sheets-bookkeeping-small-business/", "citation": ["https://www.irs.gov/publications/p583", "https://www.irs.gov/businesses/small-businesses-self-employed/what-kind-of-records-should-i-keep", "https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records", "https://www.sba.gov/business-guide/launch-your-business/open-business-bank-account", "https://www.gov.uk/self-employed-records/what-records-to-keep", "https://www.gov.uk/self-employed-records/how-long-to-keep-your-records", "https://support.google.com/docs/answer/3238496?hl=en"]}, {"@type": "FAQPage", "@id": "https://doriannicolaepopescu-boop.github.io/matte-studio/google-sheets-bookkeeping-small-business/#faq", "mainEntity": [{"@type": "Question", "name": "Is single-entry bookkeeping enough for a small business?", "acceptedAnswer": {"@type": "Answer", "text": "It is the simplest kind to keep: one row for each payment. The IRS notes that it may not suit everyone, and that double-entry has built-in checks. If you carry stock, loans or staff, ask an accountant which one you need."}}, {"@type": "Question", "name": "What if my shop takes its fee before paying me?", "acceptedAnswer": {"@type": "Answer", "text": "Write two rows with the same date: the full sale as money in, and the fee as money out. Together they match the payout on your bank statement, and you can see what selling there costs you."}}, {"@type": "Question", "name": "What if I paid with my own card?", "acceptedAnswer": {"@type": "Answer", "text": "Pay yourself back from the business account and log that payment as the cost, with the shop’s receipt. The row then matches your bank statement and the cost is counted once."}}, {"@type": "Question", "name": "How long should I keep receipts?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on where you live and on the record. The IRS lists several periods. GOV.UK tells self-employed people to keep records for at least 5 years after the 31 January submission deadline of the tax year."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Matte Studio", "item": "https://doriannicolaepopescu-boop.github.io/matte-studio/"}, {"@type": "ListItem", "position": 2, "name": "Bookkeeping in Google Sheets", "item": "https://doriannicolaepopescu-boop.github.io/matte-studio/google-sheets-bookkeeping-small-business/"}]}]}</script>
+<style>
+@font-face{font-family:Cormorant;src:url(../assets/CormorantGaramond-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(../assets/Inter-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(../assets/Inter-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--paper:#FCFAF6;--sand:#EFE5D7;--ink:#2F2621;--soft:#66574D;--clay:#8E4D37;--line:#DDD0BF;--green:#1C4331;--leaf:#3F7358;--gold:#F4C454}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 Inter,system-ui,sans-serif}
+h1,h2,.big{font-family:Cormorant,Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance}
+h2{font-size:2.125rem}
+h3{font-size:1.125rem;font-weight:500;line-height:1.4;text-wrap:balance}
+p,li{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.25em;text-decoration-color:var(--clay)}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:72rem;margin:auto;padding-inline:1.25rem}
+.tiles{display:block;width:100%;height:2rem}
+.home{display:flex;align-items:center;min-height:3.5rem}
+.home a{display:inline-flex;align-items:center;gap:.4em;min-height:2.75rem;font:600 1.5rem/1 Cormorant,Georgia,serif;text-decoration:none}
+.home img{height:1em;width:auto}
+.hero{background:var(--green);color:#FBF7EC;overflow:hidden}
+.hero .wrap{padding-block:2.5rem 0}
+h1{font-size:min(12.4vw,3.75rem);line-height:.98;letter-spacing:-.01em}
+.lead{margin-top:1.1rem;font-size:1.125rem;max-width:32rem}
+.cta{display:inline-block;background:var(--gold);color:#241C08;font-weight:500;font-size:1.0625rem;line-height:1.3;text-decoration:none;padding:1rem 1.5rem;border-radius:2px}
+.cta:hover{background:#FFD777}
+.hero .cta{margin-top:1.75rem}
+.hero :focus-visible,.box :focus-visible{outline-color:#fff}
+.hero .wrap{padding-block:2.5rem 0}
+h1{font-size:min(8.9vw,3.25rem);line-height:1}
+h2{font-size:min(8.2vw,2.125rem)}
+.nb{white-space:nowrap}
+h1 span{display:block;margin-top:.5rem;font-size:.6em;line-height:1.1;color:#DDE6DC}
+.also{margin-top:.6rem}
+.also a{display:inline-block;padding-block:.6rem;text-decoration-color:var(--gold)}
+section{padding-block:3.25rem}
+.intro{margin-top:.9rem;max-width:38rem}
+.src{margin-top:.5rem;font-size:.875rem;color:var(--soft);text-wrap:balance}
+.src span{display:inline-block;white-space:nowrap}
+.src a{display:inline-block;padding-block:.2rem}
+.sand{background:var(--sand)}
+.sand .src,.sand .cap{color:#5E5046}
+.cap{margin-top:.75rem;font-size:.875rem;color:var(--soft);text-wrap:balance}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.peek{margin:2.25rem -1.25rem 0 0;background:#fff;color:var(--ink);border-radius:6px 0 0 0;overflow:hidden;box-shadow:0 1.5rem 3rem #0a1f1566}
+.peek table{font-size:min(3.6vw,.875rem);line-height:1.35}
+.peek th,.peek td{padding:.7rem min(2.1vw,.75rem);border-right:1px solid #E6E1D8;border-bottom:1px solid #E6E1D8;font-weight:400;text-align:left;white-space:nowrap}
+.peek :is(th,td):last-child{border-right:0}
+.peek .n{text-align:right}
+.peek .l th{background:#F1EDE4;color:var(--soft);text-align:center;padding-block:.3rem;font-size:.75rem}
+.peek .h th{background:var(--leaf);color:#fff;font-weight:500}
+.peek .t td{background:#FFF3D3;font-weight:500;border-bottom:0}
+.peek .p td{background:var(--gold);font-weight:500;border-bottom:0;font-size:1rem}
+.columns{margin-top:1.75rem;display:grid}
+.columns div{border-top:1px solid var(--line);padding-block:.8rem;display:grid;grid-template-columns:2.75rem 1fr}
+.columns dt{display:contents;font-weight:500}
+.columns dt b{grid-row:span 2;font-size:2rem;color:var(--leaf);line-height:1}
+.columns dd{margin:0;grid-column:2;color:var(--soft);text-wrap:pretty}
+.pair{display:grid;gap:2rem;margin-top:2.5rem}
+.pair p{margin-top:.4rem;max-width:34rem}
+.pair .src{margin-top:.6rem}
+h3.big{font-size:1.75rem;line-height:1.1}
+.month{display:grid;gap:2rem;margin-top:3rem}
+.month ol{padding-left:1.4em;margin-top:.9rem;max-width:36rem}
+.month li+li{margin-top:.6rem}
+.month li::marker{color:var(--leaf);font-weight:500}
+.calc{margin-top:3rem}
+.calc .intro{max-width:44rem}
+.box{background:var(--green);color:#FBF7EC;padding:1.75rem 1.5rem;align-self:start}
+.box p{margin-top:.75rem}
+.sum{list-style:none;padding:0;margin-top:1rem;font-variant-numeric:tabular-nums}
+.sum li{display:flex;justify-content:space-between;gap:1rem;padding-block:.55rem;border-top:1px solid #ffffff2e}
+.sum li:last-child{border-top:2px solid var(--gold);font-weight:500}
+.log{margin-top:1.75rem;background:#fff;border:1px solid #D8C9B3}
+.log table{font-size:.875rem;line-height:1.35}
+.log th,.log td{text-align:right;padding:.65rem .75rem .65rem 0;border-bottom:1px solid #EAE1D4;font-weight:400;vertical-align:top;white-space:nowrap}
+.log td:first-child{padding-left:.75rem;text-align:left;color:var(--soft)}
+.log tbody th{text-align:left;white-space:normal;text-wrap:balance}
+.log small{display:block;font-size:.8125rem;color:var(--soft)}
+.log thead th{background:var(--leaf);color:#fff;font-weight:500;border:0;vertical-align:bottom}
+.log thead th:nth-child(-n+2){text-align:left}.log thead th:first-child{padding-left:.75rem}
+.log thead i{display:none}
+.log tfoot :is(th,td){background:#FFF3D3;font-weight:500;border:0}
+.log tfoot th{text-align:left;padding-left:.75rem}
+.w{display:none}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 2rem;margin-top:.75rem}
+.row .cap{margin:0}
+button{font:500 .9375rem Inter,system-ui,sans-serif;color:var(--ink);background:none;border:0;padding:0;min-width:2.75rem;min-height:2.75rem;text-decoration:underline;text-decoration-color:var(--clay);text-underline-offset:.3em;cursor:pointer;white-space:nowrap}
+[hidden]{display:none!important}
+.result{display:grid;gap:2.5rem;margin-top:2.5rem}
+.result .sum li{border-color:#D3C2AA}
+.result .sum li:last-child{border-color:var(--leaf);font-size:1.25rem}
+.result p{margin-top:.6rem;color:#5E5046}
+.bars{list-style:none;padding:0;margin-top:1rem;font-variant-numeric:tabular-nums}
+.bars li{display:grid;grid-template-columns:6.6rem 1fr 4rem;gap:.6rem;align-items:center;min-height:2.6rem;border-top:1px solid #D3C2AA}
+.bars i{height:.8rem;width:calc(var(--v)*100%);background:var(--leaf)}
+.bars b{font-weight:500;text-align:right}
+.formulas{list-style:none;padding:0;margin-top:1.25rem;display:grid}
+.formulas li{border-top:1px solid #D3C2AA;padding-block:.9rem .4rem}
+.formulas p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1rem}
+.formulas strong{font-weight:500}
+.formulas span{color:#5E5046;font-variant-numeric:tabular-nums}
+code{font:400 .875rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.formulas code{display:block;margin-top:.5rem;background:#fff;border:1px solid #D8C9B3;padding:.7rem .85rem;overflow-wrap:anywhere}
+.tool{display:grid;gap:1.5rem;align-items:center;background:var(--sand);padding:1.25rem;margin-top:2.75rem}
+.sell{padding-bottom:0}.sell .tool{margin-top:0}
+.tool img{display:block;width:100%;height:auto}
+.tool .big{font-size:1.875rem}
+.tool p{margin-top:.6rem}
+.tool .price{font-size:1.375rem;font-weight:500}
+.tool .cta{background:var(--clay);color:#fff;margin-top:1.1rem;white-space:nowrap}
+@media(max-width:59.99rem){.tool .cta{padding-inline:1rem}}
+.tool .cta:hover{background:#753D2A}
+.unpaid{margin-top:1.75rem;font-size:.9375rem;line-height:1.4}
+.unpaid th,.unpaid td{text-align:right;padding:.7rem 0 .7rem .5rem;border-bottom:1px solid var(--line);font-weight:400;vertical-align:top}
+.unpaid th:first-child{text-align:left;padding-left:0;font-weight:500}
+.unpaid small{display:block;font-size:.875rem;color:var(--soft);font-weight:400}
+.unpaid thead th{font-size:.8125rem;color:var(--soft);font-weight:500;vertical-align:bottom}
+.unpaid .late{color:#9A3412;font-weight:500}
+.unpaid tfoot :is(th,td){font-weight:500;border:0;border-top:2px solid var(--leaf)}
+.owe{display:grid;gap:2rem;margin-top:1.25rem}
+.owe ul{padding-left:1.2em;margin-top:.9rem}.owe li+li{margin-top:.6rem}.owe li::marker{color:var(--leaf)}
+.faq{margin-top:1.5rem;display:grid}
+.faq div{border-top:1px solid #D3C2AA;padding-block:1.1rem}
+.faq p{margin-top:.3rem;color:#5E5046}
+.faq .src{margin-top:.4rem}
+.list{list-style:none;padding:0;margin-top:1.5rem;column-gap:3rem;font-size:.9375rem}
+.list li{break-inside:avoid;padding-bottom:1rem}
+.list a{display:inline-block;font-weight:500;padding-block:.2rem}
+.list span{display:block;color:#5E5046;text-wrap:balance}
+footer{padding-block:2rem 2.5rem;font-size:.9375rem;color:#5E5046;border-top:1px solid #D3C2AA}
+footer p+p{margin-top:.5rem}
+footer p{text-wrap:balance}
+footer a{display:inline-block;padding-block:.5rem}
+@media(max-width:23.5rem){.log table{font-size:.8125rem}.log small{font-size:.75rem}.log th,.log td{padding-right:.5rem}.unpaid{font-size:.8125rem}.unpaid small{font-size:.8125rem}.unpaid thead th{font-size:.75rem}.unpaid th,.unpaid td{padding-left:.3rem;white-space:nowrap}}
+@media(max-width:79.99rem){.peek .c{display:none}}
+@media(min-width:40rem){
+  .columns{grid-template-columns:1fr 1fr;column-gap:3rem}
+  .pair,.result{grid-template-columns:1fr 1fr;gap:3rem}
+  .list{columns:2}
+  .tool{grid-template-columns:1fr 1fr;gap:2rem;padding:2rem}
+  .w{display:table-cell}.log small{display:none}
+  .log th,.log td{padding-right:1rem}
+  .log :is(td.w,th.w){text-align:left}
+  .log table{font-size:.9375rem}
+  .log td:first-child,.log th:first-child{padding-left:1rem!important}
+  .log thead i{display:block;font-style:normal;font-weight:400;font-size:.8125rem;color:#D5E4DA}
+}
+@media(min-width:60rem){
+  .tiles{height:3rem}
+  body{font-size:1.125rem}
+  h2{font-size:3rem}
+  h3.big{font-size:2.125rem}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:3.5rem;align-items:center;padding-block:4rem}
+  h1{font-size:min(4.5vw,3.3rem)}
+  h1 span{margin-top:.9rem;font-size:.55em}
+  .lead{font-size:1.1875rem;margin-top:1.5rem}
+  .cta{font-size:1.1875rem;padding:1.1rem 1.9rem}
+  .hero .cta{margin-top:2rem}
+  .peek{margin:0;border-radius:6px}
+  .peek table{font-size:1rem}
+  .peek th,.peek td{padding:.85rem .9rem}
+  .peek .p td{font-size:1.125rem}
+  section{padding-block:5.5rem}
+  .intro{font-size:1.1875rem}
+  .columns{grid-template-columns:repeat(3,1fr);margin-top:2.5rem;column-gap:3rem}
+  .columns div{padding-block:1.1rem;grid-template-columns:3.25rem 1fr}
+  .columns dt b{font-size:2.5rem}
+  .pair{gap:4rem;margin-top:3.5rem}
+  .month{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:4rem;margin-top:4.5rem}
+  .box{padding:2.5rem}
+  .log{margin-top:2.5rem}.log table{font-size:1.0625rem}
+  .log th,.log td{padding-block:.75rem;padding-right:1.5rem}
+  .log td:first-child,.log th:first-child{padding-left:1.5rem!important}
+  .result{gap:4rem;margin-top:3.5rem}
+  .bars li{grid-template-columns:8rem 1fr 5rem}
+  .formulas{grid-template-columns:1fr 1fr;column-gap:4rem;margin-top:1.75rem}
+  .tool{padding:2.5rem;gap:3.5rem;margin-top:4rem}
+  .tool .big{font-size:2.5rem}
+  .owe{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4rem;align-items:start}
+  .unpaid{margin-top:0;font-size:1.0625rem}.unpaid thead th{font-size:.9375rem}
+  .faq{grid-template-columns:1fr 1fr;column-gap:4rem}
+  .faq div{padding-block:1.5rem}
+  .list{columns:3}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.tiles,.tool,button{display:none!important}.hero{background:none;color:inherit}}
+</style>
+</head>
+<body>
+<header>
+  <svg class="tiles" aria-hidden="true"><defs><pattern id="t" width="288" height="48" patternUnits="userSpaceOnUse"><path fill="#EADFCF" d="M0 0h288v48H0z"/><path fill="#B4623F" d="M0 0h48A48 48 0 0 1 0 48z"/><path fill="#DCC3A0" d="M96 0v48H48A48 48 0 0 1 96 0z"/><path fill="#C79356" d="M96 0h48v48A48 48 0 0 1 96 0z"/><path fill="#8E4D37" d="M144 48V0a48 48 0 0 1 48 48z"/><path fill="#E2BCA6" d="M240 0v48h-48a48 48 0 0 1 48-48z"/><path fill="#9FA083" d="M240 0h48v48a48 48 0 0 1-48-48z"/></pattern></defs><rect width="100%" height="48" fill="url(#t)"/></svg>
+  <div class="wrap home"><a href="../"><img src="../assets/logo.svg" width="557" height="531" alt="">Matte Studio</a></div>
+</header>
+<main>
+  <div class="hero"><div class="wrap">
+    <div class="copy">
+      <h1>How to Do Bookkeeping in Google&nbsp;Sheets: <span>A Simple Example for Small&nbsp;Businesses</span></h1>
+      <p class="lead">Use one row for every payment that comes in or goes out, with its date, category and amount. At the end of the month, add up both sides: income minus costs is your&nbsp;profit.</p>
+      <a class="cta" href="#example">See the worked example</a>
+      <p class="also"><a href="https://www.etsy.com/listing/4646758289?utm_source=seo-page&amp;utm_medium=link&amp;utm_campaign=contabilitate-simpla">Or get our ready-made sheet on Etsy</a></p>
+    </div>
+    <div class="peek" role="img" aria-label="A bookkeeping sheet with columns for date, what, category, money in and money out. January ends with 1,456.80 in, 626.20 in costs and 830.60 profit.">
+      <table aria-hidden="true"><tr class="l"><th>A</th><th>B</th><th class="c">C</th><th>D</th><th>E</th></tr><tr class="h"><th>Date</th><th>What</th><th class="c">Category</th><th class="n">Money in</th><th class="n">Money out</th></tr><tr><td>Jan&nbsp;4</td><td>Online sales</td><td class="c">Online shop</td><td class="n">312.40</td><td class="n"></td></tr><tr><td>Jan&nbsp;5</td><td>Wax</td><td class="c">Materials</td><td class="n"></td><td class="n">186.75</td></tr><tr><td>Jan&nbsp;7</td><td>Website plan</td><td class="c">Software</td><td class="n"></td><td class="n">24.00</td></tr><tr><td>Jan&nbsp;9</td><td>Gift shop</td><td class="c">Wholesale</td><td class="n">420.00</td><td class="n"></td></tr><tr><td>Jan&nbsp;12</td><td>Postage</td><td class="c">Postage</td><td class="n"></td><td class="n">58.30</td></tr><tr><td>…</td><td></td><td class="c"></td><td></td><td></td></tr><tr class="t"><td>January</td><td>Totals</td><td class="c"></td><td class="n">1,456.80</td><td class="n">626.20</td></tr><tr class="p"><td colspan="2">Profit</td><td class="c"></td><td class="n" colspan="2">830.60</td></tr></table>
+    </div>
+  </div></div>
+
+  <section><div class="wrap">
+    <h2>How to track income and expenses for a small business</h2>
+    <p class="intro">Open a blank Google Sheet and type these six headings in row&nbsp;1. Keep the whole year on one tab, oldest payment&nbsp;first.</p>
+    <dl class="columns"><div><dt><b class="big" aria-hidden="true">A</b>Date</dt><dd>The day the money moved, not the day of the order.</dd></div><div><dt><b class="big" aria-hidden="true">B</b>What</dt><dd>A few words you will still understand in a&nbsp;year.</dd></div><div><dt><b class="big" aria-hidden="true">C</b>Category</dt><dd>One word from a short, fixed list. Eight to twelve is&nbsp;plenty.</dd></div><div><dt><b class="big" aria-hidden="true">D</b>Money in</dt><dd>The amount you received. Leave it empty for a&nbsp;cost.</dd></div><div><dt><b class="big" aria-hidden="true">E</b>Money out</dt><dd>The amount you paid. Type it without a minus&nbsp;sign.</dd></div><div><dt><b class="big" aria-hidden="true">F</b>Receipt</dt><dd>A number that matches the file or paper behind the&nbsp;row.</dd></div></dl>
+    <div class="pair">
+      <div><h3 class="big">Keep business and personal money apart</h3>
+        <p>Run every sale and every cost through one account used only for the business. Your bank statement and your sheet should then show the same&nbsp;payments.</p>
+        <p>When you put your own money in or take some out, use the category “Owner”. It changes the balance, but it is not income or a&nbsp;cost.</p><p class="src">Sources: <span><a href="https://www.irs.gov/publications/p583">IRS Publication 583</a>,</span> <span><a href="https://www.sba.gov/business-guide/launch-your-business/open-business-bank-account">US Small Business Administration</a></span></p></div>
+      <div><h3 class="big">Keep the receipt behind every row</h3>
+        <p>Give each receipt or invoice a number, write it in column&nbsp;F and use it as the file name: “R-04 Studio rent”. One folder per month is&nbsp;enough.</p>
+        <p>A useful receipt shows who was paid, how much, when and for what. Photograph paper ones the same day, because till ink&nbsp;fades.</p><p class="src">Sources: <span><a href="https://www.irs.gov/businesses/small-businesses-self-employed/what-kind-of-records-should-i-keep">IRS, what to keep</a>,</span> <span><a href="https://www.gov.uk/self-employed-records/what-records-to-keep">GOV.UK, what to keep</a></span></p></div>
+    </div>
+    <div class="month">
+      <div><h3 class="big">A monthly routine</h3>
+        <ol>
+          <li>Open last month’s bank statement next to the sheet.</li>
+          <li>Go down the statement and add any payment that is missing.</li>
+          <li>Give every row a category and a receipt number.</li>
+          <li>Add up income and costs, then write down the profit.</li>
+          <li>Compare the balance in the sheet with the one at the bank.</li>
+          <li>Check which invoices are still unpaid and send reminders.</li>
+        </ol>
+        <p class="intro">January is an easy month to start: the year is empty, and one opening balance is all you&nbsp;need.</p></div>
+      <div class="box"><h3 class="big">Does it match the bank?</h3>
+        <ul class="sum"><li>Balance on day one</li><li>+ all money in</li><li>− all money out</li><li>= the balance your bank should&nbsp;show</li></ul>
+        <p>If the bank shows another number, a row is missing, typed twice or in the wrong column. Look for the exact&nbsp;difference&nbsp;first.</p></div>
+    </div>
+  </div></section>
+
+  <section class="sand" id="example"><div class="wrap">
+    <h2><span class="nb">Single-entry bookkeeping</span> <span class="nb">example: one month</span> in&nbsp;numbers</h2>
+    <p class="intro">This candle studio is invented, and so are its numbers. It starts January 2027 with $1,200.00 in the bank, and every payment goes through that one&nbsp;account.</p>
+    <div class="log"><table>
+      <caption class="vh">Invented example: twelve payments in January 2027, in US dollars</caption>
+      <thead><tr><th scope="col"><i>A</i>Date</th><th scope="col"><i>B</i>What</th><th scope="col" class="w"><i>C</i>Category</th><th scope="col"><i>D</i>Money in</th><th scope="col"><i>E</i>Money out</th><th scope="col" class="w"><i>F</i>Receipt</th></tr></thead>
+      <tbody>
+<tr><td>Jan&nbsp;4</td><th scope="row">Online sales<small>Online shop</small></th><td class="w">Online shop</td><td>312.40</td><td></td><td class="w">S-01</td></tr>
+<tr><td>Jan&nbsp;5</td><th scope="row">Wax, wicks and jars<small>Materials</small></th><td class="w">Materials</td><td></td><td>186.75</td><td class="w">R-01</td></tr>
+<tr><td>Jan&nbsp;7</td><th scope="row">Website plan<small>Software</small></th><td class="w">Software</td><td></td><td>24.00</td><td class="w">R-02</td></tr>
+<tr><td>Jan&nbsp;9</td><th scope="row">Gift shop, invoice INV-14<small>Wholesale</small></th><td class="w">Wholesale</td><td>420.00</td><td></td><td class="w">INV-14</td></tr>
+<tr><td>Jan&nbsp;12</td><th scope="row">Postage<small>Postage</small></th><td class="w">Postage</td><td></td><td>58.30</td><td class="w">R-03</td></tr>
+<tr><td>Jan&nbsp;14</td><th scope="row">Studio rent<small>Rent</small></th><td class="w">Rent</td><td></td><td>250.00</td><td class="w">R-04</td></tr>
+<tr><td>Jan&nbsp;16</td><th scope="row">Saturday market sales<small>Markets</small></th><td class="w">Markets</td><td>275.50</td><td></td><td class="w">S-02</td></tr>
+<tr><td>Jan&nbsp;16</td><th scope="row">Market stall fee<small>Market fees</small></th><td class="w">Market fees</td><td></td><td>45.00</td><td class="w">R-05</td></tr>
+<tr><td>Jan&nbsp;20</td><th scope="row">Online sales<small>Online shop</small></th><td class="w">Online shop</td><td>268.90</td><td></td><td class="w">S-03</td></tr>
+<tr><td>Jan&nbsp;23</td><th scope="row">Boxes and tissue<small>Packaging</small></th><td class="w">Packaging</td><td></td><td>62.15</td><td class="w">R-06</td></tr>
+<tr><td>Jan&nbsp;27</td><th scope="row">Candle workshop<small>Workshops</small></th><td class="w">Workshops</td><td>180.00</td><td></td><td class="w">S-04</td></tr>
+<tr><td>Jan&nbsp;30</td><th scope="row">Paid to the owner<small>Owner</small></th><td class="w">Owner</td><td></td><td>400.00</td><td class="w"></td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row" colspan="2">All 12 rows</th><td class="w"></td><td>1,456.80</td><td>1,026.20</td><td class="w"></td></tr></tfoot>
+    </table></div>
+    <div class="row"><p class="cap">Invented example, in US&nbsp;dollars.</p><button type="button" id="copy" hidden>Copy the example for Google&nbsp;Sheets</button></div>
+    <div class="result">
+      <div><h3 class="big">Profit for January</h3>
+        <ul class="sum"><li><span>Income</span><span>1,456.80</span></li><li><span>Costs</span><span>−626.20</span></li><li><span>Profit</span><span>$830.60</span></li></ul>
+        <p>The $400.00 paid to the owner is left out. It is profit being taken home, not a cost of making&nbsp;candles.</p></div>
+      <div><h3 class="big">Bank balance on January&nbsp;31</h3>
+        <ul class="sum"><li><span>Opening balance</span><span>1,200.00</span></li><li><span>Profit</span><span>+830.60</span></li><li><span>Paid to the owner</span><span>−400.00</span></li><li><span>Balance</span><span>$1,630.60</span></li></ul>
+        <p>This is the number to compare with the bank statement.</p></div>
+      <div><h3 class="big">Where the costs went</h3>
+        <ul class="bars"><li><span>Rent</span><i style="--v:1.0000"></i><b>250.00</b></li><li><span>Materials</span><i style="--v:0.7470"></i><b>186.75</b></li><li><span>Packaging</span><i style="--v:0.2486"></i><b>62.15</b></li><li><span>Postage</span><i style="--v:0.2332"></i><b>58.30</b></li><li><span>Market fees</span><i style="--v:0.1800"></i><b>45.00</b></li><li><span>Software</span><i style="--v:0.0960"></i><b>24.00</b></li></ul></div>
+      <div><h3 class="big">What the month tells you</h3>
+        <p>Rent and materials make up 436.75 of the 626.20 in costs, so those are the two prices worth checking&nbsp;first.</p>
+        <p>The market brought in 275.50 and the stall cost 45.00. That leaves 230.50 before the candles themselves are paid&nbsp;for.</p>
+        <p>One month is a short story. The same table for three or four months shows what is normal for&nbsp;you.</p></div>
+    </div>
+    <div class="calc"><div>
+      <h3 class="big">The formulas</h3>
+      <p class="intro">Paste the example into cell A1 of an empty sheet, then put these anywhere to the right of it, for example in column&nbsp;H.</p>
+      <ul class="formulas"><li><p><strong>Money in, January</strong><span>gives 1,456.80</span></p><code>=SUMIFS(D2:D, C2:C, &quot;&lt;&gt;Owner&quot;, A2:A, &quot;&gt;=&quot;&amp;DATE(2027,1,1), A2:A, &quot;&lt;&quot;&amp;DATE(2027,2,1))</code><button type="button" data-copy="=SUMIFS(D2:D, C2:C, &quot;&lt;&gt;Owner&quot;, A2:A, &quot;&gt;=&quot;&amp;DATE(2027,1,1), A2:A, &quot;&lt;&quot;&amp;DATE(2027,2,1))" aria-label="Copy formula: Money in, January" hidden>Copy</button></li><li><p><strong>Costs, January</strong><span>gives 626.20</span></p><code>=SUMIFS(E2:E, C2:C, &quot;&lt;&gt;Owner&quot;, A2:A, &quot;&gt;=&quot;&amp;DATE(2027,1,1), A2:A, &quot;&lt;&quot;&amp;DATE(2027,2,1))</code><button type="button" data-copy="=SUMIFS(E2:E, C2:C, &quot;&lt;&gt;Owner&quot;, A2:A, &quot;&gt;=&quot;&amp;DATE(2027,1,1), A2:A, &quot;&lt;&quot;&amp;DATE(2027,2,1))" aria-label="Copy formula: Costs, January" hidden>Copy</button></li><li><p><strong>One category, January</strong><span>gives 186.75</span></p><code>=SUMIFS(E2:E, C2:C, &quot;Materials&quot;, A2:A, &quot;&gt;=&quot;&amp;DATE(2027,1,1), A2:A, &quot;&lt;&quot;&amp;DATE(2027,2,1))</code><button type="button" data-copy="=SUMIFS(E2:E, C2:C, &quot;Materials&quot;, A2:A, &quot;&gt;=&quot;&amp;DATE(2027,1,1), A2:A, &quot;&lt;&quot;&amp;DATE(2027,2,1))" aria-label="Copy formula: One category, January" hidden>Copy</button></li><li><p><strong>Balance, all rows</strong><span>gives 1,630.60</span></p><code>=1200 + SUM(D2:D) - SUM(E2:E)</code><button type="button" data-copy="=1200 + SUM(D2:D) - SUM(E2:E)" aria-label="Copy formula: Balance, all rows" hidden>Copy</button></li></ul>
+      <p class="cap">For February, change the dates to DATE(2027,2,1) and DATE(2027,3,1). If your sheet writes decimals with a comma, set the locale to United States in File&nbsp;&gt;&nbsp;Settings before you paste.</p><p class="src">Source: <span><a href="https://support.google.com/docs/answer/3238496?hl=en">Google Docs Editors Help</a></span></p>
+    </div></div>
+  </div></section>
+
+  <section class="sell"><div class="wrap">
+    <div class="tool">
+      <a href="https://www.etsy.com/listing/4646758289?utm_source=seo-page&amp;utm_medium=link&amp;utm_campaign=contabilitate-simpla" tabindex="-1" aria-hidden="true"><img src="../assets/bookkeeping-sheets.webp" width="1200" height="900" loading="lazy" alt=""></a>
+      <div><h3 class="big">Rather not build it?</h3>
+        <p>Our Small Business Bookkeeping Spreadsheet has separate tabs for income and expenses, and adds up profit by category and month for the whole&nbsp;year.</p>
+        <p>You get .xlsx files, tested in Google Sheets. It is a digital download, so nothing is&nbsp;shipped.</p>
+        <p class="price">€9.90</p>
+        <a class="cta" href="https://www.etsy.com/listing/4646758289?utm_source=seo-page&amp;utm_medium=link&amp;utm_campaign=contabilitate-simpla">See the bookkeeping sheet</a>
+        <p class="cap">On Etsy. The business in the picture is&nbsp;fictional.</p></div>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2>How to track unpaid invoices</h2>
+    <div class="owe">
+      <div><p>The log above only shows money that has moved. An invoice you have sent but not been paid for needs its own&nbsp;tab.</p>
+        <ul><li>Add a row on the day you send the invoice.</li><li>When the money arrives, mark it paid and add the payment to your&nbsp;log.</li><li>Once a week, look for due dates that have&nbsp;passed.</li></ul>
+        <p class="cap">Some businesses have to count income when they invoice, not when they are paid. Check which rule applies to&nbsp;you.</p></div>
+      <div><table class="unpaid"><caption class="vh">Invented example: three invoices on January 31, 2027, in US dollars</caption>
+        <thead><tr><th scope="col">Invoice</th><th scope="col">Due</th><th scope="col">Amount</th><th scope="col">Still owed</th><th scope="col">On Jan&nbsp;31</th></tr></thead>
+        <tbody><tr><th scope="row">INV-14<small>Gift shop</small></th><td>Jan&nbsp;19</td><td>420.00</td><td>0.00</td><td class="">Paid</td></tr><tr><th scope="row">INV-15<small>Café</small></th><td>Jan&nbsp;26</td><td>240.00</td><td>240.00</td><td class="late">5 days late</td></tr><tr><th scope="row">INV-16<small>Hotel</small></th><td>Feb&nbsp;8</td><td>360.00</td><td>360.00</td><td class="">Not due</td></tr></tbody>
+        <tfoot><tr><th scope="row" colspan="3">Owed to the studio</th><td>600.00</td><td></td></tr></tfoot></table>
+        <p class="cap">The same invented studio. The first invoice is the $420.00 payment from January&nbsp;9.</p></div>
+    </div>
+    <div class="tool">
+      <a href="https://www.etsy.com/listing/4646749634?utm_source=seo-page&amp;utm_medium=link&amp;utm_campaign=contabilitate-simpla" tabindex="-1" aria-hidden="true"><img src="../assets/invoices-sheets.webp" width="1200" height="900" loading="lazy" alt=""></a>
+      <div><h3 class="big">For more than a few invoices</h3>
+        <p>Our Invoice Tracker Spreadsheet marks each invoice as open, part paid, overdue or paid, lists the late ones by days overdue and has a printable invoice&nbsp;page.</p>
+        <p>You get .xlsx files, tested in Google Sheets. It is a digital download, so nothing is shipped. It does not send invoices or take&nbsp;payments.</p>
+        <p class="price">€8.90</p>
+        <a class="cta" href="https://www.etsy.com/listing/4646749634?utm_source=seo-page&amp;utm_medium=link&amp;utm_campaign=contabilitate-simpla">See the invoice tracker</a>
+        <p class="cap">On Etsy. The business in the picture is&nbsp;fictional.</p></div>
+    </div>
+  </div></section>
+
+  <section class="sand"><div class="wrap">
+    <h2>Common questions</h2>
+    <div class="faq"><div><h3>Is single-entry bookkeeping enough for a small business?</h3><p>It is the simplest kind to keep: one row for each payment. The IRS notes that it may not suit everyone, and that double-entry has built-in checks. If you carry stock, loans or staff, ask an accountant which one you need.</p><p class="src">Source: <span><a href="https://www.irs.gov/publications/p583">IRS Publication 583</a></span></p></div><div><h3>What if my shop takes its fee before paying me?</h3><p>Write two rows with the same date: the full sale as money in, and the fee as money out. Together they match the payout on your bank statement, and you can see what selling there costs you.</p></div><div><h3>What if I paid with my own card?</h3><p>Pay yourself back from the business account and log that payment as the cost, with the shop’s receipt. The row then matches your bank statement and the cost is counted once.</p></div><div><h3>How long should I keep receipts?</h3><p>It depends on where you live and on the record. The IRS lists several periods. GOV.UK tells self-employed people to keep records for at least 5 years after the 31 January submission deadline of the tax year.</p><p class="src">Sources: <span><a href="https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records">IRS, how long to keep it</a>,</span> <span><a href="https://www.gov.uk/self-employed-records/how-long-to-keep-your-records">GOV.UK, how long to keep it</a></span></p></div></div>
+  </div></section>
+
+  <section id="sources"><div class="wrap">
+    <h2>Sources</h2>
+    <p class="intro">This page is not tax or legal advice. Check your local rules or ask an accountant. We read these pages on December&nbsp;26,&nbsp;2026.</p>
+    <ul class="list"><li><a href="https://www.irs.gov/publications/p583">IRS Publication 583</a><span>Starting a Business and Keeping Records. Used for single-entry bookkeeping and separate accounts.</span></li><li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/what-kind-of-records-should-i-keep">IRS, what to keep</a><span>What kind of records should I keep. Used for receipts and electronic copies.</span></li><li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records">IRS, how long to keep it</a><span>How long should I keep records? Used for keeping times in the US.</span></li><li><a href="https://www.sba.gov/business-guide/launch-your-business/open-business-bank-account">US Small Business Administration</a><span>Open a business bank account. Used for separate accounts.</span></li><li><a href="https://www.gov.uk/self-employed-records/what-records-to-keep">GOV.UK, what to keep</a><span>Business records if you’re self-employed. Used for proof of income and costs.</span></li><li><a href="https://www.gov.uk/self-employed-records/how-long-to-keep-your-records">GOV.UK, how long to keep it</a><span>Business records if you’re self-employed. Used for keeping times in the UK.</span></li><li><a href="https://support.google.com/docs/answer/3238496?hl=en">Google Docs Editors Help</a><span>SUMIFS function. Used for the formulas.</span></li></ul>
+  </div></section>
+</main>
+<footer class="sand"><div class="wrap">
+  <p>Designed and written by Matte Studio with the help of AI&nbsp;tools.</p>
+  <p><a href="../#etsy">More sheets for small businesses on our main&nbsp;page</a></p>
+  <p>Questions? <a href="mailto:mattestudiosrl@gmail.com">mattestudiosrl@gmail.com</a></p>
+</div></footer>
+<script>
+const EXAMPLE="Date\tWhat\tCategory\tMoney in\tMoney out\tReceipt\n2027-01-04\tOnline sales\tOnline shop\t312.40\t\tS-01\n2027-01-05\tWax, wicks and jars\tMaterials\t\t186.75\tR-01\n2027-01-07\tWebsite plan\tSoftware\t\t24.00\tR-02\n2027-01-09\tGift shop, invoice INV-14\tWholesale\t420.00\t\tINV-14\n2027-01-12\tPostage\tPostage\t\t58.30\tR-03\n2027-01-14\tStudio rent\tRent\t\t250.00\tR-04\n2027-01-16\tSaturday market sales\tMarkets\t275.50\t\tS-02\n2027-01-16\tMarket stall fee\tMarket fees\t\t45.00\tR-05\n2027-01-20\tOnline sales\tOnline shop\t268.90\t\tS-03\n2027-01-23\tBoxes and tissue\tPackaging\t\t62.15\tR-06\n2027-01-27\tCandle workshop\tWorkshops\t180.00\t\tS-04\n2027-01-30\tPaid to the owner\tOwner\t\t400.00\t";
+if(navigator.clipboard)document.querySelectorAll("#copy,[data-copy]").forEach(b=>{
+  const label=b.innerHTML;let t;b.hidden=false;
+  b.onclick=()=>navigator.clipboard.writeText(b.dataset.copy||EXAMPLE).then(()=>"Copied",()=>"Copying was blocked").then(m=>{b.textContent=m;clearTimeout(t);t=setTimeout(()=>b.innerHTML=label,2000)});
+});
+</script>
+</body>
+</html>

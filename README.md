@@ -58,13 +58,21 @@ The 3D product film card under them (`#film-3d`) is written in the HTML, with it
 
 `seed-storage-and-spacing-guide/index.html` is an English page written for search engines. It covers storing seeds, how long they keep, what to write on a packet, and sowing depth and spacing for 20 vegetables. Links use `utm_source=seo-page` and `utm_campaign=seminte-ghid`. Every number comes from the sources listed at the bottom of the page: a range is the lowest to the highest number among them, and "See what each guide says" shows each one. If you change a number, change it in the chart, the source table and the depth drawing (`--a` and `--b` are cm), and never add one without a source. The packet pictures (`seed-guide-*.webp`) are digital mockups made from our PDF artwork. The questions appear twice, in the text and in the JSON-LD: keep both the same. When you edit the page, update `dateModified`.
 
+## Google Sheets bookkeeping page
+
+`google-sheets-bookkeeping-small-business/index.html` is an English page written for search engines. It shows how to log income and expenses, one invented month for a candle studio, and how to track unpaid invoices. Links use `utm_source=seo-page` and `utm_campaign=contabilitate-simpla`. The numbers depend on each other: if you change one row, recalculate the totals, profit, balance, cost bars, formula results and the preview at the top, and also the text behind the "Copy the example" button. The page is not tax advice, so keep that note and add no tax rule without an official source. The prices of the two sheets are written in the HTML: when they change on Etsy, change them here too. The questions appear twice, in the text and in the JSON-LD: keep both the same. When you edit the page, update `dateModified`.
+
 ## Mărțișoare for companies
 
-`martisoare-firme/index.html` is a separate Romanian page (images in `assets/martisoare/`). It is an interest list only: no orders, no advance payment, no delivery dates. The button opens an email with a consent line; keep that line, and use those addresses only to say that orders are open. The prices are indicative and appear only in the table and the text under it. The JSON-LD has no offer on purpose. `sitemap.xml` lists all four pages.
+`martisoare-firme/index.html` is a separate Romanian page (images in `assets/martisoare/`). It is an interest list only: no orders, no advance payment, no delivery dates. The button opens an email with a consent line; keep that line, and use those addresses only to say that orders are open. The prices are indicative and appear only in the table and the text under it. The JSON-LD has no offer on purpose. `sitemap.xml` lists all five pages.
 
 ## Google Search Console
 
 `googleebc6fc2374705a71.html` proves to Google that we own the site. Keep it, or the property loses its verification.
+
+## IndexNow
+
+The `.txt` file with a long name in this folder is the IndexNow key, which lets us tell Bing about new pages. Keep it where it is.
 
 ## Hosting
 
