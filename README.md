@@ -54,9 +54,13 @@ The 3D product film card under them (`#film-3d`) is written in the HTML, with it
 
 `friday-savings-challenge-2027/index.html` is an English page written for search engines. It explains the challenge, has a tracker with all 53 Fridays (ticks stay in the visitor's browser) and sends people to the free sheet on Gumroad, then to the Reset 2027 bundle. Its links use `utm_source=seo-page`. The dates and amounts match the PDF files; if the sheet changes, change them here too. The questions appear twice, in the text and in the JSON-LD: keep both the same. When you edit the page, update `dateModified`.
 
+## Seed storage and spacing guide page
+
+`seed-storage-and-spacing-guide/index.html` is an English page written for search engines. It covers storing seeds, how long they keep, what to write on a packet, and sowing depth and spacing for 20 vegetables. Links use `utm_source=seo-page` and `utm_campaign=seminte-ghid`. Every number comes from the sources listed at the bottom of the page: a range is the lowest to the highest number among them, and "See what each guide says" shows each one. If you change a number, change it in the chart, the source table and the depth drawing (`--a` and `--b` are cm), and never add one without a source. The packet pictures (`seed-guide-*.webp`) are digital mockups made from our PDF artwork. The questions appear twice, in the text and in the JSON-LD: keep both the same. When you edit the page, update `dateModified`.
+
 ## Mărțișoare for companies
 
-`martisoare-firme/index.html` is a separate Romanian page (images in `assets/martisoare/`). It is an interest list only: no orders, no advance payment, no delivery dates. The button opens an email with a consent line; keep that line, and use those addresses only to say that orders are open. The prices are indicative and appear only in the table and the text under it. The JSON-LD has no offer on purpose. `sitemap.xml` lists all three pages.
+`martisoare-firme/index.html` is a separate Romanian page (images in `assets/martisoare/`). It is an interest list only: no orders, no advance payment, no delivery dates. The button opens an email with a consent line; keep that line, and use those addresses only to say that orders are open. The prices are indicative and appear only in the table and the text under it. The JSON-LD has no offer on purpose. `sitemap.xml` lists all four pages.
 
 ## Google Search Console
 
