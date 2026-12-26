@@ -38,6 +38,8 @@ The page sells digital files only. The three 3D printed items (WiFi sign, door s
 
 The double headphone stand file (`#suport-casti`) is written in the HTML, above the other 3D files, with its own full Etsy link and price (4.90 EUR). Do not say it was printed or tested; keep the lines that say it is a digital file and that the images are renders.
 
+The seed spacing ruler (`#rigla-semanat`, 3.90 EUR) and the PAY / FILE / DONE document holder (`#suport-acte`, 4.90 EUR) follow the same rules, next to the headphone stand. Their covers are AI scenes based on renders of the exact model; keep the line that says so.
+
 The craft fair signs (`#semne-targ`) are a fixed card too, above the other files for makers, with their own full Etsy link and price (6.90 EUR). The cover is a 3D render that shows real pages from the PDF. Keep the lines that say it is a digital file and that the signs are in English.
 
 ## Recent work
