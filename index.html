@@ -174,6 +174,8 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
   .work[data-count="3"]{gap:2rem}
   /* four wall art cards: two rows of two, so none is left alone */
   [data-group=wall-art]:has(.product:nth-child(4):last-child) .product{grid-column:span 3}
+  /* four new 3D files: two rows of two */
+  #new-3d:has(.product:nth-child(4):last-child) .product{grid-column:span 3}
   /* three holiday cards: one row */
   [data-group=holiday]:has(.product:nth-child(3):last-child) .product{grid-column:span 2}
 }
@@ -343,8 +345,20 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
       </div>
       <p class="write guide"><a href="seed-storage-and-spacing-guide/#spacing" data-ro="Cât de adânc și de rar semeni 20 de legume, în engleză">How deep and how far apart to sow 20 vegetables</a></p>
       <h3 class="label" id="etsy-3d" data-ro="Printare 3D">3D printing</h3>
-      <!-- Newest 3D files: three fixed cards, written in the HTML with their full links. The other nine come from PRODUCTS. -->
+      <!-- Newest 3D files: four fixed cards, written in the HTML with their full links. The other nine come from PRODUCTS. -->
       <div class="list" id="new-3d">
+        <article class="product" id="suport-carduri">
+          <img src="assets/card-case-stand.webp" width="1200" height="900" loading="lazy" alt="Render of a black three-tier stand on a wooden table, holding six illustrated cards in clear rigid cases" data-alt-ro="Randare: suport negru cu trei trepte, pe o masă din lemn, cu șase carduri ilustrate în carcase transparente">
+          <div class="body">
+            <h3 data-ro="Suport în trepte pentru carduri în carcase, fișier de printat 3D">Stepped stand for cards in rigid cases, 3D&nbsp;print&nbsp;file</h3>
+            <p class="benefit" data-ro="Șase locuri pe trei trepte, pentru carcase de cel mult 4&nbsp;mm sau între 6 și 10,8&nbsp;mm grosime. Fișier digital STL&nbsp;+&nbsp;3MF: îl printezi tu, nu se livrează nimic fizic.">Six places on three tiers, for cases up to 4&nbsp;mm or from 6 to 10.8&nbsp;mm thick. Digital STL&nbsp;+&nbsp;3MF file: you print it yourself, nothing is shipped.</p>
+            <div class="buy">
+              <p class="price"><strong data-ro="4,90&nbsp;€">€4.90</strong></p>
+              <a class="cta" href="https://www.etsy.com/listing/4648760668?utm_source=linkinbio&amp;utm_medium=card&amp;utm_campaign=suport-carduri&amp;utm_content=card" data-ro="Comandă acum">Order now</a>
+            </div>
+            <p class="ends" data-ro="Imaginile sunt randări 3D. Cardurile și carcasele nu sunt incluse. Pat de printare: minimum 210&nbsp;x&nbsp;180&nbsp;mm.">Images are 3D renders. Cards and cases are not included. Print&nbsp;bed: at least 210&nbsp;x&nbsp;180&nbsp;mm.</p>
+          </div>
+        </article>
         <article class="product" id="tava-doua-nume">
           <img src="assets/two-name-tray.webp" width="1200" height="900" loading="lazy" alt="Render of a brick red tray in two halves named Ana and Mihai, holding keys, two rings and an earbud case" data-alt-ro="Randare: tavă cărămizie din două jumătăți, cu numele Ana și Mihai, cu chei, două inele și o cutie de căști">
           <div class="body">
