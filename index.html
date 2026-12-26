@@ -140,15 +140,14 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
   .list .product:only-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
   .list .bundle,.list .product:first-child:has(+.bundle){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
   /* one or two lines, so the two buttons stay level */
-  #new-etsy .ends,#garden .ends,#new-3d .ends,#valentine-3d .ends,:is([data-group=top],[data-group=holiday]) .product:not(.bundle):nth-child(-n+2) .ends{min-height:2lh}
-  #new-3d .under,#valentine-3d .under{min-height:4.75rem}
+  #new-etsy .ends,#garden .ends,#new-3d .ends,:is([data-group=top],[data-group=holiday]) .product:not(.bundle):nth-child(-n+2) .ends{min-height:2lh}
+  #new-3d .under{min-height:4.75rem}
   /* the cards beside one with Gumroad links keep room for them, so the buttons stay level */
   [data-group=etsy-3d]{--small:3lh}
   [data-group=etsy-3d] .ends{min-height:3lh}
   .product:has(.more) .ends{min-height:var(--small)}
   .more{min-height:calc(2.75rem + 1lh)}
   .product:has(.more)+.product .ends{min-height:calc(var(--small) + 2.75rem + 1lh)}
-  #valentine-3d #tava-doua-nume .ends{min-height:4.25rem}
   .bundle .body,.product:first-child:has(+.bundle) .body{padding-top:0}
   .firms{grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;padding:2rem}
   .firms h3{font-size:2.5rem}
@@ -166,11 +165,18 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
   .work[data-count="2"]{grid-template-columns:1fr 1fr}
   .work[data-count="3"]{grid-template-columns:repeat(3,1fr);gap:2rem 1.5rem}
 }
+@media(min-width:38rem){
+  /* the tulips have a tall clip, so each Valentine card takes the full row, picture beside text */
+  #valentine-3d .product{grid-column:1/-1;display:grid;grid-template-columns:5fr 7fr;gap:2.5rem;align-items:center}
+  #valentine-3d .body{padding-top:0;max-width:34rem}
+}
+@media(min-width:38rem) and (max-width:47.99rem){#valentine-3d .product{gap:1.75rem}}
+/* the tulips have more small print: on a phone it takes the full width, with the Gumroad link under it */
+@media(max-width:47.99rem){#lalele-valentine .under{display:block}#lalele-valentine .alt{display:flex;align-items:baseline;gap:1rem}}
 /* an odd number of cards in two columns: the last one takes the full row */
 @media(min-width:48rem) and (max-width:63.99rem){
   [data-group=holiday] .product:nth-child(3):last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
-  #new-3d .under,#valentine-3d .under{min-height:5.75rem}
-  #valentine-3d #tava-doua-nume .ends{min-height:5.25rem}
+  #new-3d .under{min-height:5.75rem}
 }
 @media(min-width:64rem){
   .list{grid-template-columns:repeat(6,1fr);gap:3.5rem 2rem}
@@ -190,7 +196,10 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
   /* four wall art cards: two rows of two, so none is left alone */
   [data-group=wall-art]:has(.product:nth-child(4):last-child) .product{grid-column:span 3}
   /* four new 3D files: two rows of two */
-  #new-3d .product,#valentine-3d .product{grid-column:span 3}
+  #new-3d .product{grid-column:span 3}
+  #valentine-3d .product{gap:4rem}
+  #valentine-3d h3{font-size:2.5rem}
+  #valentine-3d .benefit{font-size:1.125rem}
   .product:has(.more)+.product+.product .ends{min-height:calc(var(--small) + 2.75rem + 1lh)}
   /* three holiday cards: one row */
   [data-group=holiday]:has(.product:nth-child(3):last-child) .product{grid-column:span 2}
@@ -268,7 +277,13 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
       <h2 data-ro="Ziua Îndrăgostiților">Valentine’s Day</h2>
       <div class="list" id="valentine-3d">
         <article class="product" id="lalele-valentine">
-          <img src="assets/three-tulips-vase.webp" width="1200" height="900" loading="lazy" alt="Render of three yellow tulips with green stems in a small white vase that reads I love you" data-alt-ro="Randare: trei lalele galbene cu tije verzi, într-o vază albă mică pe care scrie I love you">
+          <div>
+            <div class="clip">
+              <img src="assets/tulips-clip.webp" width="800" height="1200" loading="lazy" alt="Render of three yellow tulips with green stems in a small white vase that reads I love you, next to a gift box" data-alt-ro="Randare: trei lalele galbene cu tije verzi, într-o vază albă mică pe care scrie I love you, lângă o cutie de cadou">
+              <video src="assets/tulips-clip-short.mp4" poster="assets/tulips-clip.webp" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+            </div>
+            <div class="kind"><span data-ro="Randare 3D, nu&nbsp;fotografie">3D render, not a photo</span><button type="button"></button></div>
+          </div>
           <div class="body">
             <h3 data-ro="Trei lalele în vază cu „I&nbsp;love&nbsp;you”, fișier de printat 3D">Three tulips in an “I&nbsp;love&nbsp;you” vase, 3D&nbsp;print&nbsp;file</h3>
             <p class="benefit" data-ro="Pentru Valentine’s sau 8&nbsp;Martie. Opt piese care se îmbină fără lipici. Ai și o vază goală, pentru mesajul tău. Fișiere digitale STL&nbsp;+&nbsp;3MF: le printezi tu, nu se livrează nimic fizic.">For Valentine’s Day or March&nbsp;8. Eight parts that press together without glue. A blank vase for your own message is included. Digital STL&nbsp;+&nbsp;3MF files: you print them yourself, nothing is shipped.</p>
@@ -277,7 +292,7 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
               <a class="cta" href="https://www.etsy.com/listing/4648784385?utm_source=linkinbio&amp;utm_medium=card&amp;utm_campaign=lalele-valentine&amp;utm_content=card" data-ro="Comandă acum">Order now</a>
             </div>
             <div class="under">
-              <p class="ends" data-ro="Imaginile sunt randări 3D. Doar decor, nu ține apă. Pat de printare: minimum 180&nbsp;x&nbsp;180&nbsp;mm.">Images are 3D renders. For decoration only, not for water. Print&nbsp;bed: at least 180&nbsp;x&nbsp;180&nbsp;mm.</p>
+              <p class="ends" data-ro="Clipul arată modelul exact, randat; cutia de cadou este doar decor. Vaza nu ține apă. Nicio piesă nu a fost încă printată de noi. Pat de printare: minimum 180&nbsp;x&nbsp;180&nbsp;mm.">The clip is a render of the exact model; the gift box is only decor. The vase does not hold water. We have not printed any of the parts yet. Print&nbsp;bed: at least 180&nbsp;x&nbsp;180&nbsp;mm.</p>
               <p class="alt">
                 <a class="also" href="https://4114463351466.gumroad.com/l/zaqlw?code=MATTE3D30&amp;utm_source=linkinbio&amp;utm_medium=card&amp;utm_campaign=lalele-valentine&amp;utm_content=gumroad" data-ro="Și pe Gumroad">Also on Gumroad</a>
                 <span data-offer hidden data-ro="-30% până&nbsp;pe&nbsp;15.01">-30% until&nbsp;Jan&nbsp;15</span>
@@ -1135,7 +1150,8 @@ function setLang(l) {
   box.dataset.count = work.length;
   box.replaceChildren(...work.map(workCard));
   const film = document.getElementById("film-3d");
-  playable(film.querySelector("video"), film.querySelector("button"), film.querySelector("h3").textContent);
+  for (const box of [film, document.getElementById("lalele-valentine")])
+    playable(box.querySelector("video"), box.querySelector("button"), box.querySelector("h3").textContent);
   document.getElementById("work").hidden = document.querySelector('nav [href="#work"]').hidden = !work.length;
   $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
 }

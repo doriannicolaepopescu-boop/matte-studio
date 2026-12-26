@@ -103,6 +103,14 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .gift+.gift{margin-top:3.5rem}
 .gift p{margin-top:.75rem}
 .pics{display:grid;gap:1.25rem;align-content:start}
+.clip{position:relative;overflow:hidden}
+.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.clip video.on{opacity:1}
+.gift .kind{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:0;min-height:2.75rem;font-size:.875rem;color:#5E5046}
+.kind button{font:500 .875rem Inter,system-ui,sans-serif;color:var(--ink);background:none;border:0;padding:0;min-width:2.75rem;min-height:2.75rem;text-align:right;text-decoration:underline;text-decoration-color:var(--clay);text-underline-offset:.3em;cursor:pointer}
+.parts{display:grid;gap:1.25rem;margin-top:1.25rem}
+.parts .facts{margin:0}
+.mid{display:none}
 .facts{margin-top:1.25rem}
 .facts div{display:grid;grid-template-columns:6.5rem 1fr;gap:1rem;border-top:1px solid var(--line);padding-block:.6rem}
 .sand .facts div,.sand .faq div{border-color:#D3C2AA}
@@ -133,7 +141,11 @@ footer a{display:inline-block;padding-block:.5rem}
   .gift.flip .pics{order:2}
   .pics{height:100%;grid-template-rows:auto minmax(0,1fr)}
   .pics img:last-child{height:0;min-height:100%;object-fit:cover;object-position:50% 40%}
-  .pics.one{grid-template-rows:minmax(0,1fr)}
+}
+@media(min-width:38rem){.gift.tall{grid-template-columns:5fr 7fr;align-items:center}}
+@media(min-width:38rem) and (max-width:59.99rem){
+  .mid{display:block;margin-top:.75rem;aspect-ratio:4/3;object-fit:cover;object-position:50% 10%}
+  .parts img{display:none}
 }
 @media(min-width:60rem){
   .tiles{height:3rem}
@@ -153,6 +165,7 @@ footer a{display:inline-block;padding-block:.5rem}
   .plan{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:4rem;margin-top:4rem}
   .cal li{grid-template-columns:7rem 1fr}
   .own{padding:2.5rem}
+  .parts{grid-template-columns:14rem 1fr;gap:2rem;align-items:center}
   .gift{gap:4rem;margin-top:2.5rem}.gift+.gift{margin-top:5rem}
   .faq{grid-template-columns:1fr 1fr;column-gap:4rem}
 }
@@ -215,13 +228,21 @@ footer a{display:inline-block;padding-block:.5rem}
 
   <section class="sand"><div class="wrap">
     <h2>3D printed tulips in a&nbsp;vase</h2>
-    <div class="gift">
-      <div class="pics one"><img src="../assets/tulips-vase-parts.webp" width="1200" height="1200" loading="lazy" alt="Render of the eight parts: a white vase, a green insert, three green stems and three yellow tulip heads"></div>
+    <div class="gift tall">
+      <div>
+        <div class="clip">
+          <img src="../assets/tulips-clip.webp" width="800" height="1200" loading="lazy" alt="Render of three yellow tulips in a white vase that reads I love you, next to a gift box">
+          <video src="../assets/tulips-clip.mp4" poster="../assets/tulips-clip.webp" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+        </div>
+        <p class="kind">3D render, not a photo<button type="button" hidden></button></p>
+        <!-- On tablets the parts picture sits here, under the clip, and the one beside the facts is hidden. -->
+        <img class="mid" src="../assets/tulips-vase-parts.webp" width="1200" height="1200" loading="lazy" alt="Render of the eight parts: a white vase, a green insert, three green stems and three yellow tulip heads">
+      </div>
       <div><p style="margin-top:0">Three tulips in a small vase, 236&nbsp;mm tall. The eight parts press together without glue, and no plate needs a colour&nbsp;change.</p>
         <p>One vase already says “I&nbsp;love&nbsp;you”. The other is blank: you add your own message in Bambu Studio, up to 20&nbsp;characters on one or two lines. It is a decoration, not made to hold&nbsp;water.</p>
-        <dl class="facts"><div><dt>White</dt><dd>Vase: 70&nbsp;g, 1&nbsp;h&nbsp;19&nbsp;min</dd></div><div><dt>Yellow</dt><dd>Three heads: 44&nbsp;g, 2&nbsp;h&nbsp;07&nbsp;min</dd></div><div><dt>Green</dt><dd>Stems and insert: 42&nbsp;g, 1&nbsp;h&nbsp;22&nbsp;min</dd></div><div><dt>Print bed</dt><dd>At least 180&nbsp;x&nbsp;180&nbsp;mm</dd></div></dl>
+        <div class="parts"><img src="../assets/tulips-vase-parts.webp" width="1200" height="1200" loading="lazy" alt="Render of the eight parts: a white vase, a green insert, three green stems and three yellow tulip heads"><dl class="facts"><div><dt>White</dt><dd>Vase: 70&nbsp;g, 1&nbsp;h&nbsp;19&nbsp;min</dd></div><div><dt>Yellow</dt><dd>Three heads: 44&nbsp;g, 2&nbsp;h&nbsp;07&nbsp;min</dd></div><div><dt>Green</dt><dd>Stems and insert: 42&nbsp;g, 1&nbsp;h&nbsp;22&nbsp;min</dd></div><div><dt>Print bed</dt><dd>At least 180&nbsp;x&nbsp;180&nbsp;mm</dd></div></dl></div>
         <div class="buy"><p class="price">€4.90</p><div><p class="go"><a class="cta" href="https://www.etsy.com/listing/4648784385?utm_source=seo-page&amp;utm_medium=link&amp;utm_campaign=valentine-ghid&amp;utm_content=lalele">See the tulips on Etsy</a> <span>STL&nbsp;files</span></p><p class="gum"><a href="https://4114463351466.gumroad.com/l/zaqlw?code=MATTE3D30&amp;utm_source=seo-page&amp;utm_medium=link&amp;utm_campaign=valentine-ghid&amp;utm_content=lalele-gumroad">Also on Gumroad</a> <span>(STL&nbsp;files)</span> <span data-offer hidden>-30%&nbsp;until Jan&nbsp;15</span></p></div></div>
-        <p class="cap">Digital files for 3D printing: you print them yourself and nothing is shipped. Images are 3D&nbsp;renders.</p></div>
+        <p class="cap">Digital files for 3D printing: you print them yourself and nothing is shipped. The clip and the picture are 3D&nbsp;renders of the exact model, and the gift box is only decor. We have not printed any of the parts&nbsp;yet.</p></div>
     </div>
   </div></section>
 
@@ -264,6 +285,16 @@ footer a{display:inline-block;padding-block:.5rem}
 const offerOn = Date.now() <= Date.parse("2027-01-15T21:59:59Z");
 document.querySelectorAll("[data-offer]").forEach(e => e.hidden = !offerOn);
 if (!offerOn) document.querySelectorAll('a[href*="code="]').forEach(a => { const u = new URL(a.href); u.searchParams.delete("code"); a.href = u; });
+// The clip plays only on screen. With reduced motion it waits for the Play button.
+const clip = document.querySelector(".clip video"), toggle = document.querySelector(".kind button");
+let stopped = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const label = () => { toggle.textContent = clip.paused ? "Play" : "Pause"; toggle.setAttribute("aria-label", toggle.textContent + ": tulips clip"); };
+label();
+toggle.hidden = false;
+clip.onplay = clip.onpause = label;
+clip.onplaying = () => clip.classList.add("on");
+toggle.onclick = () => { stopped = !clip.paused; stopped ? clip.pause() : clip.play().catch(() => {}); };
+new IntersectionObserver(([e]) => { if (!e.isIntersecting) clip.pause(); else if (!stopped) clip.play().catch(() => {}); }, {threshold: .25}).observe(clip);
 const $ = id => document.getElementById(id);
 $("calc").hidden = false;
 function count() {
