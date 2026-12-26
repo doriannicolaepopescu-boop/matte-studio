@@ -70,9 +70,21 @@ The 3D product film card under them (`#film-3d`) is written in the HTML, with it
 
 `google-sheets-bookkeeping-small-business/index.html` is an English page written for search engines. It shows how to log income and expenses, one invented month for a candle studio, and how to track unpaid invoices. Links use `utm_source=seo-page` and `utm_campaign=contabilitate-simpla`. The numbers depend on each other: if you change one row, recalculate the totals, profit, balance, cost bars, formula results and the preview at the top, and also the text behind the "Copy the example" button. The page is not tax advice, so keep that note and add no tax rule without an official source. The prices of the two sheets are written in the HTML: when they change on Etsy, change them here too. The questions appear twice, in the text and in the JSON-LD: keep both the same. When you edit the page, update `dateModified`.
 
+## Toploader thickness chart page
+
+`toploader-thickness-chart/index.html` is an English page written for search engines. It lists the outside thickness of toploaders, magnetic holders and graded slabs, with the slot each one needs, and leads to the stepped card stand. Links use `utm_source=seo-page` and `utm_campaign=suport-carduri-ghid`. Keep the title, H1 and H2s: they come from Matte SEO.
+
+- The pt value is the card that fits, never the thickness of the case. Keep the two in separate columns.
+- "Slot, at least" is the outside thickness (for slabs, the larger of the two sources) plus 0.4 mm, rounded up to 0.1. The calculator uses the same rule. The stand limits (4.0, 6.0 to 8.8, 6.0 to 10.8 mm) come from the SPECS.txt of the model.
+- Every row has a source. Maker and grader names appear only in the tables. Do not name card games.
+- The supplier pages of BCW refuse scripts, so open those links by hand when you check them.
+- The page says that we have not measured the cases and have not printed the stand. Change that only after it really happens.
+- The Gumroad code and its note disappear by script after January 15, 2027. The date is in the page's own script. The price is written in the HTML.
+- The questions appear twice, in the text and in the JSON-LD: keep both the same.
+
 ## Mărțișoare for companies
 
-`martisoare-firme/index.html` is a separate Romanian page (images in `assets/martisoare/`). It is an interest list only: no orders, no advance payment, no delivery dates. The button opens an email with a consent line; keep that line, and use those addresses only to say that orders are open. The prices are indicative and appear only in the table and the text under it. The JSON-LD has no offer on purpose. `sitemap.xml` lists all five pages.
+`martisoare-firme/index.html` is a separate Romanian page (images in `assets/martisoare/`). It is an interest list only: no orders, no advance payment, no delivery dates. The button opens an email with a consent line; keep that line, and use those addresses only to say that orders are open. The prices are indicative and appear only in the table and the text under it. The JSON-LD has no offer on purpose. `sitemap.xml` lists all six pages.
 
 ## Google Search Console
 
