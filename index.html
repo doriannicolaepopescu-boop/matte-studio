@@ -135,7 +135,7 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
   .list .product:only-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
   .list .bundle,.list .product:first-child:has(+.bundle){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
   /* one or two lines, so the two buttons stay level */
-  #new-etsy .ends,#garden .ends,#new-3d .ends{min-height:2lh}
+  #new-etsy .ends,#garden .ends,#new-3d .ends,[data-group=holiday]:has(.product:nth-child(4)) .product:nth-child(-n+2) .ends{min-height:2lh}
   .bundle .body,.product:first-child:has(+.bundle) .body{padding-top:0}
   .firms{grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;padding:2rem}
   .firms h3{font-size:2.5rem}
@@ -511,6 +511,17 @@ const PRODUCTS = [
     alt: ["Reset 2027 bundle: a budget dashboard, a debt payoff plan and a January planner page on three screens", "Pachetul Reset 2027: panoul de buget, planul de datorii și pagina de ianuarie din planner, pe trei ecrane"]
   },
   {
+    id: "one-page-calendar", group: "holiday", link: "tsotd", medium: "card", campaign: "calendar-2027", content: "card", code: "", price: 0,
+    image: "one-page-calendar.webp", size: [1200, 900],
+    name: ["2027 One-Page Calendar", "Calendar 2027 pe o pagină"],
+    benefit: [
+      "All 12 months on a single sheet, to print and pin up. Weeks start on Monday or Sunday.",
+      "Toate cele 12 luni pe o singură foaie, de printat și pus pe perete. Săptămâna începe luni sau duminică. Textul este în engleză."],
+    button: ["Download free", "Descarcă gratuit"],
+    note: ["Digital PDF files, A4 and US Letter. Nothing is shipped.", "Fișiere digitale PDF, A4 și US Letter. Nu se livrează nimic fizic."],
+    alt: ["Three printable 2027 calendar pages, each with all 12 months, on a terracotta background", "Trei pagini de calendar 2027 de printat, fiecare cu toate cele 12 luni, pe fundal cărămiziu"]
+  },
+  {
     id: "decor-2027-stl", group: "holiday", link: "new-year-2027-decor-personal-use", campaign: "decor-2027-gumroad", code: "", price: 3.50, until: "2026-12-31",
     image: "decor-2027-stl.webp", size: [1200, 900],
     name: ["2027 Table Decoration, STL + 3MF Files", "Decor de masă 2027, fișiere STL + 3MF"],
@@ -518,7 +529,7 @@ const PRODUCTS = [
       "Print it yourself: a standing 2027 with a midnight clock for the zero, in two pieces.",
       "Îl printezi tu: un 2027 care stă pe masă, cu un ceas aproape de miezul nopții în loc de zero, din două piese."],
     button: ["Get the files", "Vreau fișierele"],
-    note: ["The image is a render and we have not printed this model yet. Digital files, nothing is shipped.", "Imaginea este o randare, iar modelul nu a fost încă printat de noi. Fișiere digitale, nu se livrează nimic fizic."],
+    note: ["The image is a render and we have not printed this model yet. Digital files, nothing is shipped.", "Imaginea este o randare, iar modelul nu e încă printat de noi. Fișiere digitale, nu se livrează nimic."],
     alt: ["Render of a black and gold 2027 table decoration between New Year ornaments", "Randare: decor de masă 2027, negru cu auriu, între globuri"]
   },
   {
@@ -914,7 +925,7 @@ function card(p, first) {
   tag(url);
   if (p.medium) url.searchParams.set("utm_medium", p.medium);
   url.searchParams.set("utm_campaign", p.campaign || "launch2027");
-  url.searchParams.set("utm_content", p.id);
+  url.searchParams.set("utm_content", p.content || p.id);
 
   const price = el("p", {className: "price"},
     el("strong", {}, p.price ? money(priceNow(p)) : t(["Free", "Gratuit"])));
