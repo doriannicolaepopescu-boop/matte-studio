@@ -135,7 +135,7 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
   .list .product:only-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
   .list .bundle,.list .product:first-child:has(+.bundle){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
   /* one or two lines, so the two buttons stay level */
-  #new-etsy .ends,#garden .ends,#new-3d .ends,[data-group=holiday]:has(.product:nth-child(4)) .product:nth-child(-n+2) .ends{min-height:2lh}
+  #new-etsy .ends,#garden .ends,#new-3d .ends,:is([data-group=top],[data-group=holiday]) .product:not(.bundle):nth-child(-n+2) .ends{min-height:2lh}
   .bundle .body,.product:first-child:has(+.bundle) .body{padding-top:0}
   .firms{grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;padding:2rem}
   .firms h3{font-size:2.5rem}
@@ -490,7 +490,7 @@ const PRODUCTS = [
       "Save $1 on the first Friday, $2 on the next, and tick each box. By December 31 you have $1,431.",
       "Pui deoparte 1 $ în prima vineri, 2 $ în a doua și tot așa. Pe 31 decembrie ai 1.431 $. Textul este în engleză."],
     button: ["Get the free sheet", "Vreau foaia"],
-    note: ["Digital PDF files, A4, US Letter and A6. Nothing is shipped.", "Fișiere digitale PDF, A4, US Letter și A6. Nu se livrează nimic fizic."],
+    note: ["Digital PDF, A4, US Letter and A6. Nothing is shipped.", "PDF digital, A4, US Letter și A6. Nu se livrează nimic fizic."],
     alt: ["Printable 2027 Friday savings sheets with a date, an amount and a box for each week, on a green background", "Foi de economisire 2027 de printat, cu dată, sumă și căsuță pentru fiecare vineri, pe fundal verde"]
   },
   {
@@ -518,7 +518,7 @@ const PRODUCTS = [
       "All 12 months on a single sheet, to print and pin up. Weeks start on Monday or Sunday.",
       "Toate cele 12 luni pe o singură foaie, de printat și pus pe perete. Săptămâna începe luni sau duminică. Textul este în engleză."],
     button: ["Download free", "Descarcă gratuit"],
-    note: ["Digital PDF files, A4 and US Letter. Nothing is shipped.", "Fișiere digitale PDF, A4 și US Letter. Nu se livrează nimic fizic."],
+    note: ["Digital PDF, A4 and US\u00a0Letter. Nothing is shipped.", "PDF digital, A4 și US\u00a0Letter. Nu se livrează nimic fizic."],
     alt: ["Three printable 2027 calendar pages, each with all 12 months, on a terracotta background", "Trei pagini de calendar 2027 de printat, fiecare cu toate cele 12 luni, pe fundal cărămiziu"]
   },
   {
@@ -950,7 +950,8 @@ function card(p, first) {
     el("h3", {}, t(p.name)), el("p", {className: "benefit"}, t(p.benefit)), ...inside,
     el("div", {className: "buy"}, price, cta));
   // One line for both, so prices and buttons stay level across a row.
-  const small = [sale && t(["Launch offer ends Jan 15", "Oferta de lansare se încheie pe 15 ianuarie"]), p.note && t(p.note)].filter(Boolean);
+  // Gumroad has no plain free price: the buyer types 0. Every free Gumroad card says so.
+  const small = [!p.price && !p.etsy && t(["Free: type 0 at checkout", "Gratuit: scrie 0 la plată"]), sale && t(["Launch offer ends Jan 15", "Oferta de lansare se încheie pe 15 ianuarie"]), p.note && t(p.note)].filter(Boolean);
   if (small.length) body.append(el("p", {className: "ends"}, small.join(". ")));
   return el("article", {className: p.includes ? "product bundle" : "product"},
     el("img", {loading: first ? "eager" : "lazy", width: p.size[0], height: p.size[1], alt: t(p.alt), src: "assets/" + p.image}), body);
