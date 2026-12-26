@@ -73,7 +73,7 @@ h3{font-size:1.625rem}
 .label{font:500 1rem/1.5 Inter,system-ui,sans-serif;color:var(--clay);border-top:1px solid var(--line);padding-top:.75rem;margin-bottom:1rem}
 .list+.label{margin-top:3rem}
 .list+.list{margin-top:2.5rem}
-#etsy article[id] .ends{text-wrap:balance}
+.product[id] .ends{text-wrap:balance}
 .firms{display:grid;gap:1.25rem;margin-top:3rem;background:var(--sand);padding:1.25rem}
 .firms img{display:block;width:100%;height:auto}
 .firms figcaption{margin-top:.5rem;font-size:.875rem;color:var(--soft)}
@@ -105,6 +105,7 @@ h3{font-size:1.625rem}
 .practice{text-wrap:balance;max-width:34rem;margin:.75rem 0 1.1rem;font-size:.9375rem;font-weight:500}
 .sample .cta{margin-top:auto}
 .write{margin-top:.75rem;color:var(--soft)}
+.guide{margin-top:1.75rem}
 .write a{display:inline-block;color:var(--ink);font-weight:500;padding-block:.65rem;text-underline-offset:.3em;text-decoration-color:var(--clay)}
 /* Plain product links under the 2027 cards. Each phrase wraps as a whole, so no word is left alone on a row. */
 .plan{display:flex;flex-wrap:wrap;gap:0 .4em;margin-top:2.5rem;border-top:1px solid var(--line);padding-top:.5rem;color:var(--soft)}
@@ -131,6 +132,8 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
   .list{grid-template-columns:1fr 1fr;gap:3rem 2.5rem}
   .list .product:only-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
   .list .bundle,.list .product:first-child:has(+.bundle){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+  /* one or two lines, so the two buttons stay level */
+  #new-etsy .ends{min-height:2lh}
   .bundle .body,.product:first-child:has(+.bundle) .body{padding-top:0}
   .firms{grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;padding:2rem}
   .firms h3{font-size:2.5rem}
@@ -161,8 +164,7 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
   .bundle .benefit,.product:first-child:has(+.bundle) .benefit{font-size:1.125rem}
   /* one or two lines, so the three buttons stay level */
   #suport-casti .ends{min-height:2lh}
-  #semne-targ h3{font-size:2.5rem}
-  #semne-targ .benefit{font-size:1.125rem}
+  #new-etsy .product{grid-column:span 3}
   .film h3{font-size:3.75rem}
   .film .from{margin-top:.75rem;font-size:1.875rem}
   .film .cta{margin-top:2.75rem;font-size:1.125rem;padding:1rem 1.75rem}
@@ -188,7 +190,7 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
     </div>
     <p class="intro" data-ro="Servicii pentru afaceri locale și fișiere digitale pe care le folosești tot anul">Services for local businesses, and digital files you use all year</p>
     <a class="shop" id="shop-link" href="https://www.etsy.com/shop/MatteCreative?utm_source=linkinbio&amp;utm_medium=bio&amp;utm_campaign=launch2027&amp;utm_content=shop" data-ro="Suntem și pe Etsy">Also on Etsy</a>
-    <nav aria-label="Sections"><a href="#services" data-ro="Servicii">Services</a><a href="#work" data-ro="Exemple recente" hidden>Recent work</a><a href="#wall-art" data-ro="Artă pentru pereți">Wall art</a><a href="#designers" data-ro="Pentru designeri">For designers</a><a href="#etsy" data-ro="Doar pe Etsy">Only on Etsy</a><a href="#business" data-ro="Pentru afaceri locale">For local businesses</a></nav>
+    <nav aria-label="Sections"><a href="#services" data-ro="Servicii">Services</a><a href="#work" data-ro="Exemple recente" hidden>Recent work</a><a href="#wall-art" data-ro="Artă pentru pereți">Wall art</a><a href="#texturi-halftone" data-ro="Pentru designeri">For designers</a><a href="#etsy" data-ro="Doar pe Etsy">Only on Etsy</a><a href="#business" data-ro="Pentru afaceri locale">For local businesses</a></nav>
   </div>
 </header>
 <main>
@@ -197,6 +199,39 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
     <div class="wrap">
       <h2 data-ro="Începe 2027 de aici">Start 2027 here</h2>
       <div class="list" data-group="top"></div>
+      <p class="write guide"><a href="friday-savings-challenge-2027/" data-ro="Ghidul Friday Savings 2027, în engleză">How the 2027 Friday Savings Challenge works</a></p>
+    </div>
+  </section>
+  <!-- Newest Etsy files: two fixed cards, written in the HTML with their full links. -->
+  <section id="new-etsy">
+    <div class="wrap">
+      <h2 data-ro="Nou pe Etsy">New on Etsy</h2>
+      <div class="list">
+        <article class="product" id="texturi-halftone">
+          <img src="assets/halftone-textures.webp" width="1200" height="900" loading="lazy" alt="Collage of a halftone statue, flowers and torn paper strips reading Halftone, Torn Paper, Collage" data-alt-ro="Colaj cu o statuie și flori în halftone, lângă fâșii de hârtie ruptă cu textul Halftone, Torn Paper, Collage">
+          <div class="body">
+            <h3 data-ro="Texturi halftone, hârtie ruptă și colaj">Halftone, torn paper &amp; collage textures</h3>
+            <p class="benefit" data-ro="64&nbsp;de texturi PNG transparente, de până la 5000&nbsp;px, pentru afișe, coperte și postări. Licența permite și lucrări comerciale. Fișier digital, nu se trimite nimic prin curier.">64&nbsp;transparent PNG textures, up to 5000&nbsp;px, for posters, covers and social posts. Commercial use included. Digital file, nothing is shipped.</p>
+            <div class="buy">
+              <p class="price"><strong data-ro="12,90&nbsp;€">€12.90</strong></p>
+              <a class="cta" href="https://www.etsy.com/listing/4648184449?utm_source=linkinbio&amp;utm_medium=card&amp;utm_campaign=texturi-halftone&amp;utm_content=card" data-ro="Comandă acum">Order now</a>
+            </div>
+            <p class="ends" data-ro="Fotografiile și fonturile din imagine nu sunt incluse.">The photos and fonts in the image are not included.</p>
+          </div>
+        </article>
+        <article class="product" id="semne-targ">
+          <img src="assets/craft-fair-signs.webp" width="1200" height="900" loading="lazy" alt="Render of a market stall with printed signs reading Made by hand, Prices, One of a kind and Card or cash, plus price tags on candles and soap" data-alt-ro="Randare: stand de târg cu semne printate în engleză, un semn pliat pentru masă și etichete de preț pe lumânări și săpunuri">
+          <div class="body">
+            <h3 data-ro="Semne și etichete pentru târguri, de printat">Craft fair signs &amp; labels, printable</h3>
+            <p class="benefit" data-ro="12 semne mari, 6 semne pliate pentru masă și etichete în trei mărimi, cu loc gol pentru prețurile tale. PDF digital, 48&nbsp;de&nbsp;pagini, A4&nbsp;+&nbsp;US&nbsp;Letter. Nu se trimite nimic prin curier.">12 stall signs, 6 table tents and tags in three sizes, with blank lines for your own prices. Digital PDF, 48&nbsp;pages, A4&nbsp;+&nbsp;US&nbsp;Letter. Nothing is shipped.</p>
+            <div class="buy">
+              <p class="price"><strong data-ro="6,90&nbsp;€">€6.90</strong></p>
+              <a class="cta" href="https://www.etsy.com/listing/4648566107?utm_source=linkinbio&amp;utm_medium=card&amp;utm_campaign=semne-targ&amp;utm_content=card" data-ro="Comandă acum">Order now</a>
+            </div>
+            <p class="ends" data-ro="Textele de pe semne sunt în engleză. Imaginea e o randare 3D cu pagini reale din fișier.">The signs are in English. The image is a 3D render with real pages from the file.</p>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
   <section id="holiday">
@@ -270,12 +305,6 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
       <div class="list" data-group="wall-art"></div>
     </div>
   </section>
-  <section id="designers">
-    <div class="wrap">
-      <h2 data-ro="Pentru designeri">For designers</h2>
-      <div class="list" data-group="designers"></div>
-    </div>
-  </section>
   <section id="etsy">
     <div class="wrap">
       <h2 data-ro="Doar pe Etsy">Only on Etsy</h2>
@@ -324,21 +353,6 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
       </div>
       <div class="list" data-group="etsy-3d"></div>
       <h3 class="label" data-ro="Pentru afaceri mici și creatori handmade">For small businesses and makers</h3>
-      <!-- Newest file for makers: fixed card, written in the HTML with its full link. The others come from PRODUCTS. -->
-      <div class="list">
-        <article class="product" id="semne-targ">
-          <img src="assets/craft-fair-signs.webp" width="1200" height="900" loading="lazy" alt="Render of a market stall with printed signs reading Made by hand, Prices, One of a kind and Card or cash, plus price tags on candles and soap" data-alt-ro="Randare: stand de târg cu semne printate în engleză, un semn pliat pentru masă și etichete de preț pe lumânări și săpunuri">
-          <div class="body">
-            <h3 data-ro="Semne și etichete pentru târguri, de printat">Craft fair signs &amp; labels, printable</h3>
-            <p class="benefit" data-ro="12 semne mari, 6 semne pliate pentru masă și etichete în trei mărimi, cu loc gol pentru prețurile tale. PDF digital, 48&nbsp;de&nbsp;pagini, A4&nbsp;+&nbsp;US&nbsp;Letter. Nu se trimite nimic prin curier.">12 stall signs, 6 table tents and tags in three sizes, with blank lines for your own prices. Digital PDF, 48&nbsp;pages, A4&nbsp;+&nbsp;US&nbsp;Letter. Nothing is shipped.</p>
-            <div class="buy">
-              <p class="price"><strong data-ro="6,90&nbsp;€">€6.90</strong></p>
-              <a class="cta" href="https://www.etsy.com/listing/4648566107?utm_source=linkinbio&amp;utm_medium=card&amp;utm_campaign=semne-targ&amp;utm_content=card" data-ro="Comandă acum">Order now</a>
-            </div>
-            <p class="ends" data-ro="Textele de pe semne sunt în engleză. Imaginea e o randare 3D cu pagini reale din fișier.">The signs are in English. The image is a 3D render with real pages from the file.</p>
-          </div>
-        </article>
-      </div>
       <div class="list" data-group="etsy-business"></div>
     </div>
   </section>
@@ -419,7 +433,7 @@ const OFFER_ENDS = "2027-01-15T21:59:59Z"; // when the first Gumroad codes expir
 const DISCOUNT = 30; // percent, applied to every product that has a code
 
 // To add a product, copy one { ... } block, paste it in and change the values.
-// group: "holiday", "year", "wall-art", "designers" or "business". link: the end of the Gumroad address (/l/xxxxx).
+// group: "holiday", "year", "wall-art" or "business". link: the end of the Gumroad address (/l/xxxxx).
 // For a product sold only on Etsy use group: "etsy-business" "etsy" (printables) or "etsy-3d" (3D printing), etsy: the listing number instead of link,
 // a price in EUR and code: "".
 // note: optional small print under the button, [English, Romanian].
@@ -630,18 +644,6 @@ const PRODUCTS = [
       "Șase citate originale, în engleză, în culori calde, pentru birou sau dormitor."],
     button: ["Get the prints", "Vreau printurile"],
     alt: ["Six framed quote prints in cream, sage, mustard, charcoal and blush, one reading Today is a good day to try again", "Șase printuri înrămate cu citate în engleză, în crem, verde salvie, muștar, antracit și roz pal"]
-  },
-  {
-    id: "texture-pack", group: "designers", link: "qvcgrcr", code: "TEXTURE30", price: 12.00,
-    medium: "card", campaign: "texturi-halftone",
-    image: "texture-pack.webp", size: [1200, 675],
-    name: ["Halftone, Torn Paper & Collage Texture Pack", "Texturi halftone, hârtie ruptă și colaj"],
-    benefit: [
-      "64 transparent PNG textures, up to 5000 px, for posters, album covers and social posts. Drag one in, recolor it and layer it in Photoshop, Procreate, Figma or Canva. Commercial use included.",
-      "64 de texturi PNG transparente, de până la 5000 px, pentru afișe, coperte de album și postări. Le schimbi culoarea și le suprapui în Photoshop, Procreate, Figma sau Canva. Licența permite și lucrări comerciale."],
-    button: ["Get the pack", "Vreau texturile"],
-    note: ["The photos and fonts in the image are not included.", "Fotografiile și fonturile din imagine nu sunt incluse."],
-    alt: ["Collage of a halftone statue, flowers and torn paper strips reading Halftone, Torn Paper, Collage", "Colaj cu o statuie și flori în halftone, lângă fâșii de hârtie ruptă cu textul Halftone, Torn Paper, Collage"]
   },
   {
     id: "receptionist", group: "business", link: "qsowiz", code: "RECEPTIONIST30", price: 19.00,

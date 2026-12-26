@@ -26,7 +26,7 @@ The "Message us" link in the Services section uses `CONTACT_URL`, at the start o
 2. In `index.html`, find `PRODUCTS`, copy one `{ ... }` block, paste it after another one (keep a comma between blocks) and change the values. Set `price` to the full price: the page works out the discounted one.
 3. Open the page, click the new button and check that Gumroad shows the discount. If the code doesn't cover that product, set `code: ""`.
 
-Resources for designers (textures, overlays) go in `group: "designers"`. One card alone in a group shows its image and text side by side on wide screens.
+One card alone in a group shows its image and text side by side on wide screens.
 
 For a bundle, add `includes` with the `id` of each product inside. The card takes the full row and works out the savings from those products' current prices, so keep their `price` and `code` correct. Reset 2027 was checked on its Gumroad page on 25 December 2026: 14.90 USD, or 22.80 USD separately. During the offer the same code also covers the three products, so the card compares discounted prices (10.43 and 15.96).
 
@@ -40,7 +40,7 @@ The double headphone stand file (`#suport-casti`) is written in the HTML, above 
 
 The seed spacing ruler (`#rigla-semanat`, 3.90 EUR) and the PAY / FILE / DONE document holder (`#suport-acte`, 4.90 EUR) follow the same rules, next to the headphone stand. Their covers are AI scenes based on renders of the exact model; keep the line that says so.
 
-The craft fair signs (`#semne-targ`) are a fixed card too, above the other files for makers, with their own full Etsy link and price (6.90 EUR). The cover is a 3D render that shows real pages from the PDF. Keep the lines that say it is a digital file and that the signs are in English.
+The section "New on Etsy" (`#new-etsy`, under the first cards) has two fixed cards, each with its own full Etsy link and price: the halftone texture pack (`#texturi-halftone`, 12.90 EUR) and the craft fair signs (`#semne-targ`, 6.90 EUR). The menu link "For designers" goes to the texture card. The signs cover is a 3D render that shows real pages from the PDF. Keep the lines that say the files are digital, that the signs are in English and that the photos and fonts in the texture image are not included.
 
 ## Recent work
 
@@ -50,9 +50,13 @@ Each card needs `assets/work/<file>.mp4` and a `<file>.webp` cover, both 720x900
 
 The 3D product film card under them (`#film-3d`) is written in the HTML, with its own full Contra link. Its price is the "Starting at" one on the Contra page (450 USD on 25 December 2026): when it changes there, change it here in both languages. Clip and cover are `assets/work/product-film.*`, cut from the approved speaker film. Keep the line that says it is a demo with a concept product, made with AI help.
 
+## 2027 Friday Savings Challenge page
+
+`friday-savings-challenge-2027/index.html` is an English page written for search engines. It explains the challenge, has a tracker with all 53 Fridays (ticks stay in the visitor's browser) and sends people to the free sheet on Gumroad, then to the Reset 2027 bundle. Its links use `utm_source=seo-page`. The dates and amounts match the PDF files; if the sheet changes, change them here too. The questions appear twice, in the text and in the JSON-LD: keep both the same. When you edit the page, update `dateModified`.
+
 ## Mărțișoare for companies
 
-`martisoare-firme/index.html` is a separate Romanian page (images in `assets/martisoare/`). It is an interest list only: no orders, no advance payment, no delivery dates. The button opens an email with a consent line; keep that line, and use those addresses only to say that orders are open. The prices are indicative and appear only in the table and the text under it. The JSON-LD has no offer on purpose. `sitemap.xml` lists both pages.
+`martisoare-firme/index.html` is a separate Romanian page (images in `assets/martisoare/`). It is an interest list only: no orders, no advance payment, no delivery dates. The button opens an email with a consent line; keep that line, and use those addresses only to say that orders are open. The prices are indicative and appear only in the table and the text under it. The JSON-LD has no offer on purpose. `sitemap.xml` lists all three pages.
 
 ## Google Search Console
 
