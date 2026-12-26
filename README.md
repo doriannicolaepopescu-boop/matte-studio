@@ -44,7 +44,7 @@ The seed spacing ruler (`#rigla-semanat`, 3.90 EUR) and the PAY / FILE / DONE do
 
 The two-name tray (`#tava-doua-nume`, 4.50 EUR) is the second card in "Valentine's Day" (`#valentine`) and follows the same rules as the other 3D files. Its cover is a plain 3D render. Keep the lines that say the names are examples and that buyers add their own in Bambu Studio.
 
-The three tulips in an "I love you" vase (`#lalele-valentine`, 4.90 EUR) open "Valentine's Day" and follow the same rules. The cover is a plain render, with only the empty table on the left widened. Keep "not for water". After February 14, remove the section and its menu link, and move the tray back to `#new-3d` (then check the row layout).
+The three tulips in an "I love you" vase (`#lalele-valentine`, 4.90 EUR) open "Valentine's Day" and follow the same rules. The cover is a plain render, with only the empty table on the left widened. Keep "not for water". It has the small Gumroad link with the code MATTE3D30, like the two stands. The card also mentions March 8: after February 14 rename the section or move both cards to `#new-3d` (then check the row layout), and remove the menu link.
 
 The stepped stand for cards in rigid cases (`#suport-carduri`, 4.90 EUR) is in "3D printing" (`#new-3d`) and follows the same rules. Its cover is a plain 3D render; only the empty floor and wall at the sides were widened to fit the card. Do not name card games or case brands on the card. Under the Etsy button it has a small Gumroad link with the code MATTE3D30. The note "-30% until Jan 15" (`data-offer`) and the code in that link are removed by the script after `OFFER_ENDS`.
 
@@ -84,13 +84,23 @@ The 3D product film card under them (`#film-3d`) is written in the HTML, with it
 - The Gumroad code and its note disappear by script after January 15, 2027. The date is in the page's own script. The price is written in the HTML.
 - The questions appear twice, in the text and in the JSON-LD: keep both the same.
 
+## 3D printed Valentine's Day gifts page
+
+`3d-printed-valentines-day-gifts/index.html` is an English page written for search engines. It gives the print time, filament and latest start for the tulips, the two-name tray and the controller stand. Etsy links use `utm_source=seo-page`, `utm_campaign=valentine-ghid` and the product in `utm_content`. Keep the title, H1 and H2s: they come from Matte SEO.
+
+- Times and grams come from the SPECS.txt of each model. They are slicer estimates: keep that line and the printer settings beside the table, and write "not listed" where SPECS gives no value.
+- Latest start = the start of February 14, minus 24 hours, minus the print time. It appears in the table, in the calculation and in the bars (`--o` is the start and `--l` the length, in percent of 60 hours from February 12). Change all three together.
+- "STL files" stays beside every product link. The page says that we have not printed the models and that the controller fit is unchecked. Change that only after it really happens.
+- The Gumroad code and its note disappear by script after January 15, 2027. The tray has no Gumroad link yet. Prices are written in the HTML.
+- The questions appear twice, in the text and in the JSON-LD: keep both the same.
+
 ## 3 paycheck months 2027 page
 
 `3-paycheck-months-2027/index.html` is an English page written for search engines. It lists the 2027 pay dates for both biweekly Friday schedules, has a calculator for any first payday (nothing is sent or saved) and sends people to the 2027 Budget Tracker on Gumroad. Links use `utm_source=seo-page` and `utm_campaign=paycheck-2027`. After January 15, 2027, 23:59 Romanian time, the page shows the full price and drops the code from the links by itself; to extend the offer, change the date in `offer()` and in the text. The calendar picture (`paycheck-2027*.webp`) is a 3D render with the real January 1 schedule. The questions appear twice, in the text and in the JSON-LD: keep both the same. When you edit the page, update `dateModified`.
 
 ## Mărțișoare for companies
 
-`martisoare-firme/index.html` is a separate Romanian page (images in `assets/martisoare/`). It is an interest list only: no orders, no advance payment, no delivery dates. The button opens an email with a consent line; keep that line, and use those addresses only to say that orders are open. The prices are indicative and appear only in the table and the text under it. The JSON-LD has no offer on purpose. `sitemap.xml` lists all seven pages.
+`martisoare-firme/index.html` is a separate Romanian page (images in `assets/martisoare/`). It is an interest list only: no orders, no advance payment, no delivery dates. The button opens an email with a consent line; keep that line, and use those addresses only to say that orders are open. The prices are indicative and appear only in the table and the text under it. The JSON-LD has no offer on purpose. `sitemap.xml` lists all eight pages.
 
 ## Google Search Console
 

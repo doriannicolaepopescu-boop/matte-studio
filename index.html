@@ -139,7 +139,8 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
   .list .bundle,.list .product:first-child:has(+.bundle){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
   /* one or two lines, so the two buttons stay level */
   #new-etsy .ends,#garden .ends,#new-3d .ends,#valentine-3d .ends,:is([data-group=top],[data-group=holiday]) .product:not(.bundle):nth-child(-n+2) .ends{min-height:2lh}
-  #new-3d .under{min-height:4.75rem}
+  #new-3d .under,#valentine-3d .under{min-height:4.75rem}
+  #valentine-3d #tava-doua-nume .ends{min-height:4.25rem}
   .bundle .body,.product:first-child:has(+.bundle) .body{padding-top:0}
   .firms{grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;padding:2rem}
   .firms h3{font-size:2.5rem}
@@ -160,7 +161,8 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
 /* an odd number of cards in two columns: the last one takes the full row */
 @media(min-width:48rem) and (max-width:63.99rem){
   [data-group=holiday] .product:nth-child(3):last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
-  #new-3d .under{min-height:5.75rem}
+  #new-3d .under,#valentine-3d .under{min-height:5.75rem}
+  #valentine-3d #tava-doua-nume .ends{min-height:5.25rem}
 }
 @media(min-width:64rem){
   .list{grid-template-columns:repeat(6,1fr);gap:3.5rem 2rem}
@@ -259,12 +261,18 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
           <img src="assets/three-tulips-vase.webp" width="1200" height="900" loading="lazy" alt="Render of three yellow tulips with green stems in a small white vase that reads I love you" data-alt-ro="Randare: trei lalele galbene cu tije verzi, într-o vază albă mică pe care scrie I love you">
           <div class="body">
             <h3 data-ro="Trei lalele în vază cu „I&nbsp;love&nbsp;you”, fișier de printat 3D">Three tulips in an “I&nbsp;love&nbsp;you” vase, 3D&nbsp;print&nbsp;file</h3>
-            <p class="benefit" data-ro="Opt piese care se îmbină fără lipici, 236&nbsp;mm înălțime. Ai și o vază goală, pentru mesajul tău. Fișiere digitale STL&nbsp;+&nbsp;3MF: le printezi tu, nu se livrează nimic fizic.">Eight parts that press together without glue, 236&nbsp;mm tall. A blank vase for your own message is included. Digital STL&nbsp;+&nbsp;3MF files: you print them yourself, nothing is shipped.</p>
+            <p class="benefit" data-ro="Pentru Valentine’s sau 8&nbsp;Martie. Opt piese care se îmbină fără lipici. Ai și o vază goală, pentru mesajul tău. Fișiere digitale STL&nbsp;+&nbsp;3MF: le printezi tu, nu se livrează nimic fizic.">For Valentine’s Day or March&nbsp;8. Eight parts that press together without glue. A blank vase for your own message is included. Digital STL&nbsp;+&nbsp;3MF files: you print them yourself, nothing is shipped.</p>
             <div class="buy">
               <p class="price"><strong data-ro="4,90&nbsp;€">€4.90</strong></p>
               <a class="cta" href="https://www.etsy.com/listing/4648784385?utm_source=linkinbio&amp;utm_medium=card&amp;utm_campaign=lalele-valentine&amp;utm_content=card" data-ro="Comandă acum">Order now</a>
             </div>
-            <p class="ends" data-ro="Imaginile sunt randări 3D. Doar decor, nu ține apă. Pat de printare: minimum 180&nbsp;x&nbsp;180&nbsp;mm.">Images are 3D renders. For decoration only, not for water. Print&nbsp;bed: at least 180&nbsp;x&nbsp;180&nbsp;mm.</p>
+            <div class="under">
+              <p class="ends" data-ro="Imaginile sunt randări 3D. Doar decor, nu ține apă. Pat de printare: minimum 180&nbsp;x&nbsp;180&nbsp;mm.">Images are 3D renders. For decoration only, not for water. Print&nbsp;bed: at least 180&nbsp;x&nbsp;180&nbsp;mm.</p>
+              <p class="alt">
+                <a class="also" href="https://4114463351466.gumroad.com/l/zaqlw?code=MATTE3D30&amp;utm_source=linkinbio&amp;utm_medium=card&amp;utm_campaign=lalele-valentine&amp;utm_content=gumroad" data-ro="Și pe Gumroad">Also on Gumroad</a>
+                <span data-offer hidden data-ro="-30% până&nbsp;pe&nbsp;15.01">-30% until&nbsp;Jan&nbsp;15</span>
+              </p>
+            </div>
           </div>
         </article>
         <article class="product" id="tava-doua-nume">
@@ -280,6 +288,7 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
           </div>
         </article>
       </div>
+      <p class="write guide"><a href="3d-printed-valentines-day-gifts/" data-ro="Cât durează fiecare print și când începi, în engleză">How long each gift takes to print, and when to start</a></p>
     </div>
   </section>
   <section id="services">
