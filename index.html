@@ -62,9 +62,10 @@ h3{font-size:1.625rem}
 .cta:hover{background:var(--clay-dark)}
 .inside{list-style:none;padding:0;margin-top:1rem;border-bottom:1px solid var(--line)}
 .inside li{display:flex;flex-direction:column;border-top:1px solid var(--line);padding-block:.6rem}
+.inside.rows li{flex-direction:row;justify-content:space-between;gap:1rem}
 .inside strong,.saves strong{font-weight:500}
 .inside span{color:var(--soft)}
-.bundle .benefit{text-wrap:balance}
+.bundle .benefit,.bundle .ends{text-wrap:balance}
 .saves{display:flex;flex-wrap:wrap;gap:0 .4em;margin-top:.9rem}
 .saves strong{color:var(--clay)}
 .shop{display:inline-block;margin-top:1rem;border:2px solid var(--clay);color:var(--clay);font-weight:500;text-decoration:none;padding:.65rem 1.1rem;border-radius:2px}
@@ -138,9 +139,13 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
   .business{padding-block:4rem 5rem}
   .list{grid-template-columns:1fr 1fr;gap:3rem 2.5rem}
   .list .product:only-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
-  .list .bundle,.list .product:first-child:has(+.bundle){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+  .list .bundle,.list .product:first-child:has(+.bundle),.list .bundle:first-child+.product:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
   /* one or two lines, so the two buttons stay level */
-  #new-etsy .ends,#garden .ends,#new-3d .ends,:is([data-group=top],[data-group=holiday]) .product:not(.bundle):nth-child(-n+2) .ends{min-height:2lh}
+  #new-etsy .ends,#garden .ends,#new-3d .ends,:is([data-group=top],[data-group=holiday]) .product:not(.bundle):nth-child(-n+3) .ends{min-height:2lh}
+  /* only the second 2027 card has a note, so the first keeps room for it, also after the offer ends */
+  [data-group=year]{--small:2.625rem}
+  [data-group=year] .product:nth-child(-n+2) .ends{min-height:var(--small)}
+  [data-group=year] .product:first-child:not(:has(.ends)) .body{padding-bottom:calc(var(--small) + .5rem)}
   #new-3d .under{min-height:4.75rem}
   /* the cards beside one with Gumroad links keep room for them, so the buttons stay level */
   [data-group=etsy-3d]{--small:3lh}
@@ -173,15 +178,13 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
 @media(min-width:38rem) and (max-width:47.99rem){#valentine-3d .product{gap:1.75rem}}
 /* the tulips have more small print: on a phone it takes the full width, with the Gumroad link under it */
 @media(max-width:47.99rem){#lalele-valentine .under{display:block}#lalele-valentine .alt{display:flex;align-items:baseline;gap:1rem}}
-/* an odd number of cards in two columns: the last one takes the full row */
 @media(min-width:48rem) and (max-width:63.99rem){
-  [data-group=holiday] .product:nth-child(3):last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
   #new-3d .under{min-height:5.75rem}
 }
 @media(min-width:64rem){
   .list{grid-template-columns:repeat(6,1fr);gap:3.5rem 2rem}
   .product{grid-column:span 2}
-  [data-group=top] .product:not(.bundle),[data-group=holiday] .product,[data-group=year] .product:nth-child(-n+2),[data-group=etsy-business] .product:nth-child(-n+2),[data-group=etsy] .product,[data-group=business] .product{grid-column:span 3}
+  [data-group=top] .product:not(.bundle),[data-group=holiday] .product:not(.bundle):not(:nth-child(2):last-child),[data-group=year] .product,[data-group=etsy-business] .product:nth-child(-n+2),[data-group=etsy] .product{grid-column:span 3}
   .bundle h3,.product:first-child:has(+.bundle) h3{font-size:2.5rem}
   .inside li{flex-direction:row;justify-content:space-between;gap:1rem}
   .bundle .benefit,.product:first-child:has(+.bundle) .benefit{font-size:1.125rem}
@@ -201,10 +204,8 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
   #valentine-3d h3{font-size:2.5rem}
   #valentine-3d .benefit{font-size:1.125rem}
   .product:has(.more)+.product+.product .ends{min-height:calc(var(--small) + 2.75rem + 1lh)}
-  /* three holiday cards: one row */
-  [data-group=holiday]:has(.product:nth-child(3):last-child) .product{grid-column:span 2}
 }
-@media(min-width:75rem){[data-group=etsy-3d]{--small:2lh}}
+@media(min-width:75rem){[data-group=etsy-3d]{--small:2lh}[data-group=year]{--small:1.3125rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -617,6 +618,26 @@ const PRODUCTS = [
     alt: ["Reset 2027 bundle: a budget dashboard, a debt payoff plan and a January planner page on three screens", "Pachetul Reset 2027: panoul de buget, planul de datorii și pagina de ianuarie din planner, pe trei ecrane"]
   },
   {
+    // Bundles whose products have no card of their own: names are written here, apart and save come from Gumroad.
+    id: "home-planner-bundle", group: "holiday", link: "bzmmvh", medium: "card", campaign: "bundles", code: "", price: 14.90, apart: 27.50, save: 45,
+    image: "home-planner-bundle.webp", size: [1200, 1069],
+    name: ["2027 Home Planner Bundle", "Pachet de planificare 2027"],
+    benefit: [
+      "Six packs to print for your goals, your family and your kitchen, 88 pages in all.",
+      "Șase seturi de printat pentru obiective, familie și bucătărie, 88 de pagini în total. Textul este în engleză."],
+    rows: true, // name and detail on one row, also on phones
+    includes: [
+      [["Wall calendar", "Calendar de perete"], ["13 pages", "13 pagini"]],
+      [["Resolutions journal", "Jurnal de rezoluții"], ["36 pages", "36 de pagini"]],
+      [["Vision board kit", "Kit vision board"], ["17 pages", "17 pagini"]],
+      [["Meal planner", "Planificator de mese"], ["7 pages", "7 pagini"]],
+      [["Kids chore charts", "Sarcini pentru copii"], ["8 pages", "8 pagini"]],
+      [["Savings challenges", "Provocări de economisire"], ["7 pages", "7 pagini"]]],
+    button: ["Order now", "Comandă acum"],
+    note: ["Digital PDF files, A4 and US\u00a0Letter. Nothing is shipped.", "Fișiere digitale PDF, A4 și US\u00a0Letter. Nu se livrează nimic fizic."],
+    alt: ["Printable 2027 calendar, resolutions journal, chore cards, meal plan, picture cut-outs and savings challenge on a dark blue background", "Calendar 2027, jurnal de rezoluții, cartonașe cu sarcini, plan de mese, imagini de decupat și provocare de economisire, pe fundal albastru închis"]
+  },
+  {
     id: "one-page-calendar", group: "holiday", link: "tsotd", medium: "card", campaign: "calendar-2027", content: "card", code: "", price: 0,
     image: "one-page-calendar.webp", size: [1200, 900],
     name: ["2027 One-Page Calendar", "Calendar 2027 pe o pagină"],
@@ -637,28 +658,6 @@ const PRODUCTS = [
     button: ["Get the files", "Vreau fișierele"],
     note: ["The image is a render and we have not printed this model yet. Digital files, nothing is shipped.", "Imaginea este o randare, iar modelul nu e încă printat de noi. Fișiere digitale, nu se livrează nimic."],
     alt: ["Render of a black and gold 2027 table decoration between New Year ornaments", "Randare: decor de masă 2027, negru cu auriu, între globuri"]
-  },
-  {
-    id: "goals-kit", group: "holiday", link: "gfqfpv", campaign: "goals-2027", code: "", price: 4.90,
-    image: "goals-kit.webp", size: [1200, 900],
-    name: ["2027 Vision Board Kit", "Kit vision board 2027"],
-    benefit: [
-      "A goals sheet, planning pages and 82 pictures, words and phrases to cut out for your board.",
-      "O foaie de obiective, pagini de planificare și 82 de imagini, cuvinte și fraze de decupat. Textul este în engleză."],
-    button: ["Get the kit", "Vreau kitul"],
-    note: ["Digital PDF files, A4 and US Letter. Nothing is shipped.", "Fișiere digitale PDF, A4 și US Letter. Nu se livrează nimic fizic."],
-    alt: ["Printable 2027 vision board, goals sheet and picture cut-outs on a yellow background", "Vision board 2027, foaie de obiective și imagini de decupat, pe fundal galben"]
-  },
-  {
-    id: "resolutions-journal", group: "holiday", link: "zpkcmr", campaign: "journal-2027", code: "", price: 5.90,
-    image: "resolutions-journal.webp", size: [1200, 900],
-    name: ["2027 Resolutions Journal", "Jurnal de rezoluții 2027"],
-    benefit: [
-      "Plan three resolutions, track your habits on dated pages and look back every month, in 36 pages.",
-      "Planifici trei rezoluții, bifezi obiceiurile pe pagini datate și privești înapoi în fiecare lună. Textul este în engleză."],
-    button: ["Get the journal", "Vreau jurnalul"],
-    note: ["Digital PDF files, A4 and US Letter. Nothing is shipped.", "Fișiere digitale PDF, A4 și US Letter. Nu se livrează nimic fizic."],
-    alt: ["Plum 2027 resolutions journal cover with a habit tracker page on a green background", "Coperta jurnalului de rezoluții 2027 și o pagină de obiceiuri, pe fundal verde"]
   },
   {
     id: "planner", group: "year", link: "ginms", code: "LAUNCH2027", price: 7.00,
@@ -682,16 +681,6 @@ const PRODUCTS = [
     alt: ["2027 Budget Tracker dashboard on a laptop on a kitchen table", "Panoul Budget Tracker 2027 pe un laptop, pe masa din bucătărie"]
   },
   {
-    id: "calendar", group: "year", link: "velkqp", code: "LAUNCH2027", price: 4.50,
-    image: "calendar.webp", size: [1200, 675],
-    name: ["2027 Wall Calendar", "Calendar de perete 2027"],
-    benefit: [
-      "A soft landscape for every month, with date boxes big enough to write in. Print it on A4 or US Letter.",
-      "Un peisaj calm pentru fiecare lună și căsuțe mari, în care chiar poți scrie. Îl printezi pe A4 sau US Letter."],
-    button: ["Get the calendar", "Vreau calendarul"],
-    alt: ["Printed 2027 wall calendar pages with seasonal landscapes", "Pagini din calendarul de perete 2027, cu peisaje de sezon"]
-  },
-  {
     id: "wedding", group: "year", link: "uppgtw", code: "LAUNCH2027", price: 9.50,
     image: "wedding-sheets.webp", size: [1200, 675],
     name: ["Wedding Budget Planner", "Buget de nuntă"],
@@ -710,36 +699,6 @@ const PRODUCTS = [
       "Introduci datoriile o singură dată și afli când scapi de fiecare. Compari metodele snowball și avalanche cu un clic."],
     button: ["Get the tracker", "Vreau trackerul"],
     alt: ["Debt payoff plan with a timeline chart", "Plan de achitare a datoriilor, cu grafic în timp"]
-  },
-  {
-    id: "savings", group: "year", link: "wjnhev", code: "LAUNCH2027", price: 4.50,
-    image: "savings-wide.webp", size: [1200, 675],
-    name: ["Savings Challenges", "Provocări de economisire"],
-    benefit: [
-      "Color in each amount as you save it: 100 envelopes, 52 weeks, $10,000 or your own goal. Printable PDF.",
-      "Colorezi fiecare sumă pe măsură ce o pui deoparte: 100 de plicuri, 52 de săptămâni, 10.000 $ sau ținta ta. PDF de printat, în engleză."],
-    button: ["Get the challenges", "Vreau provocările"],
-    alt: ["Printable 100 envelope and 52 week savings challenge pages", "Pagini de printat cu provocările 100 de plicuri și 52 de săptămâni"]
-  },
-  {
-    id: "meals", group: "year", link: "amqel", code: "LAUNCH2027", price: 3.70,
-    image: "meals-wide.webp", size: [1200, 675],
-    name: ["Meal Planner", "Planificator de mese"],
-    benefit: [
-      "Plan the week’s meals, then shop from a grocery list sorted by aisle. Printable PDF.",
-      "Planifici mesele săptămânii, apoi faci cumpărăturile după o listă împărțită pe raioane. PDF de printat, în engleză."],
-    button: ["Get the planner", "Vreau planificatorul"],
-    alt: ["Printable weekly meal plan and grocery list", "Plan săptămânal de mese și listă de cumpărături, de printat"]
-  },
-  {
-    id: "chores", group: "year", link: "bvnaby", code: "LAUNCH2027", price: 4.00,
-    image: "chores-wide.webp", size: [1200, 675],
-    name: ["Kids Chore Chart", "Tabel de sarcini pentru copii"],
-    benefit: [
-      "Chore charts, routines and a star reward chart to print as often as you need. A4 and US Letter.",
-      "Tabele de sarcini, rutine și recompense cu stele, de printat ori de câte ori ai nevoie. A4 și US Letter, în engleză."],
-    button: ["Get the charts", "Vreau tabelele"],
-    alt: ["Printable weekly chore chart and reward chart in pastel colors", "Tabel săptămânal de sarcini și tabel de recompense, în culori pastel"]
   },
   {
     id: "wallart", group: "wall-art", link: "nlkbmk", code: "LAUNCH2027", price: 12.00,
@@ -783,24 +742,19 @@ const PRODUCTS = [
     alt: ["Six framed quote prints in cream, sage, mustard, charcoal and blush, one reading Today is a good day to try again", "Șase printuri înrămate cu citate în engleză, în crem, verde salvie, muștar, antracit și roz pal"]
   },
   {
-    id: "receptionist", group: "business", link: "qsowiz", code: "RECEPTIONIST30", price: 19.00,
-    image: "receptionist.webp", size: [1200, 675],
-    name: ["AI Receptionist Prompt Pack", "AI Receptionist Prompt Pack"],
+    id: "small-business-bundle", group: "business", link: "wbxzs", medium: "card", campaign: "bundles", code: "", price: 23.90, apart: 38.40, save: 37,
+    image: "small-business-bundle.webp", size: [1272, 714],
+    name: ["Small Business Starter Bundle", "Pachet pentru afaceri mici"],
     benefit: [
-      "Copy-paste prompts, FAQs and missed-call texts that turn a chatbot into a front desk, for 6 types of business.",
-      "Prompturi, răspunsuri și SMS-uri pentru apeluri pierdute, gata de copiat, pentru 6 tipuri de afaceri. În engleză."],
-    button: ["Get the prompts", "Vreau prompturile"],
-    alt: ["AI Receptionist Prompt Pack cover with a sample booking chat", "Coperta AI Receptionist Prompt Pack, cu un exemplu de conversație pentru programare"]
-  },
-  {
-    id: "coldemail", group: "business", link: "racqz", code: "COLDEMAIL30", price: 15.00,
-    image: "cold-email.webp", size: [1200, 675],
-    name: ["Cold Email Templates", "Cold Email Templates"],
-    benefit: [
-      "35 short emails for selling your services to local businesses, with A/B subject lines. In English and Romanian.",
-      "35 de emailuri scurte ca să-ți vinzi serviciile afacerilor locale, cu subiecte A/B. În română și engleză."],
-    button: ["Get the templates", "Vreau emailurile"],
-    alt: ["Cold Email Templates cover with two sample subject lines", "Coperta Cold Email Templates, cu două exemple de subiect"]
+      "Three digital tools for finding clients, answering their questions and welcoming guests.",
+      "Trei unelte digitale: găsești clienți, le răspunzi la întrebări și îți primești bine oaspeții."],
+    includes: [
+      [["Cold email templates", "Modele de emailuri"], ["35 in English, 35 in Romanian", "35 în română, 35 în engleză"]],
+      [["Wi-Fi QR sign", "Plăcuță Wi-Fi cu cod\u00a0QR"], ["STL and 3MF files", "Fișiere STL și 3MF"]],
+      [["Prompts for customer questions", "Prompturi pentru întrebări"], ["For a chatbot, in English", "Pentru chatbot, în engleză"]]],
+    button: ["Order now", "Comandă acum"],
+    note: ["Digital files, nothing is shipped. The sign in the image is a render, not yet printed by us, and needs a 3D printer.", "Fișiere digitale, nu se livrează nimic fizic. Plăcuța din imagine este o randare, încă neprintată de noi, și cere o imprimantă 3D."],
+    alt: ["Cold email templates cover beside a render of a white Wi-Fi sign with a QR code", "Coperta modelelor de emailuri, lângă o randare a plăcuței Wi-Fi albe cu cod QR"]
   },
   {
     id: "inventory", group: "etsy-business", etsy: "4646746929", code: "", price: 9.90,
@@ -1050,14 +1004,15 @@ function card(p, first) {
   cta.setAttribute("aria-label", t(p.button) + ": " + t(p.name));
   const inside = [];
   if (p.includes) {
-    const items = p.includes.map(([id, detail]) => [PRODUCTS.find(q => q.id === id), detail]);
-    const apart = items.reduce((sum, [q]) => sum + priceNow(q), 0);
+    // An item is the id of a product on this page, or its [English, Romanian] name.
+    const items = p.includes.map(([id, detail]) => [Array.isArray(id) ? {name: id} : PRODUCTS.find(q => q.id === id), detail]);
+    const apart = p.apart || items.reduce((sum, [q]) => sum + priceNow(q), 0);
     inside.push(
-      el("ul", {className: "inside"}, ...items.map(([q, detail]) =>
+      el("ul", {className: p.rows ? "inside rows" : "inside"}, ...items.map(([q, detail]) =>
         el("li", {}, el("strong", {}, t(q.name)), " ", el("span", {}, t(detail))))),
       el("p", {className: "saves"},
-        el("span", {}, t(["Bought separately: ", "Luate separat: "]) + money(apart) + "."), " ",
-        el("strong", {}, t(["You save ", "Economisești "]) + money(apart - priceNow(p)) + ".")));
+        el("span", {}, t(p.save ? ["Full prices separately: ", "Separat, la preț întreg: "] : ["Bought separately: ", "Luate separat: "]) + money(apart) + "."), " ",
+        el("strong", {}, p.save ? t(["Save ", "Economisești "]) + p.save + "%." : t(["You save ", "Economisești "]) + money(apart - priceNow(p)) + ".")));
   }
   const body = el("div", {className: "body"},
     el("h3", {}, t(p.name)), el("p", {className: "benefit"}, t(p.benefit)), ...inside,

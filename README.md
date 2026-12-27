@@ -16,7 +16,7 @@ The three cards at the top (website audit, AI receptionist, portfolio) take thei
 
 The cards with `group: "top"` open the page, under "Start 2027 here", in the order they have in `PRODUCTS`: New Year's Eve pack, free Friday savings sheet, Reset 2027 bundle. A product with `until: "2026-12-31"` is last shown on that day, Romanian time, so from January 1 the New Year's Eve pack leaves the page and the free sheet comes first, in a full row above the bundle. A product with `price: 0` shows "Free", and if it is on Gumroad the small print starts with "Free: type 0 at checkout" (added by the script, because Gumroad makes buyers type the 0). The cover of the free sheet is made from its real PDF pages.
 
-The free one-page calendar (`one-page-calendar`, Gumroad `/l/tsotd`) is the first card in `group: "holiday"`. Its cover is also made from the real PDF pages. The optional `content` field sets `utm_content`; without it the link uses the product's `id`. The group shows four cards in two rows until December 31, then three in one row.
+The free one-page calendar (`one-page-calendar`, Gumroad `/l/tsotd`) is the first card in `group: "holiday"`. Its cover is also made from the real PDF pages. The optional `content` field sets `utm_content`; without it the link uses the product's `id`. The 2027 Home Planner Bundle comes before it, in a full row. Until December 31 the calendar and the table decoration share the next row; after that the calendar has the row to itself.
 
 ## Contact link
 
@@ -31,6 +31,13 @@ The "Message us" link in the Services section uses `CONTACT_URL`, at the start o
 One card alone in a group shows its image and text side by side on wide screens.
 
 For a bundle, add `includes` with the `id` of each product inside. The card takes the full row and works out the savings from those products' current prices, so keep their `price` and `code` correct. Reset 2027 was checked on its Gumroad page on 25 December 2026: 14.90 USD, or 22.80 USD separately. During the offer the same code also covers the three products, so the card compares discounted prices (10.43 and 15.96).
+
+Two Gumroad bundles took the place of the cards of the products inside them on 27 December 2026:
+
+- `home-planner-bundle` (`/l/bzmmvh`, 14.90 USD, first in `group: "holiday"`) replaced `calendar`, `savings`, `meals`, `chores`, `goals-kit` and `resolutions-journal`.
+- `small-business-bundle` (`/l/wbxzs`, 23.90 USD, `group: "business"`) replaced `receptionist` and `coldemail`. The Wi-Fi sign keeps its own card, because that one leads to Etsy. Do not promote the AI receptionist or SMS on this card, and do not link this bundle from the search pages.
+
+Their `includes` list has names instead of ids, and `apart` (full prices added up) and `save` (percent) are copied from Gumroad: change them together with the price. No code applies to them, so keep `code: ""`. The old blocks are in the git history and their images are still in `assets/`. Both covers are crops of the Gumroad covers.
 
 Optional: `campaign` replaces the default `utm_campaign` (`launch2027`), and `medium` fixes `utm_medium`, whatever profile the visitor came from.
 
@@ -64,7 +71,7 @@ The 3D product film card under them (`#film-3d`) is written in the HTML, with it
 
 ## 2027 Friday Savings Challenge page
 
-`friday-savings-challenge-2027/index.html` is an English page written for search engines. It explains the challenge, has a tracker with all 53 Fridays (ticks stay in the visitor's browser) and sends people to the free sheet on Gumroad, then to the Reset 2027 bundle. Its links use `utm_source=seo-page`. The dates and amounts match the PDF files; if the sheet changes, change them here too. The questions appear twice, in the text and in the JSON-LD: keep both the same. When you edit the page, update `dateModified`.
+`friday-savings-challenge-2027/index.html` is an English page written for search engines. It explains the challenge, has a tracker with all 53 Fridays (ticks stay in the visitor's browser) and sends people to the free sheet on Gumroad, then to the Reset 2027 bundle and the Home Planner Bundle (`utm_campaign=bundles`). Its links use `utm_source=seo-page`. The dates and amounts match the PDF files; if the sheet changes, change them here too. The questions appear twice, in the text and in the JSON-LD: keep both the same. When you edit the page, update `dateModified`.
 
 ## Seed storage and spacing guide page
 
@@ -98,7 +105,7 @@ The 3D product film card under them (`#film-3d`) is written in the HTML, with it
 
 ## 3 paycheck months 2027 page
 
-`3-paycheck-months-2027/index.html` is an English page written for search engines. It lists the 2027 pay dates for both biweekly Friday schedules, has a calculator for any first payday (nothing is sent or saved) and sends people to the 2027 Budget Tracker on Gumroad. Links use `utm_source=seo-page` and `utm_campaign=paycheck-2027`. After January 15, 2027, 23:59 Romanian time, the page shows the full price and drops the code from the links by itself; to extend the offer, change the date in `offer()` and in the text. The calendar picture (`paycheck-2027*.webp`) is a 3D render with the real January 1 schedule. The questions appear twice, in the text and in the JSON-LD: keep both the same. When you edit the page, update `dateModified`.
+`3-paycheck-months-2027/index.html` is an English page written for search engines. It lists the 2027 pay dates for both biweekly Friday schedules, has a calculator for any first payday (nothing is sent or saved) and sends people to the 2027 Budget Tracker on Gumroad. Links use `utm_source=seo-page` and `utm_campaign=paycheck-2027`, except the Home Planner Bundle link (`utm_campaign=bundles`). After January 15, 2027, 23:59 Romanian time, the page shows the full price and drops the code from the links by itself; to extend the offer, change the date in `offer()` and in the text. The calendar picture (`paycheck-2027*.webp`) is a 3D render with the real January 1 schedule. The questions appear twice, in the text and in the JSON-LD: keep both the same. When you edit the page, update `dateModified`.
 
 ## Mărțișoare for companies
 
