@@ -107,13 +107,21 @@ The free one-page calendar (`/l/tsotd`) has one text link on this page, above th
 - The Gumroad code and its note disappear by script after January 15, 2027. The tray has no Gumroad link yet. Prices are written in the HTML.
 - The questions appear twice, in the text and in the JSON-LD: keep both the same.
 
+## Headphone stand page
+
+`3d-printed-headphone-stand-desk-clamp/index.html` is an English page written for search engines, for the same file as the card `#suport-casti`, which links to it. All its links use `utm_campaign=headphone-stand` and `utm_content=headphone-stand-faq`.
+
+- The five questions (`#headphone-stand-faq`) are written word for word in the text and in the JSON-LD: keep both the same, and do not copy them to the main page.
+- Prices (4.90 EUR on Etsy, 4.50 USD on Gumroad) are in the HTML twice and in the JSON-LD. Do not put the code MATTE3D30 on this page.
+- The images are the approved renders, cropped. The size lines and numbers are HTML and SVG over the render without text. Keep the lines that say they are 3D renders and that we have not printed the stand, until we really do.
+
 ## 3 paycheck months 2027 page
 
 `3-paycheck-months-2027/index.html` is an English page written for search engines. It lists the 2027 pay dates for both biweekly Friday schedules, has a calculator for any first payday (nothing is sent or saved) and sends people to the 2027 Budget Tracker on Gumroad. Links use `utm_source=seo-page` and `utm_campaign=paycheck-2027`, except the Home Planner Bundle link (`utm_campaign=bundles`). After January 15, 2027, 23:59 Romanian time, the page shows the full price and drops the code from the links by itself; to extend the offer, change the date in `offer()` and in the text. The calendar picture (`paycheck-2027*.webp`) is a 3D render with the real January 1 schedule. The questions appear twice, in the text and in the JSON-LD: keep both the same. When you edit the page, update `dateModified`.
 
 ## Mărțișoare for companies
 
-`martisoare-firme/index.html` is a separate Romanian page (images in `assets/martisoare/`). It is an interest list only: no orders, no advance payment, no delivery dates. The button opens an email with a consent line; keep that line, and use those addresses only to say that orders are open. The prices are indicative and appear only in the table and the text under it. The JSON-LD has no offer on purpose. `sitemap.xml` lists all eight pages.
+`martisoare-firme/index.html` is a separate Romanian page (images in `assets/martisoare/`). It is an interest list only: no orders, no advance payment, no delivery dates. The button opens an email with a consent line; keep that line, and use those addresses only to say that orders are open. The prices are indicative and appear only in the table and the text under it. The JSON-LD has no offer on purpose. `sitemap.xml` lists all nine pages.
 
 ## Google Search Console
 
