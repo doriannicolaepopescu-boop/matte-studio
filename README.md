@@ -112,7 +112,7 @@ The free one-page calendar (`/l/tsotd`) has one text link on this page, above th
 `3d-printed-headphone-stand-desk-clamp/index.html` is an English page written for search engines, for the same file as the card `#suport-casti`, which links to it. All its links use `utm_campaign=headphone-stand` and `utm_content=headphone-stand-faq`.
 
 - The five questions (`#headphone-stand-faq`) are written word for word in the text and in the JSON-LD: keep both the same, and do not copy them to the main page.
-- Prices (4.90 EUR on Etsy, 4.50 USD on Gumroad) are in the HTML twice and in the JSON-LD. Do not put the code MATTE3D30 on this page.
+- Prices (4.90 EUR on Etsy, 4.50 USD on Gumroad) are in the HTML twice and in the JSON-LD. Both Gumroad buttons carry the code MATTE3D30; the code and the note "-30% until Jan 15" (`data-offer`) are removed by the page's own script after January 15, 2027. The JSON-LD keeps the full price and the link without the code.
 - The images are the approved renders, cropped. The size lines and numbers are HTML and SVG over the render without text. Keep the lines that say they are 3D renders and that we have not printed the stand, until we really do.
 
 ## 3 paycheck months 2027 page
