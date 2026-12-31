@@ -124,7 +124,7 @@ h3{font-size:1.625rem}
 .plan>.own{flex-basis:100%}
 .plan a:hover{color:var(--clay-dark)}
 @media(max-width:47.99rem){.plan{flex-direction:column}.plan>.own{flex-basis:auto}.plan>span+span{padding-block:.55rem}}
-@media(max-width:24rem){.plan{font-size:.875rem}}
+@media(max-width:24rem){.plan{font-size:.875rem}#blender .cta{padding-inline:.75rem}}
 @media(min-width:48rem){.plan{font-size:.9375rem}.plan>:first-child{flex-basis:100%;padding-bottom:0}}
 footer{padding-block:2rem 2.5rem;color:var(--soft);font-size:.9375rem}
 footer p+p{margin-top:.35rem}
@@ -143,6 +143,8 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
   .list .bundle,.list .product:first-child:has(+.bundle),.list .bundle:first-child+.product:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
   /* one or two lines, so the two buttons stay level */
   #new-etsy .ends,#garden .ends,#new-3d .ends,:is([data-group=top],[data-group=holiday]) .product:not(.bundle):nth-child(-n+3) .ends{min-height:2lh}
+  /* the free Blender sample has one more sentence of small print than the pack */
+  #blender .ends{min-height:4lh}
   /* only the second 2027 card has a note, so the first keeps room for it, also after the offer ends */
   [data-group=year]{--small:2.625rem}
   [data-group=year] .product:nth-child(-n+2) .ends{min-height:var(--small)}
@@ -189,7 +191,8 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
   .bundle h3,.product:first-child:has(+.bundle) h3{font-size:2.5rem}
   .inside li{flex-direction:row;justify-content:space-between;gap:1rem}
   .bundle .benefit,.product:first-child:has(+.bundle) .benefit{font-size:1.125rem}
-  #new-etsy .product,#garden .product{grid-column:span 3}
+  #blender .ends{min-height:3lh}
+  #blender .product,#new-etsy .product,#garden .product{grid-column:span 3}
   .film h3{font-size:3.75rem}
   .film .from{margin-top:.75rem;font-size:1.875rem}
   .film .cta{margin-top:2.75rem;font-size:1.125rem;padding:1rem 1.75rem}
@@ -220,7 +223,7 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
     </div>
     <p class="intro" data-ro="Servicii pentru afaceri locale și fișiere digitale pe care le folosești tot anul">Services for local businesses, and digital files you use all year</p>
     <a class="shop" id="shop-link" href="https://www.etsy.com/shop/MatteCreative?utm_source=linkinbio&amp;utm_medium=bio&amp;utm_campaign=launch2027&amp;utm_content=shop" data-ro="Suntem și pe Etsy">Also on Etsy</a>
-    <nav aria-label="Sections"><a href="#services" data-ro="Servicii">Services</a><a href="#work" data-ro="Exemple recente" hidden>Recent work</a><a href="#valentine" data-ro="Ziua Îndrăgostiților">Valentine’s Day</a><a href="#wall-art" data-ro="Artă pentru pereți">Wall art</a><a href="#texturi-halftone" data-ro="Pentru designeri">For designers</a><a href="#etsy" data-ro="Doar pe Etsy">Only on Etsy</a><a href="#business" data-ro="Pentru afaceri locale">For local businesses</a></nav>
+    <nav aria-label="Sections"><a href="#services" data-ro="Servicii">Services</a><a href="#work" data-ro="Exemple recente" hidden>Recent work</a><a href="#valentine" data-ro="Ziua Îndrăgostiților">Valentine’s Day</a><a href="#wall-art" data-ro="Artă pentru pereți">Wall art</a><a href="#blender">Blender</a><a href="#texturi-halftone" data-ro="Pentru designeri">For designers</a><a href="#etsy" data-ro="Doar pe Etsy">Only on Etsy</a><a href="#business" data-ro="Pentru afaceri locale">For local businesses</a></nav>
   </div>
 </header>
 <main>
@@ -230,6 +233,38 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
       <h2 data-ro="Începe 2027 de aici">Start 2027 here</h2>
       <div class="list" data-group="top"></div>
       <p class="write guide"><a href="friday-savings-challenge-2027/" data-ro="Ghidul Friday Savings 2027, în engleză">How the 2027 Friday Savings Challenge works</a><br><a href="seed-storage-and-spacing-guide/" data-ro="Ghid de semințe și semănat, în engleză">Seed storage and spacing guide</a><br><a href="google-sheets-bookkeeping-small-business/" data-ro="Evidența banilor în Google Sheets, în engleză">How to do bookkeeping in Google Sheets</a><br><a href="3-paycheck-months-2027/" data-ro="Lunile cu trei salarii în 2027, în engleză">3 paycheck months in 2027</a></p>
+    </div>
+  </section>
+  <!-- Blender studios on Gumroad, priced in EUR: two fixed cards, written in the HTML. Their links keep their own utm values and take no discount code. -->
+  <section id="blender">
+    <div class="wrap">
+      <h2 data-ro="Studiouri de&nbsp;produs pentru&nbsp;Blender">Product studios for&nbsp;Blender</h2>
+      <div class="list">
+        <article class="product" id="blender-sample">
+          <img src="assets/blender-sample.webp" width="1200" height="675" loading="lazy" alt="Two Blender renders of an oak desk in sunlight with leaf shadows: one with a green sketchbook, one with a speaker in its place" data-alt-ro="Două randări Blender cu un birou de stejar în soare, cu umbre de frunze: una cu un caiet verde, una cu o boxă în locul lui">
+          <div class="body">
+            <h3 data-ro="Mostră gratuită pentru&nbsp;Blender">Free sample for&nbsp;Blender</h3>
+            <p class="benefit" data-ro="Studioul Desk&nbsp;Sun și 3&nbsp;materiale procedurale, ca să încerci înainte de pachetul întreg. Pentru Blender 4.2&nbsp;LTS sau mai nou, în Cycles și&nbsp;EEVEE. Fișierele și ghidul sunt în&nbsp;engleză.">The Desk&nbsp;Sun studio and 3&nbsp;procedural materials, to try before the full pack. For Blender 4.2&nbsp;LTS and later, in Cycles and&nbsp;EEVEE.</p>
+            <div class="buy">
+              <p class="price"><strong data-ro="Gratuit">Free</strong></p>
+              <a class="cta" href="https://4114463351466.gumroad.com/l/product-viz-studio-sample?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=blender-pack&amp;utm_content=home" data-ro="Vreau mostra gratuită">Get the free sample</a>
+            </div>
+            <p class="ends" data-ro="Gratuit: scrie 0 la plată. Fișiere digitale, nu se livrează nimic fizic. Boxa este produsul nostru de test și nu este inclusă. Făcut cu scripturi scrise de un asistent&nbsp;AI.">Free: type 0 at checkout. Digital files, nothing is shipped. The speaker is our own test product and is not included. Built with scripts an AI assistant&nbsp;wrote.</p>
+          </div>
+        </article>
+        <article class="product" id="blender-pack">
+          <img src="assets/blender-pack.webp" width="1200" height="675" loading="lazy" alt="Four Blender renders of the same speaker: on purple cloth, in a dark studio, on an oak desk and among coral steps" data-alt-ro="Patru randări Blender cu aceeași boxă: pe o pânză mov, într-un studio întunecat, pe un birou de stejar și între trepte corai">
+          <div class="body">
+            <h3>Product Viz Studio&nbsp;Pack</h3>
+            <p class="benefit" data-ro="10&nbsp;studiouri, 25&nbsp;de&nbsp;materiale procedurale și un ghid&nbsp;PDF. Pentru Blender 4.2&nbsp;LTS sau mai nou, în Cycles și&nbsp;EEVEE. Testat în 4.2, 5.0 și&nbsp;5.3, pe&nbsp;macOS. Fișierele și ghidul sunt în&nbsp;engleză.">10&nbsp;studios, 25&nbsp;procedural materials and a PDF&nbsp;guide. For Blender 4.2&nbsp;LTS and later, in Cycles and&nbsp;EEVEE. Tested in 4.2, 5.0 and&nbsp;5.3 on&nbsp;macOS.</p>
+            <div class="buy">
+              <p class="price"><strong data-ro="29,00&nbsp;€">€29.00</strong></p>
+              <a class="cta" href="https://4114463351466.gumroad.com/l/product-viz-studio-pack?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=blender-pack&amp;utm_content=home" data-ro="Comandă acum">Order now</a>
+            </div>
+            <p class="ends" data-ro="Fișiere digitale, nu se livrează nimic fizic. Boxa este produsul nostru de test și nu este inclusă. Făcut cu scripturi scrise de un asistent&nbsp;AI.">Digital files, nothing is shipped. The speaker is our own test product and is not included. Built with scripts an AI assistant&nbsp;wrote.</p>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
   <!-- Newest Etsy files: two fixed cards, written in the HTML with their full links. -->
@@ -516,6 +551,8 @@ footer a{display:inline-block;padding-block:.6rem;text-underline-offset:.2em}
         <span data-ro="Unelte digitale pe Gumroad:">Digital tools on Gumroad:</span>
         <span class="own"><a href="https://4114463351466.gumroad.com/l/wbxzs?utm_source=linkinbio&amp;utm_medium=text&amp;utm_campaign=bundles&amp;utm_content=small-business-link" data-ro="Pachet pentru afaceri mici (modele și prompturi, 23,90&nbsp;$,&nbsp;-37%)">Small Business Starter Bundle (templates &amp; prompts, $23.90 — 37%&nbsp;off)</a></span>
         <span class="own"><a href="https://4114463351466.gumroad.com/l/wifi-sign-standard-use?code=MATTE3D30&amp;utm_source=linkinbio&amp;utm_medium=text&amp;utm_campaign=placuta-wifi&amp;utm_content=wifi-sign-link" data-ro="Plăcuță Wi&#8288;-&#8288;Fi cu cod&nbsp;QR, STL&nbsp;+&nbsp;3MF (fișiere 3D, 4,40&nbsp;$ cu&nbsp;MATTE3D30)">Wi&#8288;-&#8288;Fi QR Sign STL&nbsp;+&nbsp;3MF (3D print files, $4.40 with&nbsp;MATTE3D30)</a></span>
+        <span class="own"><a href="https://4114463351466.gumroad.com/l/product-viz-studio-sample?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=blender-pack&amp;utm_content=home-text" data-ro="Mostră gratuită pentru Blender (un&nbsp;studio de produs și 3&nbsp;materiale)">Free Blender sample (one product studio and 3&nbsp;materials)</a></span>
+        <span class="own"><a href="https://4114463351466.gumroad.com/l/product-viz-studio-pack?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=blender-pack&amp;utm_content=home-text" data-ro="Product Viz Studio Pack pentru Blender (10&nbsp;studiouri, 25&nbsp;de&nbsp;materiale, 29&nbsp;€)">Product Viz Studio Pack for Blender (10&nbsp;studios, 25&nbsp;materials, €29)</a></span>
       </p>
     </div>
   </section>
