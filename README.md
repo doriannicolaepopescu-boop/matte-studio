@@ -14,9 +14,9 @@ The three cards at the top (website audit, AI receptionist, portfolio) take thei
 
 ## First cards
 
-The cards with `group: "top"` open the page, under "Start 2027 here", in the order they have in `PRODUCTS`: New Year's Eve pack, free Friday savings sheet, Reset 2027 bundle. A product with `until: "2026-12-31"` is last shown on that day, Romanian time, so from January 1 the New Year's Eve pack leaves the page and the free sheet comes first, in a full row above the bundle. A product with `price: 0` shows "Free", and if it is on Gumroad the small print starts with "Free: type 0 at checkout" (added by the script, because Gumroad makes buyers type the 0). The cover of the free sheet is made from its real PDF pages.
+The cards with `group: "top"` open the page, under "Start 2027 here", in the order they have in `PRODUCTS`: free Friday savings sheet, in a full row, then the Reset 2027 bundle. A product with `until: "2026-12-31"` is last shown on that day, Romanian time. A product with `price: 0` shows "Free", and if it is on Gumroad the small print starts with "Free: type 0 at checkout" (added by the script, because Gumroad makes buyers type the 0). The cover of the free sheet is made from its real PDF pages.
 
-The free one-page calendar (`one-page-calendar`, Gumroad `/l/tsotd`) is the first card in `group: "holiday"`. Its cover is also made from the real PDF pages. The optional `content` field sets `utm_content`; without it the link uses the product's `id`. The 2027 Home Planner Bundle comes before it, in a full row. Until December 31 the calendar and the table decoration share the next row; after that the calendar has the row to itself.
+The free one-page calendar (`one-page-calendar`, Gumroad `/l/tsotd`) is the first card in `group: "holiday"`. Its cover is also made from the real PDF pages. The optional `content` field sets `utm_content`; without it the link uses the product's `id`. The 2027 Home Planner Bundle comes before it, in a full row. The calendar has the next row to itself.
 
 ## Contact link
 
