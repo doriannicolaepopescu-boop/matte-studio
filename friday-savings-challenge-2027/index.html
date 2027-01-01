@@ -290,7 +290,9 @@ footer a{display:inline-block;padding-block:.5rem}
     <div class="text">
       <h2>Plan the rest of your money too</h2>
       <p>The challenge covers one habit. The Reset 2027 bundle is a paid set for the bigger picture: a 106-page goal planner in PDF, plus a budget tracker and a debt payoff tracker for Google&nbsp;Sheets.</p>
-      <a class="line" href="https://4114463351466.gumroad.com/l/umfpge?utm_source=seo-page&amp;utm_medium=page&amp;utm_campaign=friday-savings-2027&amp;utm_content=bundle">See the Reset 2027 bundle</a>
+      <p data-offer>$10.43 until January&nbsp;15 (regular&nbsp;price&nbsp;<s>$14.90</s>)</p>
+      <p data-full hidden>$14.90</p>
+      <a class="line" href="https://4114463351466.gumroad.com/l/umfpge/LAUNCH2027?utm_source=seo-page&amp;utm_medium=page&amp;utm_campaign=friday-savings-2027&amp;utm_content=bundle">See the Reset 2027 bundle</a>
       <p class="paper">Prefer paper? <a href="https://4114463351466.gumroad.com/l/bzmmvh?utm_source=seo-page&amp;utm_campaign=bundles&amp;utm_content=home-planner-bundle">See the 2027 Home Planner Bundle</a>: six packs to print, with savings challenges and a wall&nbsp;calendar.</p>
     </div>
   </div></section>
@@ -301,6 +303,11 @@ footer a{display:inline-block;padding-block:.5rem}
   <p>Questions? <a href="mailto:mattestudiosrl@gmail.com">mattestudiosrl@gmail.com</a></p>
 </div></footer>
 <script>
+// The Gumroad code expires at the end of January 15, 2027, Romanian time.
+const offerOn = Date.now() <= Date.parse("2027-01-15T21:59:59Z");
+document.querySelectorAll("[data-offer]").forEach(e => e.hidden = !offerOn);
+document.querySelectorAll("[data-full]").forEach(e => e.hidden = offerOn);
+if (!offerOn) document.querySelectorAll('a[href*="/LAUNCH2027"]').forEach(a => a.href = a.href.replace("/LAUNCH2027", ""));
 // Ticks stay in this browser (localStorage). Without JavaScript the boxes still work, only the total is missing.
 const boxes = [...document.querySelectorAll("fieldset input")], bar = document.querySelector(".sum"), KEY = "friday-savings-2027";
 let kept = [];
